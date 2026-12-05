@@ -115,7 +115,7 @@ are free to share and adapt this content with appropriate attribution.
 
 This repository is a Bundu Foundation initiative (ZIP — the Zimbabwe
 Information Platform). The Bundu Foundation is the governance body;
-[Nyuchi](https://nyuchi.com) is the operator.
+[Nyuchi](https://www.nyuchi.com) is the operator.
 
 © Bundu Foundation, operated by Nyuchi Africa (Pvt) Ltd.
 
