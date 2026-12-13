@@ -5,4 +5,6 @@ workers_dev = false
 
 # www is proxied through Cloudflare so this route runs. To roll back, delete the
 # route and set the www CNAME (to cname.mintlify.builders) back to DNS only.
-routes = [{ pattern = "www.travel-info.co.zw/*", zone_name = "travel-info.co.zw" }]
+routes = [
+  { pattern = "www.travel-info.co.zw/*", zone_name = "travel-info.co.zw" },
+]

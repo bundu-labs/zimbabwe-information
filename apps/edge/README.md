@@ -15,6 +15,7 @@ The data lives in `schema.json`, generated from the site's pages. After changing
 
 ```bash
 node apps/edge/scripts/build-schema.mjs
+npx vp check --fix apps/edge
 ```
 
 The Worker reads `schema.json` from `main` on GitHub and caches it for an hour, so a merged update reaches the site without a redeploy.

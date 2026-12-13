@@ -38,10 +38,13 @@ function frontmatter(text) {
     let [, key, value] = kv;
     if (/^[>|]-?$/.test(value)) {
       const block = [];
-      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) block.push(lines[++i].trim());
+      while (i + 1 < lines.length && /^\s+/.test(lines[i + 1]))
+        block.push(lines[++i].trim());
       value = block.join(" ");
     } else {
-      value = value.replace(/^'(.*)'$/, (_, v) => v.replace(/''/g, "'")).replace(/^"(.*)"$/, "$1");
+      value = value
+        .replace(/^'(.*)'$/, (_, v) => v.replace(/''/g, "'"))
+        .replace(/^"(.*)"$/, "$1");
     }
     out[key] = value;
   }
@@ -75,7 +78,12 @@ function faqs(body, wholePage) {
   let m;
   while ((m = re.exec(scope))) {
     const answer = plain(m[2]);
-    if (answer) items.push({ "@type": "Question", name: m[1], acceptedAnswer: { "@type": "Answer", text: answer } });
+    if (answer)
+      items.push({
+        "@type": "Question",
+        name: m[1],
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      });
   }
   return items;
 }
@@ -91,18 +99,31 @@ for (const page of pages) {
   const nodes = [];
 
   const article = { "@type": "Article", "@id": `${url}#article` };
-  if (/Written by \[Bryan Fawcett\]/.test(text)) article.author = { "@id": AUTHOR["@id"] };
-  if (fm["article:published_time"]) article.datePublished = fm["article:published_time"];
+  if (/Written by \[Bryan Fawcett\]/.test(text))
+    article.author = { "@id": AUTHOR["@id"] };
+  if (fm["article:published_time"])
+    article.datePublished = fm["article:published_time"];
 
-  const map = text.match(/<LocationMap\s+lat=\{(-?[\d.]+)\}\s+lng=\{(-?[\d.]+)\}/);
-  if (map && /^(destinations|heritage|historic|scenic|geological|rock-art|wildlife)\//.test(page)) {
+  const map = text.match(
+    /<LocationMap\s+lat=\{(-?[\d.]+)\}\s+lng=\{(-?[\d.]+)\}/,
+  );
+  if (
+    map &&
+    /^(destinations|heritage|historic|scenic|geological|rock-art|wildlife)\//.test(
+      page,
+    )
+  ) {
     const place = {
       "@type": "TouristDestination",
       "@id": `${url}#place`,
       name: fm.sidebarTitle || fm.title?.split(":")[0] || page,
       description: fm.description,
       url,
-      geo: { "@type": "GeoCoordinates", latitude: Number(map[1]), longitude: Number(map[2]) },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: Number(map[1]),
+        longitude: Number(map[2]),
+      },
       containedInPlace: { "@type": "Country", name: "Zimbabwe" },
     };
     nodes.push(place);
@@ -110,9 +131,16 @@ for (const page of pages) {
   }
 
   const qa = faqs(text, page === "faq");
-  if (qa.length) nodes.push({ "@type": "FAQPage", "@id": `${url}#faq`, url, mainEntity: qa });
+  if (qa.length)
+    nodes.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      url,
+      mainEntity: qa,
+    });
 
-  if (article.author || article.datePublished || article.about) nodes.push(article);
+  if (article.author || article.datePublished || article.about)
+    nodes.push(article);
   if (article.author) nodes.push(AUTHOR);
   if (nodes.length) schema[path] = nodes;
 }
@@ -128,7 +156,16 @@ const org = {
   ...(sd.contactPoint ? { contactPoint: { ...sd.contactPoint } } : {}),
 };
 
-writeFileSync("apps/edge/schema.json", JSON.stringify({ organization: org, pages: schema }) + "\n");
-const faqCount = Object.values(schema).flat().filter((n) => n["@type"] === "FAQPage").length;
-const placeCount = Object.values(schema).flat().filter((n) => n["@type"] === "TouristDestination").length;
-console.log(`pages ${Object.keys(schema).length}, FAQ pages ${faqCount}, places ${placeCount}`);
+writeFileSync(
+  "apps/edge/schema.json",
+  JSON.stringify({ organization: org, pages: schema }, null, 2) + "\n",
+);
+const faqCount = Object.values(schema)
+  .flat()
+  .filter((n) => n["@type"] === "FAQPage").length;
+const placeCount = Object.values(schema)
+  .flat()
+  .filter((n) => n["@type"] === "TouristDestination").length;
+console.log(
+  `pages ${Object.keys(schema).length}, FAQ pages ${faqCount}, places ${placeCount}`,
+);

@@ -25,9 +25,12 @@ let schemaLoadedAt = 0;
 
 async function loadSchema(schemaUrl) {
   const now = Date.now();
-  if (schemaCache && now - schemaLoadedAt < SCHEMA_TTL_SECONDS * 1000) return schemaCache;
+  if (schemaCache && now - schemaLoadedAt < SCHEMA_TTL_SECONDS * 1000)
+    return schemaCache;
   try {
-    const res = await fetch(schemaUrl, { cf: { cacheTtl: SCHEMA_TTL_SECONDS, cacheEverything: true } });
+    const res = await fetch(schemaUrl, {
+      cf: { cacheTtl: SCHEMA_TTL_SECONDS, cacheEverything: true },
+    });
     if (res.ok) {
       schemaCache = await res.json();
       schemaLoadedAt = now;
@@ -46,7 +49,10 @@ function pagePath(pathname) {
 
 function jsonLd(schema, pathname) {
   const nodes = schema.pages?.[pagePath(pathname)] ?? [];
-  const graph = { "@context": "https://schema.org", "@graph": [schema.organization, ...nodes] };
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [schema.organization, ...nodes],
+  };
   // Escape "<" so page text can never close the script element.
   return JSON.stringify(graph).replace(/</g, "\\u003c");
 }
@@ -75,7 +81,9 @@ export default {
       response = await fetch(upstream, {
         method: request.method,
         headers,
-        body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+        body: ["GET", "HEAD"].includes(request.method)
+          ? undefined
+          : request.body,
         redirect: "manual",
       });
     } catch {
@@ -88,11 +96,18 @@ export default {
     const location = response.headers.get("Location");
     if (location && location.includes(ORIGIN_HOST)) {
       response = new Response(response.body, response);
-      response.headers.set("Location", location.replaceAll(ORIGIN_HOST, PUBLIC_HOST));
+      response.headers.set(
+        "Location",
+        location.replaceAll(ORIGIN_HOST, PUBLIC_HOST),
+      );
     }
 
     const type = response.headers.get("Content-Type") || "";
-    if (request.method !== "GET" || response.status !== 200 || !type.includes("text/html")) {
+    if (
+      request.method !== "GET" ||
+      response.status !== 200 ||
+      !type.includes("text/html")
+    ) {
       return response;
     }
 
