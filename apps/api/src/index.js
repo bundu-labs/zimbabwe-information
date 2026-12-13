@@ -630,7 +630,13 @@ async function respond(request, env, route, params) {
   const id = route.op.operationId;
   const out = await H[id](env, params, route.side);
   if (out && out.status && out.error) return fail(out.status, out.error);
-  const [maxAge, sMaxAge] = CACHE[id] || [60, 60];
+  // A topic with no figures yet is cached for a minute only, so its first load shows up soon.
+  const empty =
+    out &&
+    Array.isArray(out.data) &&
+    out.topic &&
+    !out.data.some((d) => d.points && d.points.length);
+  const [maxAge, sMaxAge] = empty ? [60, 60] : CACHE[id] || [60, 60];
   const cc = `public, max-age=${maxAge}, s-maxage=${sMaxAge}, stale-while-revalidate=${sMaxAge}`;
   if (out && out.stream) {
     return new Response(out.stream, {
