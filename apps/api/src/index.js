@@ -56,6 +56,7 @@ const CACHE = {
   getRatesPrivate: [900, 3600],
   getLatestRatesPrivate: [300, 900],
   listTradePartners: [3600, 21600],
+  getMining: [3600, 21600],
   getTrade: [3600, 21600],
   getTraining: [60, 60],
   getTrainingExport: [3600, 21600],
@@ -371,6 +372,57 @@ const H = {
     };
   },
 
+  // Every mining series for Zimbabwe in one answer: production by mineral (USGS) and the share of
+  // ores and metals in exports (World Bank), each with its history and its sources.
+  async getMining(env, p, side) {
+    const ids = INDICATORS.filter((i) => i.group === "mining").map((i) => i.id);
+    const { results } = await env.DB.prepare(
+      `SELECT indicator, source, period, year, value, source_code, source_url, retrieved_at FROM observations WHERE country = 'ZWE' AND indicator IN (${ids.map(() => "?").join(",")})${side === "public" ? " AND source IN (SELECT id FROM sources WHERE public = 1)" : ""} ORDER BY indicator, year`,
+    )
+      .bind(...ids)
+      .all();
+    const data = INDICATORS.filter((i) => i.group === "mining").map((i) => {
+      const pts = results.filter((r) => r.indicator === i.id);
+      const last = pts[pts.length - 1] || null;
+      const prev = pts[pts.length - 2] || null;
+      return {
+        id: i.id,
+        title: i.title,
+        unit: i.unit,
+        latest: last && {
+          year: last.year,
+          value: last.value,
+          change_pct:
+            prev && prev.value
+              ? +(((last.value - prev.value) / prev.value) * 100).toFixed(1)
+              : null,
+        },
+        points: pts.map(({ indicator, ...r }) => r),
+      };
+    });
+    if (p.format === "csv")
+      return {
+        csv: toCsv(
+          results,
+          pick(
+            await sourcesById(env, side),
+            results.map((r) => r.source),
+          ),
+        ),
+        name: "zimbabwe-mining.csv",
+      };
+    return {
+      data,
+      sources: pick(
+        await sourcesById(env, side),
+        results.map((r) => r.source),
+      ),
+      meta: {
+        note: "Production volumes come from the USGS Minerals Yearbook, which runs two to three years behind. US dollar export values by mineral aren't included: the only source that has them, UN Comtrade, doesn't allow republishing.",
+      },
+    };
+  },
+
   listTradePartners: (env, p) => tradePartners(env, p),
 
   async getTrade(env, p, side) {
@@ -683,6 +735,14 @@ async function ensureLoaded(env, ctx) {
     .bind(new Date(Date.now() - 15 * 60e3).toISOString())
     .first();
   if (!trade || (!trade.done && !trade.running)) ctx.waitUntil(loadTrade(env));
+  // New indicators (such as the mining series) load with the next full run; start one now if
+  // the newest of them is missing and no run is under way.
+  if (row && row.done && !row.running) {
+    const newest = await env.DB.prepare(
+      "SELECT 1 AS ok FROM observations WHERE indicator = 'mining_gold' LIMIT 1",
+    ).first();
+    if (!newest) ctx.waitUntil(loadIndicators(env));
+  }
   return !!(row && row.done);
 }
 
@@ -840,6 +900,17 @@ function forOrigin(res, origin) {
   });
 }
 
+// The hourly run also loads trade if no load has worked in the last day, so a failed nightly
+// attempt (the IMF's API is sometimes unreachable) is made up within the hour.
+async function retryTrade(env) {
+  const ok = await env.DB.prepare(
+    "SELECT 1 AS ok FROM loads WHERE job = 'trade' AND ok = 1 AND started_at > ? LIMIT 1",
+  )
+    .bind(new Date(Date.now() - 24 * 3600e3).toISOString())
+    .first();
+  if (!ok) await loadTrade(env);
+}
+
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -920,7 +991,8 @@ const worker = {
           .then(() => loadTrade(env))
           .then(() => exportAll(env)),
       );
-    else if (event.cron === "15 * * * *") ctx.waitUntil(loadRbz(env));
+    else if (event.cron === "15 * * * *")
+      ctx.waitUntil(Promise.all([loadRbz(env), retryTrade(env)]));
     else
       ctx.waitUntil(
         Promise.all([

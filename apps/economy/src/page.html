@@ -1164,6 +1164,20 @@
                 <circle cx="12" cy="12" r="2" /></svg
               >Trade partners</a
             >
+            <a class="nav-item" href="#mining" data-nav
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3h12l3 6-9 12L3 9z" />
+                <path d="M3 9h18M9 3l3 6 3-6M12 9v12" /></svg
+              >Mining</a
+            >
             <a class="nav-item" href="#region" data-nav
               ><svg
                 viewBox="0 0 24 24"
@@ -1529,6 +1543,28 @@
             </div>
             <div class="grid charts" id="tradeChart"></div>
             <p class="meta-line" id="tradeNote"></p>
+          </section>
+
+          <section id="mining" aria-labelledby="h-mining">
+            <div class="sec-head">
+              <h2 id="h-mining">Mining</h2>
+              <p>
+                What Zimbabwe digs up: gold, platinum, chrome, nickel, diamonds,
+                lithium and coal, in tonnes, kilograms or carats a year.
+                Minerals are most of what the country sells abroad.
+              </p>
+            </div>
+            <div class="grid tiles" id="miningTiles"></div>
+            <div class="toolbar" style="margin-top: 16px">
+              <div
+                class="pills"
+                role="group"
+                aria-label="Mineral"
+                id="miningPills"
+              ></div>
+            </div>
+            <div class="grid charts" id="miningChart"></div>
+            <p class="meta-line" id="miningNote"></p>
           </section>
 
           <section id="region" aria-labelledby="h-region">
@@ -2523,6 +2559,145 @@
         });
         renderRegion();
         renderTrade();
+        renderMining();
+      }
+
+      /* ── Mining: USGS production volumes, World Bank export share ───── */
+      const MINING_UNITS = {
+        kg: { div: 1000, fmt: (v) => fmtNum(v, 1) + " t", label: "tonnes" },
+        t: {
+          div: 1000,
+          fmt: (v) => fmtNum(v, v < 100 ? 1 : 0) + "k t",
+          label: "thousand tonnes",
+        },
+        kt: {
+          div: 1000,
+          fmt: (v) => fmtNum(v, 2) + "m t",
+          label: "million tonnes",
+        },
+        carats: {
+          div: 1e6,
+          fmt: (v) => fmtNum(v, 2) + "m ct",
+          label: "million carats",
+        },
+        pct: { div: 1, fmt: (v) => fmtNum(v, 1) + "%", label: "%" },
+      };
+      const MINING_FMT = {
+        mining_gold: "kg",
+        mining_pgm: "kg",
+        mining_platinum: "kg",
+        mining_palladium: "kg",
+        mining_chromite: "t",
+        mining_ferrochrome: "t",
+        mining_nickel: "t",
+        mining_diamonds: "carats",
+        mining_lithium: "t",
+        mining_coal: "kt",
+        mining_export_share: "pct",
+      };
+      const MINING_TILES = [
+        "mining_gold",
+        "mining_pgm",
+        "mining_chromite",
+        "mining_nickel",
+        "mining_diamonds",
+        "mining_lithium",
+        "mining_coal",
+      ];
+      let miningId = "mining_gold";
+      function renderMining() {
+        const m = DATA && DATA.mining;
+        const tiles = document.getElementById("miningTiles");
+        const pills = document.getElementById("miningPills");
+        const box = document.getElementById("miningChart");
+        const note = document.getElementById("miningNote");
+        if (!tiles) return;
+        tiles.textContent = "";
+        pills.textContent = "";
+        box.textContent = "";
+        note.textContent = "";
+        if (!m || !m.ok) {
+          tiles.appendChild(
+            el(
+              "p",
+              "sub",
+              "Mining figures haven't loaded yet. Try again shortly.",
+            ),
+          );
+          return;
+        }
+        const byId = Object.fromEntries(m.series.map((x) => [x.id, x]));
+        MINING_TILES.forEach((id) => {
+          const x = byId[id];
+          if (!x || !x.latest) return;
+          const u = MINING_UNITS[MINING_FMT[id]];
+          const ch = x.latest.change_pct;
+          tiles.appendChild(
+            tile(
+              x.title,
+              String(x.latest.year),
+              u.fmt(x.latest.value / u.div),
+              ch == null
+                ? "USGS"
+                : `${ch >= 0 ? "Up" : "Down"} ${fmtNum(Math.abs(ch), 0)}% on the year before · USGS`,
+            ),
+          );
+        });
+        m.series
+          .filter((x) => x.points.length)
+          .forEach((x) => {
+            const b = el("button", "pill", x.title);
+            b.type = "button";
+            b.setAttribute("aria-pressed", String(x.id === miningId));
+            b.addEventListener("click", () => {
+              miningId = x.id;
+              renderMining();
+            });
+            pills.appendChild(b);
+          });
+        const x = byId[miningId];
+        const u = MINING_UNITS[MINING_FMT[miningId]];
+        const card = el("div", "card chart-card");
+        box.appendChild(card);
+        const last = x.latest;
+        renderChart(card, {
+          id: "mining-" + x.id,
+          title: x.title,
+          unit:
+            (u.label === "%"
+              ? x.unit
+              : x.unit.replace(/,.*$/, "") + ", " + u.label) +
+            (x.points[0] && x.points[0].source === "wb"
+              ? ", World Bank"
+              : ", USGS"),
+          format: u.label === "%" ? "pct" : "rate",
+          compare: false,
+          summary: last
+            ? `In ${last.year} Zimbabwe ${x.id === "mining_export_share" ? "earned " + u.fmt(last.value) + " of its goods exports from ores and metals" : "produced " + u.fmt(last.value / u.div) + " of " + x.title.toLowerCase()}${last.change_pct == null ? "" : `, ${last.change_pct >= 0 ? "up" : "down"} ${fmtNum(Math.abs(last.change_pct), 0)}% on the year before`}.`
+            : null,
+          series: [
+            {
+              source: x.points[0] ? x.points[0].source : "usgs",
+              name: x.title,
+              ok: true,
+              points: x.points.map((p) => ({
+                year: p.year,
+                value: p.value / u.div,
+              })),
+              colorVar: "--series-1",
+              emphasis: true,
+            },
+          ],
+          note: null,
+        });
+        note.appendChild(
+          document.createTextNode(
+            (m.note || "") +
+              " Sources: " +
+              m.sources.map((s) => s.name + " (" + s.licence + ")").join("; ") +
+              ".",
+          ),
+        );
       }
 
       /* ── Trade partners: IMF International Trade in Goods by partner ── */
@@ -3669,7 +3844,7 @@
       if (PARAMS.get("embed")) document.documentElement.classList.add("embed");
 
       /* ── Load ─────────────────────────────────────────────────── */
-      fetch("/api/data?v=4")
+      fetch("/api/data?v=5")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();

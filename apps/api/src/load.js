@@ -133,7 +133,7 @@ async function imfRows(ind, s, now) {
 function staticRows(ind, s, now) {
   return (DATASETS[s.dataset] || []).map((p) => [
     ind.id,
-    "zimstat",
+    s.source,
     "ZWE",
     p.period,
     p.year,
@@ -247,12 +247,20 @@ export function loadTrade(env) {
     await loadCatalog(env);
     await env.DB.batch(TRADE_DDL.map((sql) => env.DB.prepare(sql)));
     const now = new Date().toISOString();
+    // The IMF's API sometimes fails the TLS handshake with Cloudflare (HTTP 525), so try a few
+    // times, a few seconds apart, before giving up until the next hourly run.
     const fetchText = async (url) => {
-      const r = await fetch(url, {
-        headers: { ...UA, accept: "application/xml" },
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status} from ${new URL(url).host}`);
-      return r.text();
+      let last;
+      for (let i = 0; i < 3; i++) {
+        if (i) await new Promise((r) => setTimeout(r, 3000 * i));
+        const r = await fetch(url, {
+          headers: { ...UA, accept: "application/xml" },
+        });
+        if (r.ok) return r.text();
+        last = `HTTP ${r.status} from ${new URL(url).host}`;
+        if (r.status < 500) break;
+      }
+      throw new Error(last);
     };
     let rows = 0;
     const years = {};
