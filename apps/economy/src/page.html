@@ -735,6 +735,18 @@
         font-size: 12px;
       }
 
+      /* Phones: keep the wordmark readable in the top bar */
+      @media (max-width: 560px) {
+        .topbar label[for="range"],
+        .topbar a[href="/api/data"] {
+          display: none;
+        }
+        .topbar .title {
+          flex: 1;
+          min-width: max-content;
+        }
+      }
+
       /* Topic pages */
       @media (pointer: coarse) {
         .nav-item {
