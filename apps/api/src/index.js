@@ -900,6 +900,17 @@ function forOrigin(res, origin) {
   });
 }
 
+// The hourly run also loads trade if no load has worked in the last day, so a failed nightly
+// attempt (the IMF's API is sometimes unreachable) is made up within the hour.
+async function retryTrade(env) {
+  const ok = await env.DB.prepare(
+    "SELECT 1 AS ok FROM loads WHERE job = 'trade' AND ok = 1 AND started_at > ? LIMIT 1",
+  )
+    .bind(new Date(Date.now() - 24 * 3600e3).toISOString())
+    .first();
+  if (!ok) await loadTrade(env);
+}
+
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -980,7 +991,8 @@ const worker = {
           .then(() => loadTrade(env))
           .then(() => exportAll(env)),
       );
-    else if (event.cron === "15 * * * *") ctx.waitUntil(loadRbz(env));
+    else if (event.cron === "15 * * * *")
+      ctx.waitUntil(Promise.all([loadRbz(env), retryTrade(env)]));
     else
       ctx.waitUntil(
         Promise.all([
