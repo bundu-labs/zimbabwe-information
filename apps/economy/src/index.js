@@ -26,11 +26,8 @@ import { loadProvinceShapes } from "./geo.js";
 
 // A short reason for a failed fetch, safe to show: the message only, never a stack trace.
 const reason = (err) =>
-  err instanceof Error
-    ? err.message.split("\n")[0]
-    : typeof err === "string"
-      ? err
-      : "unexpected error";
+  err instanceof Error ? String(err.message).split("
+")[0] : "unexpected error";
 
 const DATA_SECONDS = 6 * 60 * 60;
 const WEATHER_SECONDS = 15 * 60;
