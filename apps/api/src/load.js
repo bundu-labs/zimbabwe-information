@@ -133,7 +133,7 @@ async function imfRows(ind, s, now) {
 function staticRows(ind, s, now) {
   return (DATASETS[s.dataset] || []).map((p) => [
     ind.id,
-    "zimstat",
+    s.source,
     "ZWE",
     p.period,
     p.year,

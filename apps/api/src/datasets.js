@@ -4,7 +4,31 @@
 const TOURISM_Q4_2025 =
   "https://www.zimstat.co.zw/wp-content/uploads/production/tourism/2025/Q4/4th_Quarter_2025_Tourist_Arrival_Room_and_Bed_Occupancy_Rate_Index.pdf";
 
+// The USGS table's page, for every value entered from it.
+const USGS_2022 =
+  "https://www.usgs.gov/media/files/mineral-industry-zimbabwe-2022-tables-only-release-xlsx";
+const usgs = (values) =>
+  values.map((value, i) => ({
+    period: String(2018 + i),
+    year: 2018 + i,
+    value,
+    url: USGS_2022,
+  }));
+
 export const DATASETS = {
+  // USGS Minerals Yearbook 2022, Zimbabwe, Table 1: production of mineral commodities, 2018 to
+  // 2022 (advance release posted 3 February 2025). US government work, public domain. Add the next
+  // edition's figures here when USGS posts it.
+  USGS_GOLD: usgs([35054, 29386, 20873, 31477, 37355]),
+  USGS_PLATINUM: usgs([14703, 13857, 15005, 14732, 17104]),
+  USGS_PALLADIUM: usgs([12094, 11640, 12890, 12619, 14337]),
+  USGS_PGM: usgs([29900, 28400, 31100, 30600, 34800]),
+  USGS_CHROMITE: usgs([1756126, 1550064, 1196837, 1325126, 1623159]),
+  USGS_FERROCHROME: usgs([365000, 311500, 134000, 306847, 395097]),
+  USGS_NICKEL: usgs([17850, 16593, 16480, 15760, 14260]),
+  USGS_DIAMONDS: usgs([3255079, 2108261, 2670458, 4225181, 4461450]),
+  USGS_LITHIUM: usgs([80000, 62623, 20859, 40726, 105495]),
+  USGS_COAL: usgs([3348, 2078, 2751, 3246, 4043]),
   // ZIMSTAT tourist arrivals from Zimbabwe Tourism Authority records: the sum of the four quarters
   // in Appendix 4 of the 4th Quarter 2025 release.
   TOURISM_ARRIVALS: [

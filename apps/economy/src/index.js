@@ -141,22 +141,48 @@ async function loadTrade(env) {
   }
 }
 
+// What Zimbabwe mines, from the data API: USGS production volumes and the World Bank's share of
+// ores and metals in exports.
+async function loadMining(env) {
+  if (!env.DATA) return { ok: false, error: "Data API not bound" };
+  try {
+    const r = await env.DATA.fetch("https://api.travel-info.co.zw/v1/mining");
+    if (!r.ok) throw new Error(`Data API answered ${r.status}`);
+    const d = await r.json();
+    return {
+      ok: d.data.some((s) => s.points.length),
+      series: d.data,
+      sources: Object.values(d.sources || {}).map((s) => ({
+        id: s.id,
+        name: s.publisher + ", " + s.name,
+        url: s.url,
+        licence: s.licence,
+      })),
+      note: d.meta && d.meta.note,
+    };
+  } catch (err) {
+    return { ok: false, error: reason(err) };
+  }
+}
+
 async function apiData(request, env, ctx) {
   return cached(
     request,
     ctx,
     "/api/data",
     async () => {
-      const [charts, fx, region, zimstatWatch, trade] = await Promise.all([
-        loadCharts(),
-        loadFx(),
-        loadRegion(),
-        checkZimstat({
-          cpiKey: ZIMSTAT_CPI.monthKey,
-          tourismKey: TOURISM_LATEST.quarterKey,
-        }).catch((err) => ({ error: reason(err) })),
-        loadTrade(env),
-      ]);
+      const [charts, fx, region, zimstatWatch, trade, mining] =
+        await Promise.all([
+          loadCharts(),
+          loadFx(),
+          loadRegion(),
+          checkZimstat({
+            cpiKey: ZIMSTAT_CPI.monthKey,
+            tourismKey: TOURISM_LATEST.quarterKey,
+          }).catch((err) => ({ error: reason(err) })),
+          loadTrade(env),
+          loadMining(env),
+        ]);
       const body = {
         fetchedAt: new Date().toISOString(),
         sources: SOURCES,
@@ -168,13 +194,15 @@ async function apiData(request, env, ctx) {
         zimstatWatch,
         chinaFinance: CHINA_FINANCE,
         trade,
+        mining,
         events: EVENTS,
       };
       const complete =
         fx.ok &&
         charts.every((c) => c.series.every((s) => s.ok)) &&
         region.every((r) => r.ok) &&
-        trade.ok;
+        trade.ok &&
+        mining.ok;
       return { res: json(body, DATA_SECONDS), complete };
     },
     DATA_SECONDS,

@@ -177,6 +177,25 @@ export const SPEC = {
         ),
       },
     },
+    "/v1/mining": {
+      get: {
+        tags: ["Data"],
+        operationId: "getMining",
+        summary:
+          "What Zimbabwe mines, year by year: gold, platinum-group metals, chrome, nickel, diamonds, lithium and coal",
+        description:
+          "Production volumes from the USGS Minerals Yearbook, and the share of ores and metals in merchandise exports from the World Bank. " +
+          "Each series also has its own /v1/indicators/{id} entry.",
+        parameters: [
+          {
+            name: "format",
+            in: "query",
+            schema: { type: "string", enum: ["json", "csv"], default: "json" },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The mining series", true)),
+      },
+    },
     "/v1/trade/partners": {
       get: {
         tags: ["Data"],
