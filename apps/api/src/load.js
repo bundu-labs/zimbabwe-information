@@ -8,7 +8,14 @@ import {
   CATALOG_VERSION,
 } from "./catalog.js";
 import { DATASETS, EVENTS, RELEASES_SHOWN } from "./datasets.js";
-import { imtsRows, TRADE_SQL, TRADE_UPSERT, TRADE_DDL } from "./trade.js";
+import {
+  imtsRows,
+  imtsSnapshotRows,
+  TRADE_SQL,
+  TRADE_UPSERT,
+  TRADE_DDL,
+} from "./trade.js";
+import TRADE_SNAPSHOT from "./trade-snapshot.json" with { type: "json" };
 import {
   parseZeraFuel,
   parseKaribaLevels,
@@ -290,13 +297,42 @@ export function loadTrade(env) {
     };
     let rows = 0;
     const years = {};
+    const fromCopy = [];
+    let liveError = null;
     for (const flow of ["export", "import"]) {
-      const r = await imtsRows(flow, now, fetchText);
+      let r;
+      try {
+        r = await imtsRows(flow, now, fetchText);
+      } catch (err) {
+        // Live figures replace the copy whenever the IMF answers; the copy only fills an empty table.
+        liveError = String((err && err.message) || err);
+        const have = await env.DB.prepare(
+          "SELECT COUNT(*) AS n FROM trade_partners WHERE flow = ? AND source = 'imf-imts'",
+        )
+          .bind(flow)
+          .first();
+        if (have && have.n) continue;
+        r = imtsSnapshotRows(flow, TRADE_SNAPSHOT);
+        fromCopy.push(flow);
+      }
       rows += await insertMany(env, TRADE_SQL, 10, r, TRADE_UPSERT);
       years[flow] = r.reduce((a, x) => Math.max(a, x[0]), 0);
     }
+    if (!rows && liveError) throw new Error(liveError);
     if (!rows) throw new Error("The IMF returned no trade figures");
-    return { rows, detail: { latest: years } };
+    return {
+      rows,
+      detail: {
+        latest: years,
+        ...(fromCopy.length
+          ? {
+              from_copy: fromCopy,
+              copy_read_at: TRADE_SNAPSHOT.retrieved_at,
+              live_error: liveError,
+            }
+          : {}),
+      },
+    };
   });
 }
 
