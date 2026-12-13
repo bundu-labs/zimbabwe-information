@@ -16,6 +16,7 @@ import {
   TRADE_DDL,
 } from "./trade.js";
 import TRADE_SNAPSHOT from "./trade-snapshot.json" with { type: "json" };
+import SOURCE_COPIES from "./source-copies.json" with { type: "json" };
 import {
   parseZeraFuel,
   parseKaribaLevels,
@@ -338,6 +339,33 @@ export function loadTrade(env) {
   });
 }
 
+// Some publishers' sites (ZIMSTAT, the Reserve Bank, ZERA, the Zambezi River Authority, TIMB)
+// often refuse connections from Cloudflare's network. When one can't be reached and the database
+// holds nothing yet from that source, the copy read on the date in source-copies.json is loaded
+// instead, with that date as its retrieval time. A later live read replaces it value by value.
+async function copyRows(env, source) {
+  const list = SOURCE_COPIES.sources[source];
+  if (!list) return [];
+  const have = await env.DB.prepare(
+    "SELECT 1 AS x FROM observations WHERE source = ? LIMIT 1",
+  )
+    .bind(source)
+    .first();
+  if (have) return [];
+  return list.map(([indicator, period, value, code, url]) => [
+    indicator,
+    source,
+    "ZWE",
+    period,
+    Number(period.slice(0, 4)),
+    value,
+    0,
+    code,
+    url,
+    SOURCE_COPIES.retrieved_at,
+  ]);
+}
+
 // Figures read from publishers' own web pages: ZERA's fuel prices, Lake Kariba's level and TIMB's
 // tobacco sales. Each page is read on its own, so one failing doesn't stop the others. Values are
 // stored by the date the publisher gives, so reading the same page twice changes nothing.
@@ -347,6 +375,7 @@ export function loadPages(env) {
     const now = new Date().toISOString();
     const rows = [];
     const failed = [];
+    const fromCopy = [];
     const obs = (indicator, source, date, value, code, url) =>
       value == null || Number.isNaN(value)
         ? null
@@ -450,11 +479,25 @@ export function loadPages(env) {
         rows.push(...parse(await r.text(), url).filter(Boolean));
       } catch (err) {
         failed.push(`${id}: ${String((err && err.message) || err)}`);
+        const copy = await copyRows(env, id);
+        if (copy.length) {
+          rows.push(...copy);
+          fromCopy.push(id);
+        }
       }
     }
     if (!rows.length) throw new Error(failed.join("; ") || "No figures found");
     await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
-    return { rows: rows.length, detail: failed.length ? { failed } : null };
+    const detail = {
+      ...(failed.length ? { failed } : {}),
+      ...(fromCopy.length
+        ? { from_copy: fromCopy, copy_read_at: SOURCE_COPIES.retrieved_at }
+        : {}),
+    };
+    return {
+      rows: rows.length,
+      detail: Object.keys(detail).length ? detail : null,
+    };
   });
 }
 
@@ -481,6 +524,7 @@ export function loadStats(env) {
     const now = new Date().toISOString();
     const rows = [];
     const failed = [];
+    const fromCopy = [];
     const latest = {};
     const visible = (_name, _i, state) => state === "visible";
     const getBytes = async (url) => {
@@ -518,6 +562,12 @@ export function loadStats(env) {
         }
     } catch (err) {
       failed.push(`zimstat: ${String((err && err.message) || err)}`);
+      const copy = await copyRows(env, "zimstat-pdl");
+      if (copy.length) {
+        rows.push(...copy);
+        fromCopy.push("zimstat-pdl");
+        for (const r of copy) keep(r[0], r[3]);
+      }
     }
 
     // RBZ: the ZiG-era rates and the money supply. The rate rows from before April 2024 mix US
@@ -560,12 +610,26 @@ export function loadStats(env) {
         failed.push(`rbz ${kind}: ${String((err && err.message) || err)}`);
       }
     }
+    if (!rows.some((r) => r[1] === "rbz-stats")) {
+      const copy = await copyRows(env, "rbz-stats");
+      if (copy.length) {
+        rows.push(...copy);
+        fromCopy.push("rbz-stats");
+        for (const r of copy) keep(r[0], r[3]);
+      }
+    }
 
     if (!rows.length) throw new Error(failed.join("; ") || "No figures found");
     await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
     return {
       rows: rows.length,
-      detail: { latest, ...(failed.length ? { failed } : {}) },
+      detail: {
+        latest,
+        ...(failed.length ? { failed } : {}),
+        ...(fromCopy.length
+          ? { from_copy: fromCopy, copy_read_at: SOURCE_COPIES.retrieved_at }
+          : {}),
+      },
     };
   });
 }
