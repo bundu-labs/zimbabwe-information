@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Zimbabwe economy · live open data</title>
+    <title>Zim Economy · Zimbabwe's economy in open data</title>
+    <meta property="og:site_name" content="Zim Economy" />
+    <meta
+      property="og:title"
+      content="Zim Economy · Zimbabwe's economy in open data"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://economy.travel-info.co.zw/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Zim Economy" />
     <meta
       name="description"
       content="Zimbabwe's economy from several open sources side by side: World Bank and IMF figures compared, ZIMSTAT inflation, a province map, live weather and exchange rates."
@@ -736,6 +745,18 @@
         font-size: 12px;
       }
 
+      #tradeTop caption {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 600;
+        padding-bottom: 6px;
+      }
+      #tradeTop th[scope="row"] {
+        text-align: left;
+        color: var(--foreground);
+        font-size: 13px;
+      }
+
       /* Map */
       .map-card {
         padding: 0;
@@ -1037,7 +1058,7 @@
           <a
             class="brand"
             href="/"
-            aria-label="economy, travel-info.co.zw, home"
+            aria-label="Zim Economy, travel-info.co.zw, home"
           >
             <svg viewBox="0 0 375 375" aria-hidden="true">
               <path
@@ -1060,7 +1081,8 @@
               />
             </svg>
             <span
-              ><b>economy</b><small>Zimbabwe Travel Information</small></span
+              ><b>Zim Economy</b
+              ><small>Zimbabwe Travel Information</small></span
             >
           </a>
           <button
@@ -1127,6 +1149,20 @@
               >
                 <path d="M2 12h6l3-8 4 16 3-8h4" /></svg
               >Tourism and money flows</a
+            >
+            <a class="nav-item" href="#trade" data-nav
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7h14l-3-3M21 17H7l3 3" />
+                <circle cx="12" cy="12" r="2" /></svg
+              >Trade partners</a
             >
             <a class="nav-item" href="#region" data-nav
               ><svg
@@ -1350,7 +1386,7 @@
               <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <span class="title">Zimbabwe economy</span>
+          <span class="title">Zim Economy</span>
           <div class="actions">
             <label
               class="lbl"
@@ -1384,7 +1420,7 @@
           <section id="overview" aria-labelledby="h-overview">
             <div class="page-head">
               <span class="eyebrow">Live open data</span>
-              <h1 id="h-overview">Zimbabwe economy</h1>
+              <h1 id="h-overview">Zim Economy</h1>
               <p class="lede">
                 The main numbers for Zimbabwe's economy from several open
                 sources side by side, so you can see where they agree and where
@@ -1470,6 +1506,29 @@
               style="margin-bottom: 16px"
             ></div>
             <div class="grid charts" id="flowCharts"></div>
+          </section>
+
+          <section id="trade" aria-labelledby="h-trade">
+            <div class="sec-head">
+              <h2 id="h-trade">Trade partners</h2>
+              <p>
+                Who Zimbabwe sells to and buys from. The ten biggest partners by
+                goods traded in both directions, plus Indonesia and the United
+                Kingdom for comparison. Pick a country to see its trade with
+                Zimbabwe since 2010.
+              </p>
+            </div>
+            <div class="card" id="tradeTop"></div>
+            <div class="toolbar" style="margin-top: 16px">
+              <div
+                class="pills"
+                role="group"
+                aria-label="Partner country"
+                id="tradePills"
+              ></div>
+            </div>
+            <div class="grid charts" id="tradeChart"></div>
+            <p class="meta-line" id="tradeNote"></p>
           </section>
 
           <section id="region" aria-labelledby="h-region">
@@ -2463,6 +2522,139 @@
           renderChart(card, c);
         });
         renderRegion();
+        renderTrade();
+      }
+
+      /* ── Trade partners: IMF International Trade in Goods by partner ── */
+      let tradeCode = null;
+      function renderTrade() {
+        const t = DATA && DATA.trade;
+        const top = document.getElementById("tradeTop");
+        const pills = document.getElementById("tradePills");
+        const box = document.getElementById("tradeChart");
+        const note = document.getElementById("tradeNote");
+        if (!top) return;
+        top.textContent = "";
+        pills.textContent = "";
+        box.textContent = "";
+        if (!t || !t.ok) {
+          top.appendChild(
+            el(
+              "p",
+              "sub",
+              "Trade figures haven't loaded yet. Try again shortly.",
+            ),
+          );
+          return;
+        }
+        const bn = (v) => (v == null ? "n/a" : FMT.usd_bn(v / 1e9));
+        const tbl = el("table");
+        const cap = el(
+          "caption",
+          null,
+          `Top ten partners in ${t.year}, by exports plus imports (US$)`,
+        );
+        tbl.appendChild(cap);
+        const head = el("tr");
+        ["", "Partner", "Exports to", "Imports from", "Balance"].forEach(
+          (h) => {
+            const th = el("th", null, h);
+            th.scope = "col";
+            head.appendChild(th);
+          },
+        );
+        const thead = el("thead");
+        thead.appendChild(head);
+        tbl.appendChild(thead);
+        const tb = el("tbody");
+        t.top.forEach((r) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", null, String(r.rank)));
+          const name = el("th", null, r.partner_name);
+          name.scope = "row";
+          tr.appendChild(name);
+          tr.appendChild(el("td", "num", bn(r.exports_usd)));
+          tr.appendChild(el("td", "num", bn(r.imports_usd)));
+          tr.appendChild(
+            el(
+              "td",
+              "num",
+              (r.balance_usd >= 0 ? "+" : "−") + bn(Math.abs(r.balance_usd)),
+            ),
+          );
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        const wrap = el("div", "tbl-wrap");
+        wrap.appendChild(tbl);
+        top.appendChild(wrap);
+
+        if (!tradeCode || !t.partners.some((p) => p.code === tradeCode))
+          tradeCode = t.partners[0].code;
+        t.partners.forEach((p) => {
+          const b = el("button", "pill", p.name);
+          b.type = "button";
+          b.setAttribute("aria-pressed", String(p.code === tradeCode));
+          b.addEventListener("click", () => {
+            tradeCode = p.code;
+            renderTrade();
+          });
+          pills.appendChild(b);
+        });
+        const p = t.partners.find((x) => x.code === tradeCode);
+        const pts = (k) =>
+          p.points
+            .filter((x) => x[k] != null)
+            .map((x) => ({ year: x.year, value: x[k] / 1e6 }));
+        const last = p.points[p.points.length - 1];
+        const card = el("div", "card chart-card");
+        box.appendChild(card);
+        renderChart(card, {
+          id: "trade-" + p.code,
+          title: `Zimbabwe's trade with ${p.name}`,
+          unit: "US$ millions a year, IMF",
+          format: "usd_m",
+          compare: false,
+          summary: last
+            ? `In ${last.year} Zimbabwe sold ${FMT.usd_m((last.exports || 0) / 1e6)} of goods to ${p.name} and bought ${FMT.usd_m((last.imports || 0) / 1e6)}, ${last.balance >= 0 ? "a surplus" : "a deficit"} of ${FMT.usd_m(Math.abs(last.balance || 0) / 1e6)}.`
+            : null,
+          series: [
+            {
+              source: "exp",
+              name: "Exports to " + p.name,
+              ok: true,
+              points: pts("exports"),
+              colorVar: "--series-1",
+              emphasis: true,
+            },
+            {
+              source: "imp",
+              name: "Imports from " + p.name,
+              ok: true,
+              points: pts("imports"),
+              colorVar: "--series-2",
+            },
+            {
+              source: "bal",
+              name: "Balance",
+              ok: true,
+              points: pts("balance"),
+              colorVar: "--series-3",
+            },
+          ],
+          note: null,
+        });
+        note.textContent = "";
+        note.appendChild(
+          document.createTextNode(
+            "Source: " +
+              (t.source ? t.source.name : "IMF") +
+              ". Exports are valued free on board and imports including freight and insurance. Many figures are worked out from what the partner country reported. As of " +
+              (t.retrievedAt ? t.retrievedAt.slice(0, 10) : "today") +
+              ". ",
+          ),
+        );
+        if (t.source) note.appendChild(link(t.source.url, "Data and licence"));
       }
 
       /* ── Neighbours: one World Bank measure, five countries ─────────── */
@@ -2551,7 +2743,7 @@
         }
         renderChart(card, c);
         const by = el("p", "agree");
-        by.appendChild(document.createTextNode("Zimbabwe economy dashboard: "));
+        by.appendChild(document.createTextNode("Zim Economy: "));
         const a = link(
           location.origin +
             "/#" +

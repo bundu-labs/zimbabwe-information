@@ -177,6 +177,69 @@ export const SPEC = {
         ),
       },
     },
+    "/v1/trade/partners": {
+      get: {
+        tags: ["Data"],
+        operationId: "listTradePartners",
+        summary:
+          "Zimbabwe's biggest trading partners in a year, by exports plus imports",
+        description:
+          "From the IMF's International Trade in Goods by partner country. Values are US dollars. " +
+          "Without a year, the latest year with import figures.",
+        parameters: [
+          {
+            name: "year",
+            in: "query",
+            schema: { type: "integer", minimum: 2010, maximum: 2035 },
+          },
+          {
+            name: "limit",
+            in: "query",
+            schema: { type: "integer", minimum: 1, maximum: 50, default: 10 },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The partners, ranked")),
+      },
+    },
+    "/v1/trade": {
+      get: {
+        tags: ["Data"],
+        operationId: "getTrade",
+        summary:
+          "Exports, imports and the trade balance with one or more partner countries, year by year",
+        description:
+          "partner takes ISO 3166 alpha-3 codes, comma-separated (up to 10), such as ZAF,ARE,CHN. " +
+          "From the IMF's International Trade in Goods by partner country, since 2010.",
+        parameters: [
+          {
+            name: "partner",
+            in: "query",
+            required: true,
+            schema: {
+              type: "string",
+              pattern: "^[A-Z]{3}(,[A-Z]{3}){0,9}$",
+              examples: ["ZAF,ARE,CHN"],
+            },
+          },
+          {
+            name: "from",
+            in: "query",
+            schema: { type: "integer", minimum: 2010, maximum: 2035 },
+          },
+          {
+            name: "to",
+            in: "query",
+            schema: { type: "integer", minimum: 2010, maximum: 2035 },
+          },
+          {
+            name: "format",
+            in: "query",
+            schema: { type: "string", enum: ["json", "csv"], default: "json" },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The trade figures", true)),
+      },
+    },
     "/v1/events": {
       get: {
         tags: ["Data"],

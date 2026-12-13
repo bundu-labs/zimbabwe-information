@@ -88,13 +88,66 @@ async function cached(request, ctx, path, build, freshSeconds) {
   return res;
 }
 
-async function apiData(request, ctx) {
+// Zimbabwe's top trading partners and its trade with each since 2010, from the data API's D1
+// (the IMF's International Trade in Goods by partner country). Indonesia and the United Kingdom
+// are always included, so they can be compared even when they aren't in the top ten.
+const ALSO_SHOW = ["IDN", "GBR"];
+async function loadTrade(env) {
+  if (!env.DATA) return { ok: false, error: "Data API not bound" };
+  const get = async (path) => {
+    const r = await env.DATA.fetch("https://api.travel-info.co.zw" + path);
+    if (!r.ok) throw new Error(`Data API answered ${r.status}`);
+    return r.json();
+  };
+  try {
+    const top = await get("/v1/trade/partners?limit=10");
+    const codes = [
+      ...top.data.map((p) => p.partner),
+      ...ALSO_SHOW.filter((c) => !top.data.some((p) => p.partner === c)),
+    ];
+    const series = await get(`/v1/trade?partner=${codes.join(",")}`);
+    const src = Object.values(series.sources || {})[0] || null;
+    return {
+      ok: true,
+      year: top.year,
+      top: top.data,
+      partners: codes.map((c) => ({
+        code: c,
+        name: series.meta.partners[c],
+        top: top.data.some((p) => p.partner === c),
+        points: series.data
+          .filter((r) => r.partner === c)
+          .sort((a, b) => a.year - b.year)
+          .map((r) => ({
+            year: r.year,
+            exports: r.exports_usd,
+            imports: r.imports_usd,
+            balance: r.balance_usd,
+          })),
+      })),
+      source: src && {
+        name: src.publisher + ", " + src.name,
+        url: src.url,
+        licence: src.licence,
+        licence_url: src.licence_url,
+      },
+      retrievedAt: series.data.reduce(
+        (a, r) => (r.retrieved_at > a ? r.retrieved_at : a),
+        "",
+      ),
+    };
+  } catch (err) {
+    return { ok: false, error: reason(err) };
+  }
+}
+
+async function apiData(request, env, ctx) {
   return cached(
     request,
     ctx,
     "/api/data",
     async () => {
-      const [charts, fx, region, zimstatWatch] = await Promise.all([
+      const [charts, fx, region, zimstatWatch, trade] = await Promise.all([
         loadCharts(),
         loadFx(),
         loadRegion(),
@@ -102,6 +155,7 @@ async function apiData(request, ctx) {
           cpiKey: ZIMSTAT_CPI.monthKey,
           tourismKey: TOURISM_LATEST.quarterKey,
         }).catch((err) => ({ error: reason(err) })),
+        loadTrade(env),
       ]);
       const body = {
         fetchedAt: new Date().toISOString(),
@@ -113,12 +167,14 @@ async function apiData(request, ctx) {
         tourismLatest: TOURISM_LATEST,
         zimstatWatch,
         chinaFinance: CHINA_FINANCE,
+        trade,
         events: EVENTS,
       };
       const complete =
         fx.ok &&
         charts.every((c) => c.series.every((s) => s.ok)) &&
-        region.every((r) => r.ok);
+        region.every((r) => r.ok) &&
+        trade.ok;
       return { res: json(body, DATA_SECONDS), complete };
     },
     DATA_SECONDS,
@@ -243,7 +299,7 @@ export default {
     const url = new URL(request.url);
     if (request.method !== "GET" && request.method !== "HEAD")
       return new Response("Method not allowed", { status: 405 });
-    if (url.pathname === "/api/data") return apiData(request, ctx);
+    if (url.pathname === "/api/data") return apiData(request, env, ctx);
     if (url.pathname === "/api/weather") return apiWeather(request, env, ctx);
     if (url.pathname === "/api/provinces") return apiProvinces(request, ctx);
     if (url.pathname.startsWith("/maps/")) return maps(request, env, ctx, url);

@@ -127,7 +127,8 @@ export const PRIVATE_SPEC = {
             required: true,
             schema: {
               type: "string",
-              pattern: "^(observations|fx_rates|weather_daily)\\.(csv|jsonl)$",
+              pattern:
+                "^(observations|fx_rates|weather_daily|trade_partners)\\.(csv|jsonl)$",
             },
           },
         ],
@@ -152,7 +153,13 @@ export const PRIVATE_SPEC = {
             required: true,
             schema: {
               type: "string",
-              enum: ["observations", "fx_rates", "weather_daily", "loads"],
+              enum: [
+                "observations",
+                "fx_rates",
+                "weather_daily",
+                "trade_partners",
+                "loads",
+              ],
             },
           },
           {

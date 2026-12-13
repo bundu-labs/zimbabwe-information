@@ -90,6 +90,21 @@ export const SOURCES = [
     note: "Kept on the private side only. Snapshotted once a day from 13 December 2026.",
   },
   {
+    id: "imf-imts",
+    name: "International Trade in Goods (by partner country)",
+    publisher: "International Monetary Fund",
+    url: "https://data.imf.org/en/datasets/IMF.STA:IMTS",
+    licence: "IMF copyright and usage terms",
+    licence_url: "https://www.imf.org/en/About/copyright-and-terms",
+    attribution:
+      "International Monetary Fund, International Trade in Goods (by partner country)",
+    public: true,
+    allow_training: false,
+    training_note:
+      "The IMF's terms don't permit training large language models without its explicit permission (copyright@imf.org).",
+    note: "Exports free on board and imports including freight and insurance, in US dollars. Many of Zimbabwe's figures are mirror data, worked out from what the partner country reported (derivation M).",
+  },
+  {
     id: "aiddata",
     name: "Global Chinese Development Finance Dataset v3.0",
     publisher: "AidData, William & Mary",
