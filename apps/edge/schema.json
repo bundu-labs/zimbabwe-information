@@ -1,0 +1,3708 @@
+{
+  "organization": {
+    "@type": "Organization",
+    "@id": "https://www.travel-info.co.zw/#organization",
+    "name": "Zimbabwe Travel Information",
+    "url": "https://www.travel-info.co.zw",
+    "sameAs": [
+      "https://www.facebook.com/groups/zimbabwetravelinfo",
+      "https://discord.gg/dzHWFB44yw"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+263-774-111061",
+      "contactType": "customer service",
+      "email": "hi@travel-info.co.zw",
+      "areaServed": "ZW",
+      "availableLanguage": ["English"]
+    }
+  },
+  "pages": {
+    "/introduction": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/introduction#faq",
+        "url": "https://www.travel-info.co.zw/introduction",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a visa for Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most visitors do. Citizens of most SADC countries are visa-exempt. UK, US, EU, Canadian and Australian citizens can get a visa on arrival or an e-visa before travelling. Check your nationality on our visa guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe safe for tourists?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for most travellers. The main tourist areas are safe and welcoming. Take normal precautions against petty theft in cities, don't drive at night and follow your guide's instructions in the parks. Read our full travel advice page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What currency should I take to Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "US dollars in cash, in small, clean notes. Cards work in hotels and larger businesses, but many smaller places are cash only. See the money guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best time to visit Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "May to October for wildlife, with September and October the peak. Victoria Falls is at its fullest from February to May. See when to visit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need malaria tablets for Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most likely, yes. Official advice treats malaria as a risk everywhere except Harare and Bulawayo. Risk is highest in the low-lying safari areas: Victoria Falls, Hwange, Kariba, Mana Pools and Gonarezhou. Ask a travel clinic about antimalarials. See health and safety."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many days do I need in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seven days covers Victoria Falls and Hwange. Ten to fourteen days lets you add Mana Pools, Matobo, Great Zimbabwe or the Eastern Highlands. See our itineraries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I visit both sides of Victoria Falls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The KAZA UniVisa, when available, covers Zimbabwe and Zambia. Otherwise buy a Zambian day visa at the bridge. The Zimbabwean side has more of the falls in view."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe expensive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Safari lodges are priced in US dollars and are comparable to Botswana or Zambia at the top end. Budget travel is possible from around $50 a day using backpackers, campsites and local transport."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/introduction#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/about-zimbabwe": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/about-zimbabwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/when-to-visit": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/when-to-visit#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/people-and-tribes": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/people-and-tribes#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/languages-and-totems": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/languages-and-totems#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-12-13T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/art-and-music": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/art-and-music#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/cuisine": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/cuisine#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/festivals-and-events": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/festivals-and-events#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/shopping-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/shopping-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/culture/religious-sites": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/culture/religious-sites#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/animals-and-birds": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/animals-and-birds#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/birding-in-zimbabwe": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/birding-in-zimbabwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/national-parks-and-reserves": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/national-parks-and-reserves#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/best-time-for-safari": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/best-time-for-safari#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/big-five-in-zimbabwe": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/big-five-in-zimbabwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/painted-dogs": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/painted-dogs#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/wildlife/conservation-efforts": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/wildlife/conservation-efforts#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/activities-and-experiences": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/activities-and-experiences#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/water-sports": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/water-sports#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/hiking-and-trekking": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/hiking-and-trekking#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/nightlife-entertainment": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/nightlife-entertainment#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/photography-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/photography-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/wellness-spa": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/wellness-spa#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/visas-and-entry": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/visas-and-entry#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/currency-and-money": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/currency-and-money#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/park-fees": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/park-fees#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/travel-advice": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/essentials/travel-advice#faq",
+        "url": "https://www.travel-info.co.zw/essentials/travel-advice",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe safe for tourists in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for most travellers who take sensible precautions. The US and Australia rate Zimbabwe at level 2 of 4. The UK doesn't advise against travel to any part of the country. Most risks are petty crime in cities, road accidents and wildlife."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Victoria Falls safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Victoria Falls is a busy, well-policed tourist town. Watch out for pickpockets and money-change scams on the main streets, and avoid walking alone at night, partly because elephants and buffalo also walk through town."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Harare safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Harare's suburbs, restaurants and hotels are generally safe. Take care in the city centre, especially after dark, and keep valuables out of sight in the car because of smash-and-grab theft at traffic lights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to drive in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Main roads are drivable during the day. Avoid driving at night, carry the required safety kit, expect police roadblocks and always ask for a receipt if you are fined."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need travel insurance for Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Make sure it covers medical evacuation to South Africa and any adventure activities you plan, such as rafting, bungee jumping or walking safaris."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the emergency number in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dial 999 for all emergencies. From a mobile, dial 112 (Econet) or 114 (NetOne); from a landline, the toll-free number is 0800 3222 911. For police, dial 995, and for fire, 993. Your lodge or operator is often the fastest source of help."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/travel-advice#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/travel-insurance": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/essentials/travel-insurance#faq",
+        "url": "https://www.travel-info.co.zw/essentials/travel-insurance",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is travel insurance required to enter Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, it isn't an entry requirement. But the UK FCDO tells travellers to have appropriate insurance for local treatment and medical evacuation, and some lodges and operators ask for your policy details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my health insurance at home cover me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually not fully, and most home health plans don't cover medical evacuation abroad. Check with your provider, and buy travel insurance to fill the gaps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my credit card's travel insurance be enough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sometimes, but card cover often has low medical limits and excludes adventure activities. Read the policy wording and compare it with the checklist above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does insurance cover the Victoria Falls bungee and rafting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if the policy says so. Many standard policies exclude them or need an add-on. Ask before you buy and get written confirmation."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/travel-insurance#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/beitbridge-border": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/beitbridge-border#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/distances": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/distances#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/airport-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/airport-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/transportation": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/transportation#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/weather-by-month": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/weather-by-month#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/weather-by-region": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/weather-by-region#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/public-holidays": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/public-holidays#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/health-and-safety": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/health-and-safety#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/accommodation": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/accommodation#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/communication": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/communication#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/packing-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/packing-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/safari-etiquette": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/safari-etiquette#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/responsible-tourism": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/responsible-tourism#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/local-customs": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/local-customs#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/tipping-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/tipping-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/essentials/accessibility-guide": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/essentials/accessibility-guide#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/provinces-regions": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/provinces-regions#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/adventure/things-to-do-by-region": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/adventure/things-to-do-by-region#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/victoria-falls": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/victoria-falls#place",
+        "name": "Victoria Falls",
+        "description": "Guide to Victoria Falls, one of the Seven Natural Wonders of the World. Viewing points, activities, best time to visit, and accommodation options nearby.",
+        "url": "https://www.travel-info.co.zw/destinations/victoria-falls",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.9243,
+          "longitude": 25.8572
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/victoria-falls#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/victoria-falls#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/victoria-falls-zimbabwe-vs-zambia": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/victoria-falls-zimbabwe-vs-zambia#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/zambezi-national-park": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/zambezi-national-park#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/hwange": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/hwange#place",
+        "name": "Hwange National Park",
+        "description": "Plan your visit to Hwange National Park, Zimbabwe's largest game reserve. Safari lodges, elephant herds, best seasons, and how to book game drives.",
+        "url": "https://www.travel-info.co.zw/destinations/hwange",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.3667,
+          "longitude": 26.5
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/hwange#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/hwange#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/great-zimbabwe": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/great-zimbabwe#place",
+        "name": "Great Zimbabwe",
+        "description": "Visit Great Zimbabwe, a UNESCO World Heritage Site and the largest ancient stone construction south of the Sahara. Touring tips, history, and how to get there.",
+        "url": "https://www.travel-info.co.zw/destinations/great-zimbabwe",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.2744,
+          "longitude": 30.9339
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/great-zimbabwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/great-zimbabwe#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/mana-pools": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/mana-pools#place",
+        "name": "Mana Pools National Park",
+        "description": "Plan your trip to Mana Pools National Park, a UNESCO site on the Zambezi River. Walking safaris, canoe trips, wildlife, and remote bush camps.",
+        "url": "https://www.travel-info.co.zw/destinations/mana-pools",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -15.75,
+          "longitude": 29.4
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/mana-pools#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/mana-pools#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/matusadona": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/matusadona#place",
+        "name": "Matusadona National Park",
+        "description": "Matusadona National Park on Lake Kariba's southern shore: black rhino back in 2026, boat and fly-in access, 2026 park fees, camps and when to go.",
+        "url": "https://www.travel-info.co.zw/destinations/matusadona",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -16.75,
+          "longitude": 28.4167
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/matusadona#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/matusadona#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/chizarira": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/chizarira#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/matobo-hills": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/matobo-hills#place",
+        "name": "Matobo Hills",
+        "description": "Explore Matobo Hills National Park with its balancing granite boulders, ancient San rock art, black eagle colonies, and rhino tracking near Bulawayo.",
+        "url": "https://www.travel-info.co.zw/destinations/matobo-hills",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.5,
+          "longitude": 28.5
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/matobo-hills#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/matobo-hills#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/lake-kariba": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/lake-kariba#place",
+        "name": "Lake Kariba",
+        "description": "Lake Kariba guide: 280 km of lake on the Zambezi, houseboats, tiger fishing, the Kariba–Mlibizi car ferry (2026 fares), getting there from Harare and when to go.",
+        "url": "https://www.travel-info.co.zw/destinations/lake-kariba",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -16.5167,
+          "longitude": 28.8
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/lake-kariba#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/lake-kariba#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/gonarezhou": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/gonarezhou#place",
+        "name": "Gonarezhou National Park",
+        "description": "Gonarezhou, Zimbabwe's second-largest national park: the Chilojo Cliffs, 11,500 elephants, 2026 fees, campsites and bush camps, gates, closures and how to get there.",
+        "url": "https://www.travel-info.co.zw/destinations/gonarezhou",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -21.5,
+          "longitude": 31.5
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/gonarezhou#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/gonarezhou#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/save-valley-and-malilangwe": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/save-valley-and-malilangwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/umfurudzi": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/umfurudzi#place",
+        "name": "Umfurudzi",
+        "description": "Umfurudzi Park guide: a 760 km² safari area about 130 km north-east of Harare, with game drives, guided walks, camping, chalets and 2026 fees.",
+        "url": "https://www.travel-info.co.zw/destinations/umfurudzi",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.0165,
+          "longitude": 31.806
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/umfurudzi#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/umfurudzi#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/harare": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/harare#place",
+        "name": "Harare",
+        "description": "Travel guide to Harare, Zimbabwe's capital. Top attractions, galleries, markets, day trips, and practical tips for visiting the Sunshine City.",
+        "url": "https://www.travel-info.co.zw/destinations/harare",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.8292,
+          "longitude": 31.0522
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/harare#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/harare#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/bulawayo": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/bulawayo#place",
+        "name": "Bulawayo",
+        "description": "Travel guide to Bulawayo, Zimbabwe's second-largest city. Colonial architecture, museums, Matobo Hills and Khami day trips, and practical tips.",
+        "url": "https://www.travel-info.co.zw/destinations/bulawayo",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.1325,
+          "longitude": 28.5833
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/bulawayo#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/bulawayo#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/bulawayo-street-names": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/bulawayo-street-names#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/gweru-street-names": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/gweru-street-names#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/mutare": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/mutare#place",
+        "name": "Mutare",
+        "description": "Guide to Mutare, Zimbabwe's eastern gateway city. Attractions, Mozambique border access, Bvumba day trips, and excursions from the Eastern Highlands hub.",
+        "url": "https://www.travel-info.co.zw/destinations/mutare",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.9707,
+          "longitude": 32.6709
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/mutare#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/mutare#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/masvingo": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/masvingo#place",
+        "name": "Masvingo",
+        "description": "Guide to Masvingo, gateway to Great Zimbabwe, Lake Mutirikwi, and Gonarezhou. Attractions, park fees, distances and practical tips for this historic provincial capital.",
+        "url": "https://www.travel-info.co.zw/destinations/masvingo",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.0744,
+          "longitude": 30.8328
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/masvingo#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/masvingo#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/gweru": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/gweru#place",
+        "name": "Gweru",
+        "description": "Guide to Gweru, Zimbabwe's Midlands capital and home to Antelope Park. A convenient road trip stop between Harare and Bulawayo with unique wildlife encounters.",
+        "url": "https://www.travel-info.co.zw/destinations/gweru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.45,
+          "longitude": 29.8167
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/gweru#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/gweru#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/eastern-highlands": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/eastern-highlands#place",
+        "name": "Eastern Highlands",
+        "description": "Guide to Zimbabwe's Eastern Highlands along the Mozambique border. Nyanga, Chimanimani, Bvumba, hiking trails, waterfalls, and cool-climate mountain retreats.",
+        "url": "https://www.travel-info.co.zw/destinations/eastern-highlands",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.95,
+          "longitude": 32.75
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/eastern-highlands#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/eastern-highlands#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/nyanga": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/nyanga#place",
+        "name": "Nyanga National Park",
+        "description": "Visit Nyanga National Park in Zimbabwe's misty highlands. Hiking trails, waterfalls, trout fishing, and mountain lodges in the cool Eastern Highlands retreat.",
+        "url": "https://www.travel-info.co.zw/destinations/nyanga",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.2167,
+          "longitude": 32.75
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/nyanga#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/nyanga#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/bvumba": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/bvumba#place",
+        "name": "Bvumba Mountains",
+        "description": "Explore the Bvumba Mountains near Mutare with botanical gardens, rare birds, luxury mountain lodges, and views stretching into Mozambique's lowlands.",
+        "url": "https://www.travel-info.co.zw/destinations/bvumba",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.1,
+          "longitude": 32.75
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/bvumba#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/bvumba#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/chimanimani": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/chimanimani#place",
+        "name": "Chimanimani",
+        "description": "Guide to Chimanimani, Zimbabwe's top hiking destination. Mountain treks, waterfalls, village life, and trail maps in the Eastern Highlands near Mozambique.",
+        "url": "https://www.travel-info.co.zw/destinations/chimanimani",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.8,
+          "longitude": 32.8667
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/chimanimani#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/chimanimani#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/chinhoyi-caves": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/chinhoyi-caves#place",
+        "name": "Chinhoyi Caves",
+        "description": "Visit Chinhoyi Caves with crystal-clear blue pools, cave diving, and ancient geology. A popular day trip from Harare or stop en route to Lake Kariba.",
+        "url": "https://www.travel-info.co.zw/destinations/chinhoyi-caves",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.35,
+          "longitude": 30.1333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/chinhoyi-caves#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/chinhoyi-caves#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/lake-chivero": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/lake-chivero#place",
+        "name": "Lake Chivero",
+        "description": "Visit Lake Chivero Recreational Park, just 30 minutes from Harare. Game drives, boating, bird watching, and fishing at the capital's closest wildlife escape.",
+        "url": "https://www.travel-info.co.zw/destinations/lake-chivero",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.9,
+          "longitude": 30.8167
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/lake-chivero#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/lake-chivero#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/domboshava": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/domboshava#place",
+        "name": "Domboshava",
+        "description": "Visit Domboshava National Monument with ancient rock art, granite formations, and panoramic views just 30 km from Harare. A top day trip from the capital.",
+        "url": "https://www.travel-info.co.zw/destinations/domboshava",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.6167,
+          "longitude": 31.1667
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/domboshava#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/domboshava#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/secondary-destinations": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/secondary-destinations#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/small-towns": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/small-towns#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/destinations/hidden-gems": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/destinations/hidden-gems#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/first-time-visitors": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/first-time-visitors#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/quick-itineraries": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/quick-itineraries#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/sample-itineraries": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/sample-itineraries#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/zimbabwe-itineraries": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/zimbabwe-itineraries#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/budget-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/budget-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/luxury-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/luxury-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/family-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/family-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/couples-travel": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/planning/couples-travel#faq",
+        "url": "https://www.travel-info.co.zw/planning/couples-travel",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe safe for couples?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Zimbabwe is safe for couples who take normal precautions. Safety Considerations:; The US rates Zimbabwe at level 2 of 4 (\"exercise increased caution\"); Main risks: petty crime in city centres, road accidents and wildlife; Safari lodges arrange transfers and are generally secure; English widely spoken (easy to get help) Specific to Couples:; Keep public affection low-key, especially outside tourist areas; Hotels accustomed to unmarried couples; Honeymoon couples receive special attention See: Travel advice for detailed information"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do we need to be married for honeymoon specials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Short answer: Most lodges honor \"honeymoon\" for committed couples within celebration period. Reality:; Marriage certificate usually requested; Some lodges flexible for civil partnerships; \"Anniversary\" celebrations also honored; \"Romantic celebration\" often sufficient; Be honest when booking LGBTQ+ Couples:; Sex between men is illegal in Zimbabwe, and the constitution prohibits same-sex marriage; Prosecutions are rare, according to the UK FCDO, but public affection is best avoided; Lodges are generally discreet and respectful; Book through operators who can advise See: LGBTQ+ travel guide"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we customize our itinerary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely! Couples' trips should be personalized. Customization Options:; Mix lodge styles (luxury + budget); Choose activity balance (adventure vs. relaxation); Adjust pace (fast-paced vs. leisurely); Select specific lodges; Add/remove destinations; Extend/shorten stays Work With:; Safari operators (specialize in custom itineraries); Lodge direct bookings (more flexibility); Our booking service - we arrange custom couples' trips Popular Customizations:; More/less adventure activities; Photography-focused safaris; Wellness/spa emphasis; Specific wildlife priorities; Cultural immersion additions; Beach extensions"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if we have different interests?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe offers variety - easy to balance different preferences! Common Scenarios: One Loves Wildlife, One Less So:; Mix safari with non-safari (Victoria Falls, Eastern Highlands); Choose lodges with spa (one safaris, one relaxes); Shorter safari stays (2-3 days vs. week-long); Victoria Falls offers non-wildlife activities One Adventurous, One Cautious:; Split activities (one rafts, one sunset cruises); Choose moderate adventures both enjoy; Game drives (adventure without extreme); Each do one \"stretch\" activity Different Fitness Levels:; Game drives (no fitness required); Walking safaris (adjust distance/pace); Choose lodges with varied activity levels; Rest days built in Solution: Zimbabwe's diversity means compromises needn't feel like compromises"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/couples-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/solo-travel": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/planning/solo-travel#faq",
+        "url": "https://www.travel-info.co.zw/planning/solo-travel",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will I be the only solo traveler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Definitely not! Solo travelers are common in Zimbabwe, especially: Backpackers in their 20s-30s; Career-break travelers (30s-40s); Retired adventurers (50s-70s); Gap year students; People between life chapters You'll meet other solos constantly at hostels, on safaris, and during activities. Many people start solo and end up traveling with new friends."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I join a safari as a solo traveler?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Group Safari Tours:; Book through safari operators offering \"join-in\" safaris; Hostels can connect you with others (same dates, split private tour); Tour operators pair solos regularly; Mobile safari companies have set departures you join Finding Safari Buddies:; Post in Zimbabwe travel groups online before departure; Ask hostel to connect you with others; Many solo travelers team up at Victoria Falls; Safari operators can match you with small groups Solo Safari Options:; Join overland truck tours (20-40 people, always solos); Mobile camping safaris (4-8 people usually); Self-drive if confident (though better with partner); Day safaris from lodges (no solo penalty)"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I get sick or injured?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preparation:; Travel insurance essential (medical evacuation coverage); Basic first aid kit; Know your accommodation's location; Save emergency contacts in phone If It Happens:; Tell accommodation staff immediately - they help; Travel insurance 24/7 hotlines; Private clinics in Harare and Victoria Falls; private medical rescue (MARS, ACE) for emergencies; Other travelers often help; Embassies can assist nationals Common Issues:; Traveler's diarrhea: Very common, usually passes; Sunburn: Serious in Africa, use SPF50+; Dehydration: Drink constantly, especially on safari; Minor injuries: First aid at most lodges/hostels; Malaria: Prevention essential, symptoms need immediate care Reality:; Most solos travel entire trip without issues; Accommodations experienced helping solo travelers; Private medical care is adequate in Harare; serious cases are often evacuated to South Africa; Fellow travelers remarkably helpful"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change my mind about traveling solo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely! Solo travel is flexible: If You Want More Company:; Join group tours partway through; Team up with people you meet; Extend time at social hostels; Book multi-day group activities If You Want More Alone Time:; Skip hostel common areas; Book private rooms; Take solo hikes; Self-catering instead of restaurants; Choose quieter destinations The Beauty of Solo:; You control social dial; Social when you want, alone when you want; No compromises on itinerary; Can change plans instantly; Meet people organically Common Pattern:; Start nervous → quickly make friends → happily toggle between social/solo → leave more confident"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the age range for solo travelers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All ages travel solo successfully: 20s:; Most common in hostels; Often gap year or post-university; Budget-focused; Very social 30s-40s:; Career breaks, sabbaticals; Mix budget and comfort; Often join mid-range tours; Balance social and quiet time 50s+:; More common than you'd think; Often post-divorce or newly retired; Tend toward mid-range to luxury; Join small group tours or private guides; Warmly welcomed everywhere Solo Travel Doesn't Mean Young:; Zimbabwe attracts all ages; Respect for elders means older solos often receive extra kindness; Safari lodges have all ages; Many activities suit any age Age-Specific Tips:; Younger: Hostels perfect for meeting same age; Older: Small group tours great for solo 40+; Any age: Professional guides make safari accessible to all"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/solo-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/group-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/group-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/senior-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/senior-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/lgbtq-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/lgbtq-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/destination-weddings": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/destination-weddings#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/safari-planning": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/safari-planning#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/walking-and-canoe-safaris": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/walking-and-canoe-safaris#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/zimbabwe-vs-zambia-vs-botswana": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/zimbabwe-vs-zambia-vs-botswana#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-21T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/planning/business-travel": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/planning/business-travel#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/business/coworking-spaces": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/business/coworking-spaces#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/business/business-dining": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/business/business-dining#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/business/embassies-consulates": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/business/embassies-consulates#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/index": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/index#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/precolonial-kingdoms": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/precolonial-kingdoms#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/great-zimbabwe": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/great-zimbabwe#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-12-13T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/ndebele-kingdom": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/ndebele-kingdom#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/colonial-era-and-independence": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/colonial-era-and-independence#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/harare": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/harare#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-12-13T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/bulawayo": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/bulawayo#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-12-13T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/history/mutare": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/history/mutare#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-12-13T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/unesco-world-heritage": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/unesco-world-heritage#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/khami-ruins": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/heritage/khami-ruins#place",
+        "name": "Khami Ruins",
+        "description": "Visit Khami Ruins, Zimbabwe's second UNESCO World Heritage Site near Bulawayo. Torwa dynasty capital with terraced walls, a museum, and guided tour options.",
+        "url": "https://www.travel-info.co.zw/heritage/khami-ruins",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.1583,
+          "longitude": 28.4417
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/khami-ruins#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/heritage/khami-ruins#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/naletale-ruins": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/heritage/naletale-ruins#place",
+        "name": "Naletale Ruins",
+        "description": "Explore Naletale Ruins, a masterpiece of Rozvi-era stone architecture. Zimbabwe's most intricate decorative wall patterns, visiting tips, and how to get there.",
+        "url": "https://www.travel-info.co.zw/heritage/naletale-ruins",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.4833,
+          "longitude": 29.7333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/naletale-ruins#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/heritage/naletale-ruins#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/dhlo-dhlo-ruins": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/heritage/dhlo-dhlo-ruins#place",
+        "name": "Danangombe (Dhlo Dhlo) Ruins",
+        "description": "Visit Danangombe (Dhlo Dhlo) ruins, the last capital of the Rozvi Empire. Stone walls, royal enclosures, and pre-colonial history in Zimbabwe's Midlands.",
+        "url": "https://www.travel-info.co.zw/heritage/dhlo-dhlo-ruins",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.7833,
+          "longitude": 29.2333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/dhlo-dhlo-ruins#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/heritage/dhlo-dhlo-ruins#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/ziwa-ruins": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/heritage/ziwa-ruins#place",
+        "name": "Ziwa National Monument",
+        "description": "Visit Ziwa National Monument in the Eastern Highlands. Ancient agricultural terraces, stone-lined pit structures, and a unique archaeological site near Nyanga.",
+        "url": "https://www.travel-info.co.zw/heritage/ziwa-ruins",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.6833,
+          "longitude": 32.3333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/ziwa-ruins#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/heritage/ziwa-ruins#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/heritage/minor-ruins": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/heritage/minor-ruins#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/index": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/index#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/matobo-rock-art": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/matobo-rock-art#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/nswatugi-cave": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/rock-art/nswatugi-cave#place",
+        "name": "Nswatugi Cave",
+        "description": "Explore Nswatugi Cave in Matobo Hills, one of Zimbabwe's most spectacular rock art galleries with life-sized giraffe paintings and thousands of San artworks.",
+        "url": "https://www.travel-info.co.zw/rock-art/nswatugi-cave",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.5333,
+          "longitude": 28.5333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/nswatugi-cave#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/rock-art/nswatugi-cave#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/pomongwe-cave": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/rock-art/pomongwe-cave#place",
+        "name": "Pomongwe Cave",
+        "description": "Visit Pomongwe Cave in Matobo Hills, one of southern Africa's most archaeologically important sites with 40,000 years of human occupation and rich San rock art.",
+        "url": "https://www.travel-info.co.zw/rock-art/pomongwe-cave",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.5167,
+          "longitude": 28.4833
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/pomongwe-cave#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/rock-art/pomongwe-cave#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/chikupo-cave": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/rock-art/chikupo-cave#place",
+        "name": "Chikupo Rock Art Shelter",
+        "description": "Visit Chikupo Rock Art Shelter in Guruve District, home to Zimbabwe's finest formling paintings and exceptional San trance imagery in a remote cave setting.",
+        "url": "https://www.travel-info.co.zw/rock-art/chikupo-cave",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -16.65,
+          "longitude": 30.25
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/chikupo-cave#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/rock-art/chikupo-cave#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/zombepata-cave": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/rock-art/zombepata-cave#place",
+        "name": "Zombepata Cave",
+        "description": "Explore Zombepata Cave with its rare San rock art including formlings, porcupines, ostriches, and white zebras. Location, access details, and visiting tips.",
+        "url": "https://www.travel-info.co.zw/rock-art/zombepata-cave",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -16.5333,
+          "longitude": 30.1833
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/zombepata-cave#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/rock-art/zombepata-cave#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/rock-art/mashonaland-sites": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/rock-art/mashonaland-sites#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/geological/index": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/geological/index#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/geological/balancing-rocks": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/geological/balancing-rocks#place",
+        "name": "Balancing Rocks of Zimbabwe",
+        "description": "Discover Zimbabwe's iconic balancing rocks - natural granite formations sculpted over billions of years, featured on the national currency",
+        "url": "https://www.travel-info.co.zw/geological/balancing-rocks",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.8917,
+          "longitude": 31.15
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/geological/balancing-rocks#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/geological/balancing-rocks#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/geological/ngomakurira": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/geological/ngomakurira#place",
+        "name": "Ngomakurira Mountain",
+        "description": "Hike the sacred Ngomakurira Mountain - 'the place of drums' with spectacular balancing rocks, ancient rock art, and spiritual significance near Harare",
+        "url": "https://www.travel-info.co.zw/geological/ngomakurira",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.6,
+          "longitude": 31.3
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/geological/ngomakurira#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/geological/ngomakurira#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/index": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/index#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/worlds-view-nyanga": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga#place",
+        "name": "World's View (Nyanga)",
+        "description": "Visit World's View in Nyanga National Park, a stunning viewpoint over the Eastern Highlands with panoramic views stretching to Mozambique's coastal plains.",
+        "url": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.2167,
+          "longitude": 32.7333
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/worlds-view-matobo": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/worlds-view-matobo#place",
+        "name": "World's View (Matobo)",
+        "description": "Visit World's View in Matobo Hills, Cecil Rhodes' burial site and one of Zimbabwe's most dramatic viewpoints overlooking endless granite kopjes and wilderness.",
+        "url": "https://www.travel-info.co.zw/scenic/worlds-view-matobo",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.55,
+          "longitude": 28.5167
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/worlds-view-matobo#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/worlds-view-matobo#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/chilojo-cliffs": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/chilojo-cliffs#place",
+        "name": "Chilojo Cliffs",
+        "description": "See the Chilojo Cliffs in Gonarezhou National Park, dramatic red sandstone formations rising 180 meters above the Runde River. Viewpoints and best times.",
+        "url": "https://www.travel-info.co.zw/scenic/chilojo-cliffs",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -21.65,
+          "longitude": 31.4833
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/chilojo-cliffs#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/chilojo-cliffs#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/mtarazi-falls": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/mtarazi-falls#place",
+        "name": "Mtarazi Falls",
+        "description": "Hike to Mtarazi Falls, Zimbabwe's highest waterfall with a 762-meter combined drop in the Eastern Highlands. Trail details, viewpoints, and how to get there.",
+        "url": "https://www.travel-info.co.zw/scenic/mtarazi-falls",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.9833,
+          "longitude": 32.85
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/mtarazi-falls#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/mtarazi-falls#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/pungwe-falls": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/pungwe-falls#place",
+        "name": "Pungwe Falls",
+        "description": "Visit Pungwe Falls, a dramatic 240-meter cascade hidden in misty montane forest in Zimbabwe's Eastern Highlands. Hiking trail, access, and best seasons.",
+        "url": "https://www.travel-info.co.zw/scenic/pungwe-falls",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -18.85,
+          "longitude": 32.9
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/pungwe-falls#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/pungwe-falls#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/scenic/bridal-veil-falls": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/scenic/bridal-veil-falls#place",
+        "name": "Bridal Veil Falls",
+        "description": "Visit Bridal Veil Falls near Chimanimani in Zimbabwe's Eastern Highlands. A scenic cascade with natural pools for swimming, picnics, and photography day trips.",
+        "url": "https://www.travel-info.co.zw/scenic/bridal-veil-falls",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.75,
+          "longitude": 32.8667
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/scenic/bridal-veil-falls#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "about": {
+          "@id": "https://www.travel-info.co.zw/scenic/bridal-veil-falls#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/index": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/index#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/colonial-buildings": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/colonial-buildings#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/national-heroes-acre": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/historic/national-heroes-acre#place",
+        "name": "National Heroes' Acre",
+        "description": "Visiting National Heroes' Acre in Harare: its history and North Korean-assisted design, what to see, NMMZ entry fees, opening hours and etiquette.",
+        "url": "https://www.travel-info.co.zw/historic/national-heroes-acre",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.8344,
+          "longitude": 30.9872
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/national-heroes-acre#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/historic/national-heroes-acre#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/old-bulawayo": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/historic/old-bulawayo#place",
+        "name": "Old Bulawayo",
+        "description": "Old Bulawayo, King Lobengula's capital from 1870 to 1881: history, the NMMZ reconstruction and interpretive centre, its condition in 2026 and directions.",
+        "url": "https://www.travel-info.co.zw/historic/old-bulawayo",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.3023,
+          "longitude": 28.6264
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/old-bulawayo#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/historic/old-bulawayo#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/museums": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/museums#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/historic/mission-and-pioneer-sites": [
+      {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/historic/mission-and-pioneer-sites#place",
+        "name": "Missions and Pioneer Sites",
+        "description": "Zimbabwe's early missions and colonial-era landmarks you can visit: Inyati Mission, Hope Fountain, Fort Victoria's towers, Fort Tuli and Rhodes's grave.",
+        "url": "https://www.travel-info.co.zw/historic/mission-and-pioneer-sites",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -19.6711,
+          "longitude": 28.8747
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/historic/mission-and-pioneer-sites#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        },
+        "datePublished": "2026-10-25T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/historic/mission-and-pioneer-sites#place"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/directory/campsites": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/directory/campsites#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/resources/quick-reference": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/quick-reference#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/resources/emergency-contacts": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/emergency-contacts#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/resources/travel-trade": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/resources/travel-trade#faq",
+        "url": "https://www.travel-info.co.zw/resources/travel-trade",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How to Position Zimbabwe vs. Competitors",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Against Kenya/Tanzania:; More intimate, less crowded safari experience; Walking safaris and canoe safaris (unique); Better value at luxury level; Victoria Falls as anchor attraction Against Botswana:; More affordable (similar quality); More variety (falls, ruins, mountains); Easier combination options Against South Africa:; More authentic safari experience; Victoria Falls vs. no equivalent; Less commercial/tourist-developed"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Common Client Concerns & Responses",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "\"Is Zimbabwe safe?\" Zimbabwe has been politically stable for tourism, and tourist areas are well-managed and secure. Victoria Falls and safari areas have excellent safety records. \"What about the economy/currency?\" Tourists use US Dollars - the local currency situation doesn't affect travelers. Major hotels and lodges operate to international standards. \"Is it expensive?\" Zimbabwe offers excellent value across all levels. Mid-range options are particularly good value compared to Botswana and East Africa. \"What about medical facilities?\" Private clinics in major areas, evacuation coverage included in good travel insurance. Victoria Falls has reliable medical services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Best Seller Itineraries",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Classic (7-10 days): Victoria Falls (3 nights) → Hwange (3 nights) → Optional extension Victoria Falls + Botswana (7 days): Victoria Falls (3 nights) → Chobe (2-3 nights) Safari Circuit (10-14 days): Victoria Falls → Hwange → Mana Pools → Harare History & Culture (7 days): Harare → Great Zimbabwe → Eastern Highlands → Victoria Falls"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Seasonal Selling Calendar",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Peak (July-October): Best wildlife, highest demand, book early Shoulder (May-June, November): Great value, good conditions Green (December-April): Low rates, lush scenery, Victoria Falls peak flow Key Booking Windows:; Peak season: 6-12 months ahead; Shoulder: 3-6 months ahead; Green season: Shorter lead times possible"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/travel-trade#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/resources/tour-operators": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/tour-operators#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/resources/research-resources": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/research-resources#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
+    "/get-involved/student-contributors-program": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/get-involved/student-contributors-program#faq",
+        "url": "https://www.travel-info.co.zw/get-involved/student-contributors-program",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to have previous publishing experience?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, previous publishing experience is not required. We're looking for strong writing skills, authentic knowledge of Zimbabwean destinations, and a passion for sharing travel experiences. Your university coursework and personal writing can demonstrate your capabilities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I be paid for my contributions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Student Contributors Program is primarily designed as a professional development opportunity. While the initial contributions are unpaid, top performers may be invited to become paid contributors for future articles. All contributors receive byline credit, portfolio development, and professional mentorship."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much time should I expect to commit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contributors should plan to commit approximately 15-20 hours spread over 4-6 weeks for each article, including research, writing, revisions, and communication with editors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I contribute remotely if I can't visit my chosen destination?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ideally, contributors should have first-hand experience with their chosen destination. However, if you have deep knowledge of a location from previous visits or living there, you may not need to visit during the contribution period."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can international students studying in Zimbabwe apply?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, international students currently enrolled at Zimbabwean institutions are welcome to apply. We value diverse perspectives on Zimbabwe's destinations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a limit to how many articles I can contribute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Initially, selected contributors will work on one article. Based on the quality of your work and editorial needs, you may be invited to contribute additional articles in the future."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will I receive academic credit for participating?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We are developing partnerships with several universities to offer academic credit. Please consult with your department to determine if your contribution can count toward internship or practical experience requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the copyright to my contribution?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe Travel Information will hold publishing rights to the content, but you will retain the right to include the published work in your portfolio and to reference it in job applications. Full details will be provided in the contributor agreement."
+            }
+          }
+        ]
+      }
+    ],
+    "/get-involved/travel-enthusiast-community": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/get-involved/travel-enthusiast-community#faq",
+        "url": "https://www.travel-info.co.zw/get-involved/travel-enthusiast-community",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the community free to join?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Both Facebook and Discord communities are completely free. No membership fees, ever."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to have visited Zimbabwe to join?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No! We welcome anyone interested in Zimbabwe travel - from dreaming of your first visit to lifelong enthusiasts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can tourism businesses join?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Lodges, guides, operators, and tourism professionals are welcome. We ask that you engage authentically and follow guidelines about commercial promotion."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report inappropriate behavior?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contact moderators through direct message on the platform, or email community@travel-info.co.zw. We take violations seriously."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I organize meetups through the community?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Absolutely! Many members organize meetups in Zimbabwe and internationally. Use designated channels/threads for coordination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find travel buddies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Post in #travel-buddies channel (Discord) or Travel Buddies thread (Facebook) with your dates, interests, and what you're looking for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is information from the community reliable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Community shares genuine experiences, but always verify critical information (visa requirements, safety, etc.) through official sources. Experiences are subjective."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How active is the community?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Very! Facebook group has daily posts and discussions. Discord has 24/7 activity across international time zones. You'll get responses quickly."
+            }
+          }
+        ]
+      }
+    ],
+    "/get-involved/business-partner-network": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/get-involved/business-partner-network#faq",
+        "url": "https://www.travel-info.co.zw/get-involved/business-partner-network",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does the listing approval process take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most business listings are reviewed and approved within 3-5 business days. You'll receive email updates throughout the process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I update my listing after it's published?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! All listings include unlimited updates. You can update your business information, photos, and descriptions at any time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Verified Listing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Verified Listing includes a badge that shows travelers your business has been verified by our team. This gives you priority placement in search results and enhanced credibility. Contact us to learn about the verification process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Promotional Package work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a \\$100 contribution, we create custom social media content featuring your business and insert your images into relevant destination guides across our site. This gives you exposure to travelers actively researching Zimbabwe, while helping us maintain free listings for all businesses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What payment methods do you accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We accept major credit cards, PayPal, and USD bank transfers. Payment is processed securely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you help with professional photography?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While we don't provide photography services directly, we can recommend professional photographers in your area and provide guidelines for capturing images that perform well on our platform."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with businesses outside major tourist areas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! We're particularly interested in businesses in emerging destinations and lesser-known locations. Our student contributor program often highlights these areas, creating new opportunities for businesses outside traditional tourist centers."
+            }
+          }
+        ]
+      }
+    ],
+    "/faq": [
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.travel-info.co.zw/faq#faq",
+        "url": "https://www.travel-info.co.zw/faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need a visa to visit Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your nationality. Zimbabwe sorts countries into three groups: Category A: no visa needed (including most SADC countries); Category B: visa on arrival or online (including the UK, US, EU, Canada and Australia); Category C: visa needed in advance A single-entry tourist visa costs US$30 for most nationalities and US$55 for British citizens. The KAZA UniVisa (US$50) covers Zimbabwe and Zambia. Everyone must also complete the online arrival form before travelling. See visas and entry for the full fee table, or check the official e-visa portal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can I stay in Zimbabwe on a tourist visa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A single-entry tourist visa is valid for one month, and the KAZA UniVisa for up to 30 days. If you need longer, apply for an extension at an Immigration office before your visa expires. See visas and entry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What documents do I need for entry into Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You'll need: A passport valid for at least 6 months beyond your planned departure date, with blank pages; Proof of onward travel (return or onward ticket); Proof of sufficient funds for your stay; Your e-visa approval, or US dollars in cash for a visa on arrival; The QR code from the online arrival form; A yellow fever certificate, only if you're arriving from a country with yellow fever risk (including airport transits of more than 12 hours there)"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe safe for tourists?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for most travellers who take sensible precautions. None of the US, UK or Australian governments advise against travel to any part of Zimbabwe. The US and Australia rate it at level 2 of 4. The main risks are petty crime in cities, smash-and-grab theft from cars, road accidents and wildlife.; Keep valuables out of sight, especially in cars; Don't walk around cities after dark; Avoid political gatherings and don't photograph police, soldiers or government buildings; Don't drive at night outside towns See our travel advice for what each government says."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What vaccinations do I need for Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The US CDC and the UK's TravelHealthPro suggest: Routine vaccines, including MMR and tetanus; Hepatitis A and typhoid for most travellers; Hepatitis B, rabies and cholera for some travellers, depending on your trip Yellow fever vaccination isn't needed for Zimbabwe itself, but you need a certificate if you arrive from a country with yellow fever risk. Antimalarial tablets are advised for the Zambezi Valley and other areas below 1,200m, but not usually for Harare and Bulawayo. See a travel clinic at least eight weeks before you go. See health and safety."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is tap water safe to drink in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Drink bottled, filtered or boiled water. Hotels and lodges provide safe drinking water. Cholera outbreaks happen in some areas, so be careful with ice and raw food outside hotels and lodges too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What currency is used in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe has a multi-currency system. The US dollar is legal tender and is used for most transactions, so bring US dollars in small, clean notes. The local currency is the Zimbabwe Gold (ZiG), introduced in April 2024 to replace the Zimbabwe dollar; you may get it as change. Change money only at banks or licensed bureaux de change. It's illegal to leave Zimbabwe with more than US$2,000 in cash, and you must declare US$10,000 or more when you arrive. See currency and money."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use credit cards in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visa and Mastercard are accepted at larger hotels, lodges, restaurants and shops, but many smaller businesses want US dollars in cash, and card machines don't always work. The FCDO notes that US dollar cash is in short supply, so you can't always withdraw it from ATMs with a foreign card. Bring enough cash for your trip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much should I budget for a trip to Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Costs depend heavily on where you stay. Backpackers and campers spend far less than visitors in private safari camps, where rates are usually per person per night and include meals and activities. Some fixed costs to budget for in 2026: Visa: US$30 for most nationalities (US$55 for British citizens), or US$50 for the KAZA UniVisa; Park fees: US$58 for the Victoria Falls Rainforest, and US$24 a day for Hwange or Mana Pools (international visitors); ZimParks accommodation: from about US$60 a night for a one-bedroom chalet at Hwange Main Camp See park fees, accommodation and budget travel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What's the best way to get around in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Options for getting around Zimbabwe include: Domestic flights: Fastjet and Air Zimbabwe link Harare, Victoria Falls and Bulawayo, and charter flights reach remote parks; Transfers and guided tours: the easiest option for most visitors, and usually arranged by your lodge or operator; Self-drive: possible, ideally in a 4x4, but avoid driving at night; Intercity coaches: cheap but slow. Travel in daylight; Taxis: use ones recommended by your hotel, and agree the fare first Avoid kombis (minibus taxis), which the FCDO describes as often overcrowded and recklessly driven. See transportation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to self-drive in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Main roads are drivable in daylight, but you need to be careful: Potholes, unlit vehicles, livestock and wildlife make night driving dangerous; Police roadblocks are common. Always ask for an official receipt if you're fined; Your car must carry a fire extinguisher, two warning triangles, a spare wheel, a jack and a wheel spanner; Fuel can run short outside towns, so fill up whenever you can A 4x4 is best for national parks. See transportation and travel advice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best time to visit Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The dry season (May to October) is the best time for safaris: May to August: sunny days and cold nights (around 5°C in Hwange in June and July), with good game viewing; September to October: very hot (up to 33–35°C in the low-lying parks), with animals gathered at water; November to April: the rainy season, with green landscapes, baby animals and good birding, but some roads and camps close Victoria Falls is at high water from about February to May, when spray can hide the view. Devil's Pool is on the Zambian side of the falls and only opens when the river is low, from about late August to late December. See weather by month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I pack for a trip to Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Essential items include: Lightweight, neutral-coloured clothing (avoid bright colours, and dark blue or black, which attract tsetse flies); Long-sleeved shirts and trousers (for sun and mosquito protection); Warm layers for cool mornings/evenings (especially May-August); Wide-brimmed hat and sunglasses; Sturdy walking shoes; Insect repellent and sunscreen; Basic first-aid kit; No camouflage clothing, which is illegal for civilians; Binoculars and camera with zoom lens for wildlife viewing; Waterproof bag/case during rainy season; Power bank (power cuts are frequent) See our packing guide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a guide for wildlife viewing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can self-drive in parks such as Hwange, Matobo and Mana Pools, but a professional guide finds more wildlife and keeps you safe. Zimbabwe's professional guides are among the most rigorously trained in Africa. Book walking and canoe safaris with licensed operators. See safari planning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What animals can I expect to see on safari in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe is home to the \"Big Five\" (lion, leopard, elephant, rhino, and buffalo) and much more: Elephants are particularly numerous in Hwange National Park; Mana Pools is known for wild dogs and large populations of hippos and crocodiles; Matobo is known for rhino tracking; Antelope species, zebras, giraffes, and numerous bird species are commonly seen Wildlife sightings are never guaranteed, but Zimbabwe's national parks offer some of Africa's best game viewing opportunities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there internet and mobile phone coverage in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mobile coverage and internet access vary across Zimbabwe: Cities and tourist areas have 4G coverage from Econet and NetOne; Remote areas and national parks may have little or no coverage; Most hotels and lodges have Wi-Fi, but it can be slow; Power cuts can affect networks Buy a local SIM with your passport. NetOne offers a free tourist SIM at its airport shop. Download maps before heading somewhere remote. See communication."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Zimbabwe's must-see destinations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe's top destinations include: Victoria Falls: One of the world's greatest natural wonders; Hwange National Park: Zimbabwe's largest park with exceptional elephant herds; Mana Pools: UNESCO World Heritage Site famous for walking safaris; Matobo Hills: Ancient rock formations and rhino tracking; Great Zimbabwe: Medieval stone city ruins; Eastern Highlands: Mountain scenery and hiking; Lake Kariba: Scenic lake for houseboating and fishing For first-time visitors, we recommend our First-Time Visitors Guide to help plan your trip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there any hidden gems or less-visited destinations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For those wanting to escape the crowds, consider: Gonarezhou National Park: Remote wilderness in the southeast; Chimanimani: Mountain hiking paradise; Chinhoyi Caves: Stunning blue pool formations; Bvumba Mountains: Misty highlands with botanical gardens; Nyanga: Waterfalls, trout fishing, and cool climate Our Hidden Gems guide has more off-the-beaten-path suggestions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I plan a trip that covers multiple destinations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe's key distances are manageable, but planning helps: Victoria Falls to Hwange Main Camp: about 2.5–3 hours' drive; Harare to Victoria Falls: about 1hr 30min by air, or 8–10 hours by road; Consider regional circuits (e.g., Victoria Falls + Hwange + Chobe in Botswana) Check our Sample Itineraries for suggested routes, or browse Quick Itineraries for shorter trips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What types of accommodation are available in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe offers diverse options for all budgets: Luxury Safari Lodges: All-inclusive with game drives, exceptional service; Tented Safari Camps: Canvas accommodation with authentic bush experience; Hotels: International and local chains in cities and Victoria Falls; Guesthouses/B&Bs: Family-run with personal service; Self-Catering: Lodges and cottages in parks and highlands; Backpackers/Hostels: Budget options in tourist areas; Camping: Designated sites in national parks See our detailed Accommodation Guide for recommendations by region and budget."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How far in advance should I book accommodation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Booking timing depends on: July to October: book private safari camps and Mana Pools campsites 6–12 months ahead; Victoria Falls: busy year-round, especially at Christmas and Easter; Rainy season (November to April): easier to find space, and some lodges offer lower rates Luxury lodges with limited rooms fill quickly regardless of season."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What activities can I do at Victoria Falls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Victoria Falls offers incredible adventures: Viewing the falls: the Rainforest walk along the edge of the gorge (US$58 for international visitors in 2026); White-water rafting: big rapids in the gorges below the falls, best when the river is low; Bungee jumping: from the Victoria Falls Bridge; Helicopter and microlight flights: the \"Flight of Angels\" over the falls; Sunset cruises on the upper Zambezi; Zip lines and the gorge swing; Devil's Pool: reached from the Zambian side, when the river is low Check that your travel insurance covers adventure activities. See our complete Activities Guide for all options with prices and seasons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What outdoor activities are available beyond safari?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe has much more than wildlife viewing: Hiking and Trekking: Chimanimani, Nyanga, Eastern Highlands; Water Sports: Kayaking, fishing, houseboating on Lake Kariba; Wellness and Spa: Lodge spas and wellness retreats; Photography: Exceptional wildlife and landscape photography Check Things to Do by Region for activities in your destination."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is traditional Zimbabwean food like?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwean cuisine centers on: Sadza: Thick maize porridge, the staple at most meals; Nyama: Grilled or stewed meat (beef, chicken, goat); Madora: Mopane worms - a protein-rich delicacy; Matemba: Dried fish, often with vegetables; Maputi: Roasted maize kernels (popcorn snack) Safari lodges serve international cuisine, but trying local food is worthwhile. See our Cuisine Guide for where to find authentic Zimbabwean food."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What cultural experiences can I have in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe offers rich cultural immersion: Village visits: Meet local communities, learn crafts and traditions; Art and Music: Stone sculpture, mbira music, traditional dance; Festivals and Events: Harare International Festival of Arts, traditional ceremonies; Shopping for Crafts: Stone carvings, baskets, textiles; Religious and Historical Sites: Great Zimbabwe, ancient ruins Learn about People and Tribes to understand Zimbabwe's diverse cultures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe suitable for families with children?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe is excellent for families: Many lodges welcome children, with family rooms and children's activities; Malaria risk is very low in Harare and Bulawayo, and lower in the dry season and at altitude, but no safari area is malaria-free. Ask a travel clinic about children's antimalarials; Victoria Falls has activities for most ages Minimum ages: many safari camps set a minimum age, often 6 to 12, and walking safaris usually require older children. Our Family Travel Guide has age-appropriate recommendations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I travel solo in Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solo travel is very doable in Zimbabwe: Join group safari tours to share costs and meet others; Victoria Falls has a social backpacker scene; Guides and lodges look after solo travellers well; English is widely spoken See our Solo Travel Guide for tips on safety, costs, and meeting people."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe suitable for senior travelers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe is popular with mature travelers: Safari vehicles and lodges accommodate mobility needs; Pace of safari life suits those preferring relaxation; No strenuous activity required for excellent wildlife viewing; Professional guides provide attentive service Our Senior Travel Guide covers health considerations, accessible options, and recommended experiences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should LGBTQ+ travelers know about Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LGBTQ+ travelers should be aware that: Sex between men is illegal, and same-sex marriage isn't recognised; Social attitudes are conservative; Prosecutions of visitors are rare, but public displays of affection are best avoided Our LGBTQ+ Travel Guide provides detailed information to help you make informed decisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Zimbabwe accessible for travelers with disabilities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Accessibility is developing but possible with planning: Some safari lodges are single-level with accessible paths; Victoria Falls has partially accessible viewpoints; Private operators can arrange customized experiences; Advance coordination with accommodations is essential See our Accessibility Guide for detailed information on accessible safaris, lodges, and services."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I visit Zimbabwe for business?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Business travel infrastructure includes: International hotels with conference facilities in Harare and Victoria Falls; Coworking spaces for remote workers; Business dining options for client meetings; Embassy and consulate information Our Business Travel Guide covers visas, connectivity, and combining business with leisure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get married in Zimbabwe or have a destination wedding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zimbabwe is a romantic destination for weddings: Victoria Falls provides a spectacular backdrop; Many lodges offer wedding packages and coordination; Legal marriages require documentation and advance planning; Symbolic ceremonies are simpler to arrange Our Destination Weddings Guide covers legal requirements, venues, and planning tips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I volunteer or contribute during my trip?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ethical volunteering opportunities exist: Wildlife conservation projects; Community development programs; Education initiatives Important: Not all volunteer programs are ethical. Some can harm communities or wildlife. Research carefully and choose established organizations. Our Volunteer Guide helps identify legitimate programs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do in an emergency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep these resources handy: All emergencies: 999; From a mobile: 112 (Econet) or 114 (NetOne); From a landline: 0800 3222 911 (toll-free); Police: 995; Fire: 993; Private medical rescue: MARS (+263 242 771 221, or 182 toll-free from Econet) and ACE Air & Ambulance (dial 464, or +263 782 999 901); Your insurer's 24-hour assistance line and your operator's emergency contact Public emergency services are limited, so your lodge or operator is often the fastest source of help. See our travel advice. See our Emergency Contacts for a comprehensive list including hospitals and emergency services by region."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I find a reputable tour operator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To find quality operators: Check the operator is registered with the Zimbabwe Tourism Authority; Check membership of the Safari Operators Association of Zimbabwe (SOAZ), which the FCDO recommends for checking that safari operators are trained and licensed; Read recent reviews on multiple platforms; Ask for references from previous clients Our Tour Operators Directory lists vetted operators by specialty and region."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is travel insurance necessary for Zimbabwe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, travel insurance is essential for Zimbabwe: Private clinics expect payment before they treat you; Serious cases are flown to South Africa, and evacuation is expensive; Activities such as rafting, bungee jumping and walking safaris often need specific cover; Cancellation cover protects prepaid safari bookings See our Travel Insurance Guide for what coverage to look for."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/faq#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ]
+  }
+}
