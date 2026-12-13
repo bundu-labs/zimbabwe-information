@@ -40,7 +40,7 @@ Zimbabwe's economy from several open sources side by side, served from one Cloud
 | ZIMSTAT CPI, tourist arrivals, 2022 census, 2017 poverty survey | entered by hand in `src/datasets.js`; the Worker reads ZIMSTAT's CPI and tourism pages and flags a newer release | checked every 6 h  |
 | AidData GCDF v3.0                                               | entered by hand in `src/datasets.js`                                                                             | 2000 to 2023       |
 
-Checked but not shown: FAOSTAT (service down when built), UN Comtrade (needs an API key),
+Checked but not shown: FAOSTAT (service down when built),
 Reserve Bank of Zimbabwe (no machine-readable rate), AfDB / SADC / UNECA (no confirmed open endpoint).
 
 ## Routes
