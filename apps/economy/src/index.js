@@ -24,6 +24,14 @@ import {
 } from "./datasets.js";
 import { loadProvinceShapes } from "./geo.js";
 
+// A short reason for a failed fetch, safe to show: the message only, never a stack trace.
+const reason = (err) =>
+  err instanceof Error
+    ? err.message.split("\n")[0]
+    : typeof err === "string"
+      ? err
+      : "unexpected error";
+
 const DATA_SECONDS = 6 * 60 * 60;
 const WEATHER_SECONDS = 15 * 60;
 const MAPS_ORIGIN = "https://maps.nyuchi.com";
@@ -95,7 +103,7 @@ async function apiData(request, ctx) {
         checkZimstat({
           cpiKey: ZIMSTAT_CPI.monthKey,
           tourismKey: TOURISM_LATEST.quarterKey,
-        }).catch((err) => ({ error: String(err.message || err) })),
+        }).catch((err) => ({ error: reason(err) })),
       ]);
       const body = {
         fetchedAt: new Date().toISOString(),
@@ -142,7 +150,7 @@ async function apiWeather(request, env, ctx) {
         };
       } catch (err) {
         return {
-          res: json({ error: String(err.message || err), cities: [] }, 60, 502),
+          res: json({ error: reason(err), cities: [] }, 60, 502),
           complete: false,
         };
       }
@@ -162,7 +170,7 @@ async function apiProvinces(request, ctx) {
       try {
         shapes = await loadProvinceShapes();
       } catch (err) {
-        error = String(err.message || err);
+        error = reason(err);
       }
       const features = Object.entries(PROVINCES).map(([name, d]) => ({
         type: "Feature",

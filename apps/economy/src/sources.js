@@ -6,6 +6,14 @@
 // Each fetch is cached at Cloudflare's edge, so the sources see at most a few calls a day.
 
 import { TOURISM_ARRIVALS } from "./datasets.js";
+
+// A short reason for a failed fetch, safe to show: the message only, never a stack trace.
+const reason = (err) =>
+  err instanceof Error
+    ? err.message.split("\n")[0]
+    : typeof err === "string"
+      ? err
+      : "unexpected error";
 const DATASETS = { TOURISM_ARRIVALS };
 
 const CACHE_SECONDS = 6 * 60 * 60;
@@ -266,7 +274,7 @@ async function loadSeries(s) {
       source: s.source,
       name: SOURCES[s.source].name,
       ok: false,
-      error: String(err.message || err),
+      error: reason(err),
       points: [],
       code: s.code || s.dataset,
     };
@@ -326,7 +334,7 @@ export async function loadRegion() {
           scale: m.scale || "linear",
           code: m.code,
           ok: false,
-          error: String(err.message || err),
+          error: reason(err),
           countries: [],
         };
       }
@@ -386,7 +394,7 @@ export async function checkZimstat(shown) {
   } else
     out.cpi = {
       ok: false,
-      error: String((cpi.reason && cpi.reason.message) || cpi.reason),
+      error: reason(cpi.reason),
     };
   if (tour.status === "fulfilled") {
     let best = null;
@@ -408,7 +416,7 @@ export async function checkZimstat(shown) {
   } else
     out.tourism = {
       ok: false,
-      error: String((tour.reason && tour.reason.message) || tour.reason),
+      error: reason(tour.reason),
     };
   return out;
 }
@@ -425,6 +433,6 @@ export async function loadFx() {
       cny: d.rates.CNY ?? null,
     };
   } catch (err) {
-    return { ok: false, error: String(err.message || err) };
+    return { ok: false, error: reason(err) };
   }
 }
