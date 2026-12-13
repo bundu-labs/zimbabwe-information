@@ -185,8 +185,7 @@
               "essentials/communication",
               "essentials/packing-guide",
               "essentials/safari-etiquette",
-              "essentials/responsible-tourism",
-              "essentials/images"
+              "essentials/responsible-tourism"
             ]
           },
           {
@@ -764,6 +763,11 @@
     {
       "source": "/experts",
       "destination": "/directory/experts",
+      "permanent": true
+    },
+    {
+      "source": "/essentials/images",
+      "destination": "/adventure/photography-guide",
       "permanent": true
     }
   ]
