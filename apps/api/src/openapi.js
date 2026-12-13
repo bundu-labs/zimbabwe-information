@@ -249,7 +249,7 @@ export const SPEC = {
         summary:
           "Exports, imports and the trade balance with one or more partner countries, year by year",
         description:
-          "partner takes ISO 3166 alpha-3 codes, comma-separated (up to 10), such as ZAF,ARE,CHN. " +
+          "partner takes ISO 3166 alpha-3 codes, comma-separated (up to 12), such as ZAF,ARE,CHN. " +
           "From the IMF's International Trade in Goods by partner country, since 2010.",
         parameters: [
           {
@@ -258,7 +258,7 @@ export const SPEC = {
             required: true,
             schema: {
               type: "string",
-              pattern: "^[A-Z]{3}(,[A-Z]{3}){0,9}$",
+              pattern: "^[A-Z]{3}(,[A-Z]{3}){0,11}$",
               examples: ["ZAF,ARE,CHN"],
             },
           },
