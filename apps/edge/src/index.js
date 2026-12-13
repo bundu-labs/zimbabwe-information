@@ -99,7 +99,10 @@ export default {
     const schema = await loadSchema(env.SCHEMA_URL || SCHEMA_URL);
     if (!schema) return response;
 
-    const script = `<script type="application/ld+json" data-edge="travel-info">${jsonLd(schema, url.pathname)}</script>`;
+    const script =
+      '<script type="application/ld+json" data-edge="travel-info">' +
+      jsonLd(schema, url.pathname) +
+      "</script>";
     return new HTMLRewriter()
       .on("head", {
         element(el) {
