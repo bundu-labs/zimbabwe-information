@@ -2,6 +2,7 @@
 // and write the nightly bulk files to R2. Every job writes a row to `loads`.
 import { SOURCES, INDICATORS, CURRENCIES, CAPITALS } from "./catalog.js";
 import { DATASETS, EVENTS, RELEASES_SHOWN } from "./datasets.js";
+import { imtsRows, TRADE_SQL, TRADE_UPSERT, TRADE_DDL } from "./trade.js";
 
 const UA = {
   "user-agent": "zimbabwe-data-api/1.0 (+https://api.travel-info.co.zw)",
@@ -236,6 +237,32 @@ export function loadIndicators(env) {
     await Promise.all(Array.from({ length: 6 }, worker));
     if (failed.length && !rows) throw new Error(failed.join("; "));
     return { rows, detail: failed.length ? { failed } : null };
+  });
+}
+
+// Zimbabwe's trade with every partner since 2010, from the IMF. Run nightly; both flows are
+// reloaded whole, so revisions the IMF makes to earlier years come through.
+export function loadTrade(env) {
+  return track(env, "trade", async () => {
+    await loadCatalog(env);
+    await env.DB.batch(TRADE_DDL.map((sql) => env.DB.prepare(sql)));
+    const now = new Date().toISOString();
+    const fetchText = async (url) => {
+      const r = await fetch(url, {
+        headers: { ...UA, accept: "application/xml" },
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status} from ${new URL(url).host}`);
+      return r.text();
+    };
+    let rows = 0;
+    const years = {};
+    for (const flow of ["export", "import"]) {
+      const r = await imtsRows(flow, now, fetchText);
+      rows += await insertMany(env, TRADE_SQL, 10, r, TRADE_UPSERT);
+      years[flow] = r.reduce((a, x) => Math.max(a, x[0]), 0);
+    }
+    if (!rows) throw new Error("The IMF returned no trade figures");
+    return { rows, detail: { latest: years } };
   });
 }
 
@@ -660,12 +687,14 @@ export const TABLE_SQL = {
   observations: `SELECT o.*, s.licence, s.licence_url, s.attribution, ${FLAG("o.indicator", "o")} AS allow_training FROM observations o JOIN sources s ON s.id = o.source`,
   fx_rates: `SELECT f.*, s.licence, s.licence_url, s.attribution, ${FLAG("'fx_rates'", "f")} AS allow_training FROM fx_rates f JOIN sources s ON s.id = f.source`,
   weather_daily: `SELECT w.*, s.licence, s.licence_url, s.attribution, ${FLAG("'weather_daily'", "w")} AS allow_training FROM weather_daily w JOIN sources s ON s.id = w.source`,
+  trade_partners: `SELECT t.*, s.licence, s.licence_url, s.attribution, ${FLAG("'trade_partners'", "t")} AS allow_training FROM trade_partners t JOIN sources s ON s.id = t.source`,
 };
 export const TABLE_ORDER = {
   loads: "id",
   observations: "indicator, source, country, period",
   fx_rates: "date, currency, source",
   weather_daily: "date, city",
+  trade_partners: "partner, year, flow",
 };
 
 // Two sets each night, both read the training switch as it stands at that moment:

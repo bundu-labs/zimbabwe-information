@@ -17,3 +17,9 @@ service = "nyuchi-maps"
 [[services]]
 binding = "WEATHER"
 service = "mukoko-weather-api"
+
+# The Zimbabwe data API's private side, Worker to Worker (partner trade and other D1 tables).
+[[services]]
+binding = "DATA"
+service = "zimbabwe-data-api"
+entrypoint = "Internal"

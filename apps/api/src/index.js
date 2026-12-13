@@ -28,12 +28,14 @@ import {
   loadRates,
   loadRbz,
   loadWeatherDaily,
+  loadTrade,
   checkReleases,
   exportAll,
   TABLE_SQL,
   TABLE_ORDER,
   FLAG,
 } from "./load.js";
+import { tradePartners, tradeSeries, PARTNER_NAMES } from "./trade.js";
 import DOCS from "./docs.html";
 
 const LIMIT_PER_MINUTE = 120;
@@ -53,6 +55,8 @@ const CACHE = {
   getLatestRates: [300, 900],
   getRatesPrivate: [900, 3600],
   getLatestRatesPrivate: [300, 900],
+  listTradePartners: [3600, 21600],
+  getTrade: [3600, 21600],
   getTraining: [60, 60],
   getTrainingExport: [3600, 21600],
   listExports: [900, 3600],
@@ -367,6 +371,61 @@ const H = {
     };
   },
 
+  listTradePartners: (env, p) => tradePartners(env, p),
+
+  async getTrade(env, p, side) {
+    if (!p.partner)
+      return { status: 400, error: "partner is required, such as ZAF,ARE,CHN" };
+    const rows = await tradeSeries(env, p);
+    const used = pick(
+      await sourcesById(env, side),
+      rows.map((r) => r.source),
+    );
+    if (p.format === "csv")
+      return {
+        csv: toCsv(rows, used),
+        name: `zimbabwe-trade-${p.partner.replace(/,/g, "-")}.csv`,
+      };
+    // One entry per partner and year, with the balance worked out.
+    const byKey = {};
+    for (const r of rows) {
+      const k = `${r.partner}|${r.year}`;
+      byKey[k] ||= {
+        partner: r.partner,
+        partner_name: r.partner_name,
+        year: r.year,
+        exports_usd: null,
+        imports_usd: null,
+        derivation: {},
+        source: r.source,
+        source_url: r.source_url,
+        retrieved_at: r.retrieved_at,
+      };
+      byKey[k][r.flow === "export" ? "exports_usd" : "imports_usd"] =
+        r.value_usd;
+      byKey[k].derivation[r.flow] = r.derivation;
+    }
+    const data = Object.values(byKey).map((r) => ({
+      ...r,
+      balance_usd:
+        r.exports_usd != null && r.imports_usd != null
+          ? r.exports_usd - r.imports_usd
+          : null,
+    }));
+    return {
+      data,
+      sources: used,
+      meta: {
+        count: data.length,
+        unit: "US dollars; exports free on board, imports including freight and insurance",
+        partners: Object.fromEntries(
+          p.partner.split(",").map((c) => [c, PARTNER_NAMES[c] || c]),
+        ),
+        note: "derivation M means the figure was worked out from what the partner country reported.",
+      },
+    };
+  },
+
   // Official rates: the public side serves only the Reserve Bank's.
   getRates: (env, p) => rates(env, p, "public", PUBLIC_RATE_SOURCES),
   getLatestRates: (env) => latestRates(env, "public", PUBLIC_RATE_SOURCES),
@@ -392,6 +451,7 @@ const H = {
            SELECT indicator AS series, source, COUNT(*) AS rows FROM observations GROUP BY indicator, source
            UNION ALL SELECT 'fx_rates', source, COUNT(*) FROM fx_rates GROUP BY source
            UNION ALL SELECT 'weather_daily', source, COUNT(*) FROM weather_daily GROUP BY source
+           UNION ALL SELECT 'trade_partners', source, COUNT(*) FROM trade_partners GROUP BY source
          ) x JOIN sources s ON s.id = x.source ORDER BY series, source`,
       ).all(),
     ]);
@@ -616,6 +676,13 @@ async function ensureLoaded(env, ctx) {
         loadWeatherDaily(env),
       ]),
     );
+  // Jobs added after launch get their first run the same way, without waiting for the night.
+  const trade = await env.DB.prepare(
+    "SELECT SUM(CASE WHEN ok = 1 THEN 1 ELSE 0 END) AS done, SUM(CASE WHEN started_at > ? THEN 1 ELSE 0 END) AS running FROM loads WHERE job = 'trade'",
+  )
+    .bind(new Date(Date.now() - 15 * 60e3).toISOString())
+    .first();
+  if (!trade || (!trade.done && !trade.running)) ctx.waitUntil(loadTrade(env));
   return !!(row && row.done);
 }
 
@@ -848,7 +915,11 @@ const worker = {
 
   async scheduled(event, env, ctx) {
     if (event.cron === "30 1 * * *")
-      ctx.waitUntil(loadIndicators(env).then(() => exportAll(env)));
+      ctx.waitUntil(
+        loadIndicators(env)
+          .then(() => loadTrade(env))
+          .then(() => exportAll(env)),
+      );
     else if (event.cron === "15 * * * *") ctx.waitUntil(loadRbz(env));
     else
       ctx.waitUntil(
