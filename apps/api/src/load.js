@@ -1,8 +1,19 @@
 // Scheduled jobs: fill D1 from the publishers, snapshot the rates, watch ZIMSTAT,
 // and write the nightly bulk files to R2. Every job writes a row to `loads`.
-import { SOURCES, INDICATORS, CURRENCIES, CAPITALS } from "./catalog.js";
+import {
+  SOURCES,
+  INDICATORS,
+  CURRENCIES,
+  CAPITALS,
+  CATALOG_VERSION,
+} from "./catalog.js";
 import { DATASETS, EVENTS, RELEASES_SHOWN } from "./datasets.js";
 import { imtsRows, TRADE_SQL, TRADE_UPSERT, TRADE_DDL } from "./trade.js";
+import {
+  parseZeraFuel,
+  parseKaribaLevels,
+  parseTimbTicker,
+} from "./parse-pages.js";
 
 const UA = {
   "user-agent": "zimbabwe-data-api/1.0 (+https://api.travel-info.co.zw)",
@@ -236,7 +247,13 @@ export function loadIndicators(env) {
     };
     await Promise.all(Array.from({ length: 6 }, worker));
     if (failed.length && !rows) throw new Error(failed.join("; "));
-    return { rows, detail: failed.length ? { failed } : null };
+    return {
+      rows,
+      detail: {
+        catalog: CATALOG_VERSION,
+        ...(failed.length ? { failed } : {}),
+      },
+    };
   });
 }
 
@@ -271,6 +288,126 @@ export function loadTrade(env) {
     }
     if (!rows) throw new Error("The IMF returned no trade figures");
     return { rows, detail: { latest: years } };
+  });
+}
+
+// Figures read from publishers' own web pages: ZERA's fuel prices, Lake Kariba's level and TIMB's
+// tobacco sales. Each page is read on its own, so one failing doesn't stop the others. Values are
+// stored by the date the publisher gives, so reading the same page twice changes nothing.
+export function loadPages(env) {
+  return track(env, "pages", async () => {
+    await loadCatalog(env);
+    const now = new Date().toISOString();
+    const rows = [];
+    const failed = [];
+    const obs = (indicator, source, date, value, code, url) =>
+      value == null || Number.isNaN(value)
+        ? null
+        : [
+            indicator,
+            source,
+            "ZWE",
+            date,
+            Number(date.slice(0, 4)),
+            value,
+            0,
+            code,
+            url,
+            now,
+          ];
+    const jobs = [
+      [
+        "zera",
+        "https://www.zera.co.zw/",
+        (html, url) => {
+          const f = parseZeraFuel(html);
+          const by = Object.fromEntries(f.items.map((i) => [i.id, i]));
+          return [
+            obs(
+              "fuel_petrol_usd",
+              "zera",
+              f.asOf,
+              by.petrol && by.petrol.usd,
+              "petrol",
+              url,
+            ),
+            obs(
+              "fuel_diesel_usd",
+              "zera",
+              f.asOf,
+              by.diesel && by.diesel.usd,
+              "diesel",
+              url,
+            ),
+            obs(
+              "fuel_lpg_usd",
+              "zera",
+              f.asOf,
+              by.lpg && by.lpg.usd,
+              "lpg",
+              url,
+            ),
+            obs(
+              "fuel_petrol_zwg",
+              "zera",
+              f.asOf,
+              by.petrol && by.petrol.zwg,
+              "petrol",
+              url,
+            ),
+            obs(
+              "fuel_diesel_zwg",
+              "zera",
+              f.asOf,
+              by.diesel && by.diesel.zwg,
+              "diesel",
+              url,
+            ),
+          ];
+        },
+      ],
+      [
+        "zra",
+        "https://www.zambezira.org/hydrology/lake-levels",
+        (html, url) =>
+          parseKaribaLevels(html).flatMap((r) => [
+            obs("kariba_level", "zra", r.date, r.level_m, "kariba", url),
+            obs("kariba_storage", "zra", r.date, r.storage_pct, "kariba", url),
+          ]),
+      ],
+      [
+        "timb",
+        "https://www.timb.co.zw/",
+        (html, url) => {
+          const t = parseTimbTicker(html);
+          return [
+            obs("tobacco_sold", "timb", t.date, t.ytd_kg, "ticker", url),
+            obs(
+              "tobacco_price",
+              "timb",
+              t.date,
+              t.avg_price_usd_per_kg,
+              "ticker",
+              url,
+            ),
+          ];
+        },
+      ],
+    ];
+    for (const [id, url, parse] of jobs) {
+      try {
+        const r = await fetch(url, {
+          headers: { ...UA, accept: "text/html" },
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        rows.push(...parse(await r.text(), url).filter(Boolean));
+      } catch (err) {
+        failed.push(`${id}: ${String((err && err.message) || err)}`);
+      }
+    }
+    if (!rows.length) throw new Error(failed.join("; ") || "No figures found");
+    await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
+    return { rows: rows.length, detail: failed.length ? { failed } : null };
   });
 }
 

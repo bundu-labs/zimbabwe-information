@@ -142,12 +142,22 @@ async function loadTrade(env) {
   }
 }
 
-// What Zimbabwe mines, from the data API: USGS production volumes and the World Bank's share of
-// ores and metals in exports.
-async function loadMining(env) {
+// Each topic's series from the data API (mining, farming, energy, cost of living, money and
+// government): production, prices, rates and budgets, each with its sources.
+const TOPICS = [
+  "mining",
+  "farming",
+  "energy",
+  "cost_of_living",
+  "money",
+  "government",
+];
+async function loadTopic(env, topic) {
   if (!env.DATA) return { ok: false, error: "Data API not bound" };
   try {
-    const r = await env.DATA.fetch("https://api.travel-info.co.zw/v1/mining");
+    const r = await env.DATA.fetch(
+      `https://api.travel-info.co.zw/v1/topics/${topic}`,
+    );
     if (!r.ok) throw new Error(`Data API answered ${r.status}`);
     const d = await r.json();
     return {
@@ -164,6 +174,10 @@ async function loadMining(env) {
   } catch (err) {
     return { ok: false, error: reason(err) };
   }
+}
+async function loadTopics(env) {
+  const all = await Promise.all(TOPICS.map((t) => loadTopic(env, t)));
+  return Object.fromEntries(TOPICS.map((t, i) => [t, all[i]]));
 }
 
 // The figures as last cached, without fetching anything: pages use them for a short written
@@ -186,7 +200,7 @@ async function apiData(request, env, ctx) {
     ctx,
     "/api/data",
     async () => {
-      const [charts, fx, region, zimstatWatch, trade, mining] =
+      const [charts, fx, region, zimstatWatch, trade, topics] =
         await Promise.all([
           loadCharts(),
           loadFx(),
@@ -196,7 +210,7 @@ async function apiData(request, env, ctx) {
             tourismKey: TOURISM_LATEST.quarterKey,
           }).catch((err) => ({ error: reason(err) })),
           loadTrade(env),
-          loadMining(env),
+          loadTopics(env),
         ]);
       const body = {
         fetchedAt: new Date().toISOString(),
@@ -209,7 +223,7 @@ async function apiData(request, env, ctx) {
         zimstatWatch,
         chinaFinance: CHINA_FINANCE,
         trade,
-        mining,
+        topics,
         events: EVENTS,
       };
       const complete =
@@ -217,7 +231,7 @@ async function apiData(request, env, ctx) {
         charts.every((c) => c.series.every((s) => s.ok)) &&
         region.every((r) => r.ok) &&
         trade.ok &&
-        mining.ok;
+        topics.mining.ok;
       return { res: json(body, DATA_SECONDS), complete };
     },
     DATA_SECONDS,
