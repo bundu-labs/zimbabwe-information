@@ -3,22 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Zim Economy · Zimbabwe's economy in open data</title>
-    <meta property="og:site_name" content="Zim Economy" />
-    <meta
-      property="og:title"
-      content="Zim Economy · Zimbabwe's economy in open data"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://economy.travel-info.co.zw/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Zim Economy" />
-    <meta
-      name="description"
-      content="Zimbabwe's economy from several open sources side by side: World Bank and IMF figures compared, ZIMSTAT inflation, a province map, live weather and exchange rates."
-    />
+    <!--head:start-->
+    <title>Zim Economy</title>
+    <!--head:end-->
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href="https://economy.travel-info.co.zw/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -318,11 +306,13 @@
       .nav-item:hover {
         background: var(--muted);
       }
+      .nav-item[aria-current="page"],
       .nav-item[aria-current="true"] {
         background: var(--card);
         font-weight: 500;
         box-shadow: 0 0 0 1px var(--border);
       }
+      .nav-item[aria-current="page"]::before,
       .nav-item[aria-current="true"]::before {
         content: "";
         position: absolute;
@@ -745,6 +735,107 @@
         font-size: 12px;
       }
 
+      /* Topic pages */
+      @media (pointer: coarse) {
+        .nav-item {
+          height: 45px;
+        }
+      }
+      .nav-item svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      html.solo main section .sec-head h2 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .ssr-summary {
+        margin-top: 10px;
+        font-size: 15px;
+        line-height: 1.55;
+        max-width: 68ch;
+      }
+      .grid.topics {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      }
+      a.card.topic {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        text-decoration: none;
+        color: var(--foreground);
+        padding: 16px;
+        min-height: 45px;
+      }
+      a.card.topic:hover,
+      a.card.topic:focus-visible {
+        box-shadow: 0 0 0 2px var(--ring, var(--border-strong));
+      }
+      a.card.topic b {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      a.card.topic small {
+        display: block;
+        color: var(--muted-foreground);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .topic-icon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-md, 12px);
+        background: var(--muted);
+      }
+      .topic-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 0 0 12px;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+      }
+      .tabs [role="tab"] {
+        flex: none;
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 9999px;
+        border: 1px solid var(--border-strong);
+        background: var(--card);
+        color: var(--foreground);
+        font: 500 13px/1 var(--font-sans);
+        cursor: pointer;
+      }
+      @media (pointer: coarse) {
+        .tabs [role="tab"] {
+          min-height: 45px;
+        }
+      }
+      .tabs [role="tab"][aria-selected="true"] {
+        background: var(--foreground);
+        color: var(--background);
+        border-color: var(--foreground);
+      }
+      .tabs [role="tab"]:focus-visible {
+        outline: 2px solid var(--ring, var(--foreground));
+        outline-offset: 2px;
+      }
+      [role="tabpanel"][hidden] {
+        display: none;
+      }
+
       #tradeTop caption {
         text-align: left;
         font-size: 13px;
@@ -1105,180 +1196,7 @@
           </button>
         </div>
         <div class="side-body">
-          <nav aria-label="Dashboard" class="nav-group">
-            <p class="nav-label">Dashboard</p>
-            <a class="nav-item" href="#overview" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="3" width="7" height="9" rx="1" />
-                <rect x="14" y="3" width="7" height="5" rx="1" />
-                <rect x="14" y="12" width="7" height="9" rx="1" />
-                <rect x="3" y="16" width="7" height="5" rx="1" /></svg
-              >Overview</a
-            >
-            <a class="nav-item" href="#compare" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 3v18h18" />
-                <path d="m7 15 4-4 3 3 6-6" /></svg
-              >Compare sources</a
-            >
-            <a class="nav-item" href="#flows" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M2 12h6l3-8 4 16 3-8h4" /></svg
-              >Tourism and money flows</a
-            >
-            <a class="nav-item" href="#trade" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 7h14l-3-3M21 17H7l3 3" />
-                <circle cx="12" cy="12" r="2" /></svg
-              >Trade partners</a
-            >
-            <a class="nav-item" href="#mining" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M6 3h12l3 6-9 12L3 9z" />
-                <path d="M3 9h18M9 3l3 6 3-6M12 9v12" /></svg
-              >Mining</a
-            >
-            <a class="nav-item" href="#region" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg
-              >Neighbours</a
-            >
-            <a class="nav-item" href="#history" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" /></svg
-              >How we got here</a
-            >
-            <a class="nav-item" href="#provinces" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z" />
-                <path d="M9 3v15M15 6v15" /></svg
-              >Provinces map</a
-            >
-            <a class="nav-item" href="#weather" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"
-                /></svg
-              >Weather now</a
-            >
-            <a class="nav-item" href="#fx" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 7h13l-4-4M17 17H4l4 4" /></svg
-              >Exchange rates</a
-            >
-            <a class="nav-item" href="#china" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path
-                  d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"
-                /></svg
-              >Other perspectives</a
-            >
-            <a class="nav-item" href="#sources" data-nav
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 19.5V4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5 1.5 1.5 0 0 0 5.5 22H20"
-                /></svg
-              >Sources and methods</a
-            >
-          </nav>
+          <!--nav:start--><!--nav:end-->
           <nav aria-label="Zimbabwe travel guide" class="nav-group">
             <p class="nav-label">Zimbabwe travel guide</p>
             <a
@@ -1799,6 +1717,10 @@
       const dark = () =>
         window.matchMedia("(prefers-color-scheme: dark)").matches;
 
+      // Each page holds only some sections. Code for a section that isn't on this page writes into
+      // a detached element instead, so nothing needs to know which page it is on.
+      const _getById = document.getElementById.bind(document);
+      const $id = (id) => _getById(id) || document.createElement("div");
       function el(tag, cls, text) {
         const e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -2549,10 +2471,10 @@
         if (document.documentElement.classList.contains("embed"))
           return renderEmbed();
         Object.values(GROUP_BOX).forEach((id) => {
-          document.getElementById(id).textContent = "";
+          $id(id).textContent = "";
         });
         DATA.charts.forEach((c) => {
-          const box = document.getElementById(GROUP_BOX[c.group] || "charts");
+          const box = $id(GROUP_BOX[c.group] || "charts");
           const card = el("div", "card chart-card");
           box.appendChild(card);
           renderChart(card, c);
@@ -2560,6 +2482,67 @@
         renderRegion();
         renderTrade();
         renderMining();
+        Object.values(GROUP_BOX).forEach((id) => tabify(_getById(id)));
+      }
+
+      /* ── Tabs: a long run of charts becomes one chart at a time ────── */
+      const TAB_AT = 4;
+      const tabChoice = {};
+      function tabify(box) {
+        if (!box) return;
+        const prev = box.previousElementSibling;
+        if (prev && prev.classList.contains("tabs")) prev.remove();
+        const cards = [...box.children].filter((c) =>
+          c.classList.contains("chart-card"),
+        );
+        if (cards.length <= TAB_AT) return;
+        const list = el("div", "tabs");
+        list.setAttribute("role", "tablist");
+        list.setAttribute("aria-label", "Charts");
+        const pick = Math.min(tabChoice[box.id] || 0, cards.length - 1);
+        const tabs = cards.map((card, i) => {
+          const h = card.querySelector("h4");
+          const t = el("button", null, h ? h.textContent : "Chart " + (i + 1));
+          t.type = "button";
+          t.id = `${box.id}-tab-${i}`;
+          t.setAttribute("role", "tab");
+          card.id = `${box.id}-panel-${i}`;
+          card.setAttribute("role", "tabpanel");
+          card.setAttribute("aria-labelledby", t.id);
+          t.setAttribute("aria-controls", card.id);
+          list.appendChild(t);
+          return t;
+        });
+        const select = (i, focus) => {
+          tabChoice[box.id] = i;
+          tabs.forEach((t, j) => {
+            t.setAttribute("aria-selected", String(i === j));
+            t.tabIndex = i === j ? 0 : -1;
+            cards[j].hidden = i !== j;
+          });
+          if (focus) tabs[i].focus();
+          // A chart drawn while hidden has no width; draw the shown one again at its size.
+          const chart = allCharts().find(
+            (c) => c.id === cards[i].dataset.chart,
+          );
+          if (chart && cards[i].dataset.drawnHidden) {
+            delete cards[i].dataset.drawnHidden;
+            renderChart(cards[i], chart);
+          }
+        };
+        tabs.forEach((t, i) => {
+          t.addEventListener("click", () => select(i));
+          t.addEventListener("keydown", (e) => {
+            const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (k) select((i + k + tabs.length) % tabs.length, true);
+            else if (e.key === "Home") select(0, true);
+            else if (e.key === "End") select(tabs.length - 1, true);
+            else return;
+            e.preventDefault();
+          });
+        });
+        box.before(list);
+        select(pick);
       }
 
       /* ── Mining: USGS production volumes, World Bank export share ───── */
@@ -2607,10 +2590,10 @@
       let miningId = "mining_gold";
       function renderMining() {
         const m = DATA && DATA.mining;
-        const tiles = document.getElementById("miningTiles");
-        const pills = document.getElementById("miningPills");
-        const box = document.getElementById("miningChart");
-        const note = document.getElementById("miningNote");
+        const tiles = $id("miningTiles");
+        const pills = $id("miningPills");
+        const box = $id("miningChart");
+        const note = $id("miningNote");
         if (!tiles) return;
         tiles.textContent = "";
         pills.textContent = "";
@@ -2704,10 +2687,10 @@
       let tradeCode = null;
       function renderTrade() {
         const t = DATA && DATA.trade;
-        const top = document.getElementById("tradeTop");
-        const pills = document.getElementById("tradePills");
-        const box = document.getElementById("tradeChart");
-        const note = document.getElementById("tradeNote");
+        const top = $id("tradeTop");
+        const pills = $id("tradePills");
+        const box = $id("tradeChart");
+        const note = $id("tradeNote");
         if (!top) return;
         top.textContent = "";
         pills.textContent = "";
@@ -2881,8 +2864,8 @@
         };
       }
       function renderRegion() {
-        const pills = document.getElementById("regionPills");
-        const box = document.getElementById("regionChart");
+        const pills = $id("regionPills");
+        const box = $id("regionChart");
         if (!DATA.region) return;
         pills.textContent = "";
         DATA.region.forEach((r) => {
@@ -2907,7 +2890,7 @@
         return [...DATA.charts, ...(DATA.region || []).map(regionChart)];
       }
       function renderEmbed() {
-        const box = document.getElementById("embedBox");
+        const box = $id("embedBox");
         box.textContent = "";
         const c = allCharts().find((x) => x.id === PARAMS.get("embed"));
         const card = el("div", "card chart-card");
@@ -2933,7 +2916,7 @@
 
       /* ── How we got here ──────────────────────────────────────── */
       function renderEvents(events) {
-        const ol = document.getElementById("events");
+        const ol = $id("events");
         ol.textContent = "";
         events.forEach((e) => {
           const li = el("li");
@@ -2955,7 +2938,7 @@
 
       function renderData(d) {
         DATA = d;
-        document.getElementById("fetched").textContent =
+        $id("fetched").textContent =
           "Figures fetched " +
           new Date(d.fetchedAt).toLocaleString() +
           ". Sources update at most daily.";
@@ -2963,7 +2946,7 @@
         const pick = (id, src) =>
           byId[id] && byId[id].series.find((s) => s.source === src && s.ok);
 
-        const tiles = document.getElementById("tiles");
+        const tiles = $id("tiles");
         tiles.textContent = "";
         const z = d.zimstatCpi;
         tiles.appendChild(
@@ -3014,7 +2997,7 @@
         renderEvents(d.events || []);
 
         // Tourism and money flows: the latest figure of each, with its year
-        const flowTiles = document.getElementById("flowTiles");
+        const flowTiles = $id("flowTiles");
         flowTiles.textContent = "";
         const t = d.tourismLatest;
         if (t) {
@@ -3063,7 +3046,7 @@
           );
         }
 
-        const fx = document.getElementById("fxTiles");
+        const fx = $id("fxTiles");
         fx.textContent = "";
         if (d.fx.ok) {
           const when = "Updated " + new Date(d.fx.updated).toLocaleString();
@@ -3098,7 +3081,7 @@
             ),
           );
 
-        const others = document.getElementById("others");
+        const others = $id("others");
         others.textContent = "";
         const zUsd = el("div", "foot");
         zUsd.appendChild(
@@ -3160,7 +3143,7 @@
           ),
         );
 
-        const list = document.getElementById("srcList");
+        const list = $id("srcList");
         list.textContent = "";
         const add = (status, name, href, text) => {
           const li = el("li");
@@ -3306,7 +3289,7 @@
       let WEATHER = [];
       function renderWeather(w) {
         WEATHER = w.cities || [];
-        const box = document.getElementById("wx");
+        const box = $id("wx");
         box.textContent = "";
         if (!WEATHER.length) {
           box.appendChild(
@@ -3319,7 +3302,7 @@
           return;
         }
         const wxSrc = "mukoko weather";
-        document.getElementById("wxMeta").textContent =
+        $id("wxMeta").textContent =
           "Current conditions in each provincial capital, local time " +
           (WEATHER[0].time ? WEATHER[0].time.slice(11) : "") +
           ", from " +
@@ -3447,7 +3430,7 @@
         };
       }
       function renderLegend(b, c) {
-        const r = document.getElementById("ramp");
+        const r = $id("ramp");
         r.textContent = "";
         if (!PROV.features.some((f) => f.properties[metric.key] != null)) {
           r.appendChild(el("span", null, "No figures loaded yet."));
@@ -3478,12 +3461,12 @@
           label: "mukoko weather",
           url: "https://weather.mukoko.com",
         };
-        const src = document.getElementById("mapSrc");
+        const src = $id("mapSrc");
         src.textContent = metric.label + ", " + metric.desc + ". Source: ";
         src.appendChild(link(s.url, s.label));
       }
       function renderMetricPills() {
-        const box = document.getElementById("metrics");
+        const box = $id("metrics");
         box.textContent = "";
         METRICS.forEach((mt) => {
           const b = el("button", "pill", mt.label);
@@ -3555,7 +3538,7 @@
             tb.appendChild(r);
           });
         t.appendChild(tb);
-        const box = document.getElementById("provTable");
+        const box = $id("provTable");
         box.textContent = "";
         box.appendChild(t);
       }
@@ -3622,7 +3605,7 @@
         if (!MAP || !window.maplibregl || !PROV) return;
         pins.forEach((p) => p.remove());
         pins = [];
-        if (!document.getElementById("wxToggle").checked) return;
+        if (!$id("wxToggle").checked) return;
         PROV.features.forEach((f) => {
           const p = f.properties,
             cap = CAPITALS[p.name],
@@ -3663,10 +3646,10 @@
         }
         renderMetricPills();
         syncWeather();
-        document.getElementById("wxToggle").addEventListener("change", addPins);
+        $id("wxToggle").addEventListener("change", addPins);
         // Without WebGL the map can't draw, so say so and open the table that holds the same figures.
         const noMap = (why) => {
-          const m = document.getElementById("map");
+          const m = $id("map");
           if (m)
             m.replaceWith(
               el(
@@ -3800,35 +3783,34 @@
         document.head.appendChild(s);
       }
 
-      /* ── Sidebar: mark the section in view ─────────────────────── */
-      const navLinks = [...document.querySelectorAll("[data-nav]")];
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting)
-              navLinks.forEach((a) =>
-                a.setAttribute(
-                  "aria-current",
-                  String(a.getAttribute("href") === "#" + en.target.id),
-                ),
-              );
-          });
-        },
-        { rootMargin: "-40% 0px -55% 0px" },
-      );
-      document
-        .querySelectorAll("main section[id]")
-        .forEach((s) => io.observe(s));
+      /* ── Sidebar: close on mobile after a choice; old #section links go to their page ── */
+      const navLinks = [...document.querySelectorAll(".nav-item")];
+      const OLD_HASH = {
+        compare: "growth",
+        region: "neighbours",
+        fx: "exchange-rates",
+        flows: "money-flows",
+        trade: "trade",
+        mining: "mining",
+        provinces: "provinces",
+        weather: "weather",
+        history: "history",
+        china: "other-perspectives",
+        sources: "sources",
+      };
+      const oldHash = location.hash.slice(1);
+      if (OLD_HASH[oldHash] && !_getById(oldHash) && !PARAMS.get("embed"))
+        location.replace("/" + OLD_HASH[oldHash] + location.search);
       navLinks.forEach((a) =>
         a.addEventListener("click", () => {
-          const sb = document.getElementById("sidebar");
+          const sb = $id("sidebar");
           if (sb.matches(":popover-open") && window.innerWidth < 1024)
             sb.hidePopover();
         }),
       );
 
       /* ── Years shown and turning points ──────────────────────────── */
-      const rangeSel = document.getElementById("range");
+      const rangeSel = $id("range");
       if (![...rangeSel.options].some((o) => Number(o.value) === RANGE))
         RANGE = 1980;
       rangeSel.value = String(RANGE);
@@ -3836,8 +3818,8 @@
         RANGE = Number(rangeSel.value);
         if (DATA) renderCharts();
       });
-      document.getElementById("evToggle").checked = SHOW_EVENTS;
-      document.getElementById("evToggle").addEventListener("change", (e) => {
+      $id("evToggle").checked = SHOW_EVENTS;
+      $id("evToggle").addEventListener("change", (e) => {
         SHOW_EVENTS = e.target.checked;
         if (DATA) renderCharts();
       });
@@ -3851,11 +3833,14 @@
         })
         .then(renderData)
         .catch(() => {
-          document.getElementById("fetched").textContent =
+          $id("fetched").textContent =
             "Live figures couldn't be loaded. Try again in a moment.";
-          document.getElementById("tiles").textContent = "";
+          $id("tiles").textContent = "";
         });
-      if (!PARAMS.get("embed")) {
+      if (
+        !PARAMS.get("embed") &&
+        (_getById("weather") || _getById("provinces"))
+      ) {
         fetch("/api/weather?v=4")
           .then((r) => r.json())
           .then((w) => {
@@ -3863,7 +3848,7 @@
             if (PROV) provTable();
           })
           .catch(() => renderWeather({ cities: [] }));
-        initMap();
+        if (_getById("map")) initMap();
       }
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);

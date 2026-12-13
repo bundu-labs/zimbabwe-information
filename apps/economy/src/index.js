@@ -6,6 +6,7 @@
 //   GET /api/provinces      province outlines with population and poverty figures (GeoJSON)
 //   GET /maps/v1/...        Nyuchi Maps basemap (styles, tiles, fonts, sprites) through a service binding
 import PAGE from "./page.html";
+import { pageFor, renderPage, sitemap, ROBOTS, llms } from "./render.js";
 import {
   loadCharts,
   loadFx,
@@ -162,6 +163,20 @@ async function loadMining(env) {
     };
   } catch (err) {
     return { ok: false, error: reason(err) };
+  }
+}
+
+// The figures as last cached, without fetching anything: pages use them for a short written
+// summary when they are there, and render without one when they aren't.
+async function peekData(request) {
+  try {
+    const key = new Request(
+      new URL("/api/data?v=" + CACHE_VERSION, request.url).toString(),
+    );
+    const hit = await caches.default.match(key);
+    return hit ? await hit.json() : null;
+  } catch {
+    return null;
   }
 }
 
@@ -338,15 +353,34 @@ export default {
           "cache-control": "public, max-age=604800",
         },
       });
-    if (url.pathname === "/robots.txt")
-      return new Response("User-agent: *\nAllow: /\n", {
+    const text = (body, type, seconds = 3600) =>
+      new Response(body, {
         headers: {
-          "content-type": "text/plain",
-          "cache-control": "public, max-age=86400",
+          "content-type": type,
+          "cache-control": `public, max-age=${seconds}`,
         },
       });
-    if (url.pathname === "/" || url.pathname === "/index.html") {
-      return new Response(PAGE, {
+    if (url.pathname === "/robots.txt")
+      return text(ROBOTS, "text/plain; charset=utf-8", 86400);
+    if (url.pathname === "/llms.txt")
+      return text(llms(), "text/plain; charset=utf-8", 86400);
+    if (url.pathname === "/sitemap.xml") {
+      const d = await peekData(request);
+      return text(
+        sitemap((d && d.fetchedAt) || new Date().toISOString()),
+        "application/xml; charset=utf-8",
+      );
+    }
+    if (url.pathname !== "/" && url.pathname.endsWith("/"))
+      return Response.redirect(
+        url.origin + url.pathname.replace(/\/+$/, "") + url.search,
+        301,
+      );
+    if (url.pathname === "/index.html")
+      return Response.redirect(url.origin + "/" + url.search, 301);
+    const page = pageFor(url.pathname);
+    if (page) {
+      return new Response(renderPage(PAGE, page, await peekData(request)), {
         headers: {
           "content-type": "text/html; charset=utf-8",
           "cache-control": "public, max-age=300",
