@@ -112,6 +112,27 @@ export async function imtsRows(flow, now, fetchText) {
   ]);
 }
 
+// The same rows from a copy of the IMF's answer kept in this repository (trade-snapshot.json), for
+// when the Worker can't reach the IMF: api.imf.org has failed the TLS handshake with Cloudflare
+// (HTTP 525) on every try since launch. retrieved_at is when the copy was read, so the age shows.
+export function imtsSnapshotRows(flow, snapshot) {
+  const url = `${IMTS_BASE}/ZWE.${FLOWS[flow]}..A?startPeriod=${IMTS_START}`;
+  return (snapshot.flows[flow] || []).map(
+    ([year, partner, value, derivation]) => [
+      year,
+      partner,
+      PARTNER_NAMES[partner] || partner,
+      flow,
+      value,
+      derivation,
+      "imf-imts",
+      `IMTS:ZWE.${FLOWS[flow]}.${partner}.A`,
+      url,
+      snapshot.retrieved_at,
+    ],
+  );
+}
+
 export const TRADE_SQL =
   "INSERT INTO trade_partners (year, partner, partner_name, flow, value_usd, derivation, source, source_code, source_url, retrieved_at)";
 export const TRADE_UPSERT =
