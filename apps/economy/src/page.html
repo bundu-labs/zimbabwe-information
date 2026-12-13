@@ -2579,8 +2579,7 @@
             el(
               "td",
               "num",
-              (r.balance_usd >= 0 ? "+" : "−") +
-                bn(Math.abs(r.balance_usd)).replace("US$", "US$"),
+              (r.balance_usd >= 0 ? "+" : "−") + bn(Math.abs(r.balance_usd)),
             ),
           );
           tb.appendChild(tr);

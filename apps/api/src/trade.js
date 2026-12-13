@@ -106,7 +106,7 @@ export async function imtsRows(flow, now, fetchText) {
     r.value,
     r.derivation,
     "imf-imts",
-    `IMTS:${key.replace("..", "." + r.partner + ".")}`,
+    `IMTS:ZWE.${FLOWS[flow]}.${r.partner}.A`,
     url,
     now,
   ]);
