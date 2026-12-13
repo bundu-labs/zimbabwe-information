@@ -1,0 +1,15 @@
+{
+  "name": "@zimbabwe-information/economy",
+  "description": "Zimbabwe economy dashboard at economy.travel-info.co.zw: Cloudflare Worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

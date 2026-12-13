@@ -1,0 +1,756 @@
+// Scheduled jobs: fill D1 from the publishers, snapshot the rates, watch ZIMSTAT,
+// and write the nightly bulk files to R2. Every job writes a row to `loads`.
+import { SOURCES, INDICATORS, CURRENCIES, CAPITALS } from "./catalog.js";
+import { DATASETS, EVENTS, RELEASES_SHOWN } from "./datasets.js";
+
+const UA = {
+  "user-agent": "zimbabwe-data-api/1.0 (+https://api.travel-info.co.zw)",
+  accept: "application/json",
+};
+const FIRST_YEAR = 1960;
+const LAST_YEAR = 2035;
+
+async function getJson(url) {
+  const r = await fetch(url, { headers: UA });
+  if (!r.ok) throw new Error(`HTTP ${r.status} from ${new URL(url).host}`);
+  return r.json();
+}
+async function getText(url) {
+  const r = await fetch(url, { headers: { ...UA, accept: "text/html" } });
+  if (!r.ok) throw new Error(`HTTP ${r.status} from ${new URL(url).host}`);
+  return r.text();
+}
+
+async function track(env, job, fn) {
+  const started = new Date().toISOString();
+  const { meta } = await env.DB.prepare(
+    "INSERT INTO loads (job, started_at) VALUES (?, ?)",
+  )
+    .bind(job, started)
+    .run();
+  const id = meta.last_row_id;
+  try {
+    const { rows, detail } = await fn();
+    await env.DB.prepare(
+      "UPDATE loads SET finished_at = ?, ok = 1, rows = ?, detail = ? WHERE id = ?",
+    )
+      .bind(
+        new Date().toISOString(),
+        rows,
+        detail ? JSON.stringify(detail) : null,
+        id,
+      )
+      .run();
+    return { ok: true, rows, detail };
+  } catch (err) {
+    await env.DB.prepare(
+      "UPDATE loads SET finished_at = ?, ok = 0, detail = ? WHERE id = ?",
+    )
+      .bind(new Date().toISOString(), String((err && err.message) || err), id)
+      .run();
+    return { ok: false, error: String((err && err.message) || err) };
+  }
+}
+
+// D1 allows 100 bound values per statement, so rows are inserted ten at a time,
+// and the statements go in one batch per 200.
+async function insertMany(env, sql, cols, rows, conflict) {
+  const per = Math.floor(100 / cols);
+  const stmts = [];
+  for (let i = 0; i < rows.length; i += per) {
+    const chunk = rows.slice(i, i + per);
+    const values = chunk
+      .map(() => "(" + Array(cols).fill("?").join(",") + ")")
+      .join(",");
+    stmts.push(
+      env.DB.prepare(`${sql} VALUES ${values} ${conflict}`).bind(
+        ...chunk.flat(),
+      ),
+    );
+  }
+  for (let i = 0; i < stmts.length; i += 200)
+    await env.DB.batch(stmts.slice(i, i + 200));
+  return rows.length;
+}
+
+const OBS_SQL =
+  "INSERT INTO observations (indicator, source, country, period, year, value, forecast, source_code, source_url, retrieved_at)";
+const OBS_UPSERT =
+  "ON CONFLICT (indicator, source, country, period) DO UPDATE SET value = excluded.value, forecast = excluded.forecast, source_code = excluded.source_code, source_url = excluded.source_url, retrieved_at = excluded.retrieved_at";
+
+async function wbRows(ind, s, now) {
+  const url = `https://api.worldbank.org/v2/country/${s.countries.join(";")}/indicator/${s.code}?format=json&date=${FIRST_YEAR}:${LAST_YEAR}&per_page=2000`;
+  const data = await getJson(url);
+  const rows = Array.isArray(data) && Array.isArray(data[1]) ? data[1] : [];
+  const page = `https://data.worldbank.org/indicator/${s.code}`;
+  return rows
+    .filter((r) => r.value !== null && s.countries.includes(r.countryiso3code))
+    .map((r) => [
+      ind.id,
+      "wb",
+      r.countryiso3code,
+      String(r.date),
+      Number(r.date),
+      r.value * (s.scale || 1),
+      0,
+      s.code,
+      page,
+      now,
+    ]);
+}
+
+async function imfRows(ind, s, now) {
+  const url = `https://www.imf.org/external/datamapper/api/v1/${s.code}/${s.countries.join("/")}`;
+  const data = await getJson(url);
+  const thisYear = new Date().getUTCFullYear();
+  const page = `https://www.imf.org/external/datamapper/${s.code}@WEO`;
+  const out = [];
+  for (const c of s.countries) {
+    const row =
+      data && data.values && data.values[s.code] && data.values[s.code][c];
+    if (!row) continue;
+    for (const [y, v] of Object.entries(row)) {
+      const year = Number(y);
+      if (v === null || year < FIRST_YEAR || year > LAST_YEAR) continue;
+      out.push([
+        ind.id,
+        "imf",
+        c,
+        String(year),
+        year,
+        v * (s.scale || 1),
+        year >= thisYear ? 1 : 0,
+        s.code,
+        page,
+        now,
+      ]);
+    }
+  }
+  return out;
+}
+
+function staticRows(ind, s, now) {
+  return (DATASETS[s.dataset] || []).map((p) => [
+    ind.id,
+    "zimstat",
+    "ZWE",
+    p.period,
+    p.year,
+    p.value * (s.scale || 1),
+    0,
+    s.dataset,
+    p.url,
+    now,
+  ]);
+}
+
+export async function loadCatalog(env) {
+  // allow_training, last_reviewed and training_note are written only when a source is new: after
+  // that the database holds them, so a flip made in SQL survives every deploy and nightly load.
+  const src = SOURCES.map((s) => [
+    s.id,
+    s.name,
+    s.publisher,
+    s.url,
+    s.licence,
+    s.licence_url,
+    s.attribution,
+    s.public ? 1 : 0,
+    s.allow_training ? 1 : 0,
+    s.last_reviewed,
+    s.training_note,
+    s.note,
+  ]);
+  await insertMany(
+    env,
+    "INSERT INTO sources (id, name, publisher, url, licence, licence_url, attribution, public, allow_training, last_reviewed, training_note, note)",
+    12,
+    src,
+    "ON CONFLICT (id) DO UPDATE SET name = excluded.name, publisher = excluded.publisher, url = excluded.url, licence = excluded.licence, licence_url = excluded.licence_url, attribution = excluded.attribution, public = excluded.public, note = excluded.note",
+  );
+  const inds = INDICATORS.map((i) => [
+    i.id,
+    i.title,
+    i.unit,
+    i.frequency || "annual",
+    i.fmt,
+  ]);
+  await insertMany(
+    env,
+    "INSERT INTO indicators (id, title, unit, frequency, description)",
+    5,
+    inds,
+    "ON CONFLICT (id) DO UPDATE SET title = excluded.title, unit = excluded.unit, frequency = excluded.frequency, description = excluded.description",
+  );
+  const ev = EVENTS.map((e) => [
+    `${e.year}-${e.short.toLowerCase().replace(/[^a-z0-9]/g, "")}`,
+    e.year,
+    e.date,
+    e.short,
+    e.title,
+    e.text,
+    e.source,
+    e.url,
+  ]);
+  await env.DB.prepare("DELETE FROM events").run();
+  await insertMany(
+    env,
+    "INSERT INTO events (id, year, date, short, title, text, source, url)",
+    8,
+    ev,
+    "",
+  );
+  return src.length + inds.length + ev.length;
+}
+
+// The full World Bank and IMF history, plus the hand-entered ZIMSTAT series. Series are fetched
+// six at a time, so a first load started by a request finishes inside its 30-second window.
+export function loadIndicators(env) {
+  return track(env, "indicators", async () => {
+    await loadCatalog(env);
+    const now = new Date().toISOString();
+    const jobs = INDICATORS.flatMap((ind) =>
+      ind.series.map((s) => ({ ind, s })),
+    );
+    const failed = [];
+    let rows = 0,
+      next = 0;
+    const worker = async () => {
+      while (next < jobs.length) {
+        const { ind, s } = jobs[next++];
+        try {
+          const r =
+            s.source === "wb"
+              ? await wbRows(ind, s, now)
+              : s.source === "imf"
+                ? await imfRows(ind, s, now)
+                : staticRows(ind, s, now);
+          rows += await insertMany(env, OBS_SQL, 10, r, OBS_UPSERT);
+        } catch (err) {
+          failed.push(
+            `${ind.id}/${s.source}: ${String((err && err.message) || err)}`,
+          );
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, worker));
+    if (failed.length && !rows) throw new Error(failed.join("; "));
+    return { rows, detail: failed.length ? { failed } : null };
+  });
+}
+
+// One snapshot a day of ExchangeRate-API's rates, for the private side only: its terms don't allow
+// re-serving its rates through a public API.
+export function loadRates(env) {
+  return track(env, "rates", async () => {
+    const d = await getJson("https://open.er-api.com/v6/latest/USD");
+    if (d.result !== "success") throw new Error("Rate source returned no data");
+    const updated = new Date(d.time_last_update_unix * 1000);
+    const day = updated.toISOString().slice(0, 10);
+    const now = new Date().toISOString();
+    const rows = CURRENCIES.filter((c) => typeof d.rates[c] === "number").map(
+      (c) => [
+        day,
+        c,
+        d.rates[c],
+        null,
+        null,
+        "er-api",
+        "https://open.er-api.com/v6/latest/USD",
+        updated.toISOString(),
+        now,
+      ],
+    );
+    await insertMany(env, FX_SQL, 9, rows, FX_UPSERT);
+    return { rows: rows.length, detail: { date: day } };
+  });
+}
+
+const FX_SQL =
+  "INSERT INTO fx_rates (date, currency, per_usd, bid, ask, source, source_url, source_updated_at, retrieved_at)";
+const FX_UPSERT =
+  "ON CONFLICT (date, currency, source) DO UPDATE SET per_usd = excluded.per_usd, bid = excluded.bid, ask = excluded.ask, source_url = excluded.source_url, source_updated_at = excluded.source_updated_at, retrieved_at = excluded.retrieved_at";
+
+/* ── Reserve Bank of Zimbabwe: the official rate ─────────────────────
+   The Reserve Bank publishes one PDF per working day at a predictable address. pdfText reads its
+   text, and the USD row gives the ZiG interbank bid, ask and mid rates. Each run fetches
+   the last week's missing days, then works backwards through the archive to the ZiG's launch on
+   5 April 2024, a few days at a time, so the history fills in over a few days without hammering
+   the Reserve Bank's site. Days with no file (weekends, holidays) are remembered and skipped. */
+const ZIG_START = "2024-04-08";
+const RBZ_DAYS_PER_RUN = 8;
+const MONTH_UP = MONTHS_FULL().map((m) => m.toUpperCase());
+function MONTHS_FULL() {
+  return [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+}
+export function rbzUrls(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  const base = `https://www.rbz.co.zw/documents/Exchange_Rates/${y}/${MONTHS_FULL()[m - 1]}/RATES_`;
+  const tail = `_${MONTH_UP[m - 1]}_${y}`;
+  const urls = [`${base}${d}${tail}.pdf`, `${base}${d}${tail}_1.pdf`];
+  if (d < 10) urls.push(`${base}0${d}${tail}.pdf`);
+  return urls;
+}
+
+const NUM = "([\\d,]+(?:\\.\\d+)?)";
+const SEP = "\\.?\\s+";
+const num = (x) => Number(String(x).replace(/,/g, ""));
+// Reads the rates out of the file's text. Rows look like
+// "USD 1 1 1.0000 25.9637 27.2951 26.6294" (bid, ask, mid per US$; then bid, ask, mid in ZWG)
+// and "GBP * 1.3218 1.3221 1.32195 34.3188 36.0868 35.2028", in US dollars per pound.
+export function parseRbz(text) {
+  const t = " " + String(text).replace(/\|/g, " ").replace(/\s+/g, " ") + " ";
+  const six = Array(6).fill(NUM).join(SEP);
+  const usd = new RegExp(
+    `\\bUSD${SEP}1${SEP}1${SEP}1(?:\\.0+)?${SEP}${NUM}${SEP}${NUM}${SEP}${NUM}`,
+  ).exec(t);
+  if (!usd) return null;
+  const [bid, ask, mid] = usd.slice(1, 4).map(num);
+  if (!(mid > 0 && bid <= mid && mid <= ask)) return null;
+  const rows = [{ currency: "ZWG", per_usd: mid, bid, ask }];
+  for (const code of CURRENCIES) {
+    if (code === "ZWG") continue;
+    const m = new RegExp(
+      `\\b${code}(?:/[A-Z]{3})?(${SEP}\\*)?${SEP}${six}`,
+    ).exec(t);
+    if (!m) continue;
+    const [cb, ca, cm, , , zm] = m.slice(2, 8).map(num);
+    if (!(cm > 0 && zm > 0)) continue;
+    // The * mark isn't applied consistently (BWP is quoted in US dollars per pula without it), so
+    // the quote's direction is read from the ZWG columns: ZWG per unit means US dollars per unit.
+    const usdPerUnit =
+      Math.abs(Math.log((cm * mid) / zm)) < Math.abs(Math.log(cm / mid / zm));
+    rows.push(
+      usdPerUnit
+        ? { currency: code, per_usd: 1 / cm, bid: 1 / ca, ask: 1 / cb }
+        : { currency: code, per_usd: cm, bid: cb, ask: ca },
+    );
+  }
+  return rows;
+}
+
+// The Reserve Bank's files are Excel exports: each table cell is a text block (BT ... ET) whose
+// characters sit in literal strings, e.g. [(2)-10(5)-10(.)6(7)] TJ for "25.7". Joining every
+// block's strings, in order, gives "USD 1 1 1.0000 25.7918 27.1144 26.4531 ZAR ...".
+async function inflate(bytes) {
+  const ds = new DecompressionStream("deflate");
+  const w = ds.writable.getWriter();
+  w.write(bytes).catch(() => {});
+  w.close().catch(() => {});
+  const chunks = [];
+  const rd = ds.readable.getReader();
+  try {
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      chunks.push(value);
+    }
+  } catch {
+    // Trailing bytes after the compressed data end the stream with an error; what came before is kept.
+  }
+  return new TextDecoder("latin1").decode(await new Blob(chunks).arrayBuffer());
+}
+export function textFromContent(content) {
+  const cells = [];
+  for (const bt of content.matchAll(/BT([\s\S]*?)ET/g)) {
+    let t = "";
+    for (const m of bt[1].matchAll(/\((?:\\.|[^\\)])*\)/g))
+      t += m[0].slice(1, -1).replace(/\\([\\()])/g, "$1");
+    t = t.trim();
+    if (t) cells.push(t);
+  }
+  return cells.join(" ");
+}
+export async function pdfText(buf) {
+  const raw = new TextDecoder("latin1").decode(buf);
+  const out = [];
+  // Page content streams carry only a filter and a length; fonts, images and object streams carry more keys.
+  for (const m of raw.matchAll(
+    /<<\s*\/Filter\s*\/FlateDecode\s*\/Length (\d+)\s*>>\s*stream\r?\n/g,
+  )) {
+    const start = m.index + m[0].length;
+    const content = await inflate(buf.slice(start, start + Number(m[1])));
+    if (content.includes("BT")) out.push(textFromContent(content));
+  }
+  return out.join(" ");
+}
+
+async function rbzDay(env, date) {
+  for (const url of rbzUrls(date)) {
+    let r;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      r = await fetch(url, {
+        headers: { "user-agent": UA["user-agent"], accept: "application/pdf" },
+      });
+      if (r.status < 500) break;
+      await new Promise((ok) => setTimeout(ok, 1500));
+    }
+    if (r.status === 404) continue;
+    if (!r.ok) throw new Error(`HTTP ${r.status} from www.rbz.co.zw`);
+    if (!(r.headers.get("content-type") || "").includes("pdf")) continue;
+    const rows = parseRbz(await pdfText(new Uint8Array(await r.arrayBuffer())));
+    if (!rows) throw new Error(`Couldn't read the rates in ${url}`);
+    return { url, rows };
+  }
+  return null;
+}
+
+const harareToday = () =>
+  new Date(Date.now() + 2 * 3600e3).toISOString().slice(0, 10);
+function weekdaysBetween(from, to) {
+  const out = [];
+  for (
+    let d = new Date(to + "T00:00:00Z");
+    d >= new Date(from + "T00:00:00Z");
+    d = new Date(d - 86400e3)
+  ) {
+    const wd = d.getUTCDay();
+    if (wd !== 0 && wd !== 6) out.push(d.toISOString().slice(0, 10));
+  }
+  return out; // newest first
+}
+
+export function loadRbz(env) {
+  return track(env, "rbz", async () => {
+    const today = harareToday();
+    const have = new Set(
+      (
+        await env.DB.prepare(
+          "SELECT DISTINCT date FROM fx_rates WHERE source = 'rbz'",
+        ).all()
+      ).results.map((r) => r.date),
+    );
+    const none = new Set(
+      (await env.DB.prepare("SELECT date FROM rbz_missing").all()).results.map(
+        (r) => r.date,
+      ),
+    );
+    const todo = weekdaysBetween(ZIG_START, today)
+      .filter((d) => !have.has(d) && !none.has(d))
+      .slice(0, RBZ_DAYS_PER_RUN);
+    const now = new Date().toISOString();
+    const recent = new Date(Date.now() - 4 * 86400e3)
+      .toISOString()
+      .slice(0, 10);
+    let rows = 0;
+    const got = [],
+      missing = [],
+      failed = [];
+    for (const date of todo) {
+      try {
+        const res = await rbzDay(env, date);
+        if (!res) {
+          // A file can still appear for the last few days, so only older gaps are remembered.
+          if (date < recent)
+            await env.DB.prepare(
+              "INSERT OR REPLACE INTO rbz_missing (date, checked_at) VALUES (?, ?)",
+            )
+              .bind(date, now)
+              .run();
+          missing.push(date);
+          continue;
+        }
+        const r = res.rows.map((x) => [
+          date,
+          x.currency,
+          x.per_usd,
+          x.bid,
+          x.ask,
+          "rbz",
+          res.url,
+          date,
+          now,
+        ]);
+        rows += await insertMany(env, FX_SQL, 9, r, FX_UPSERT);
+        got.push(date);
+      } catch (err) {
+        failed.push(`${date}: ${String((err && err.message) || err)}`);
+      }
+    }
+    if (failed.length && !got.length && !missing.length)
+      throw new Error(failed.join("; "));
+    return { rows, detail: { got, missing, failed } };
+  });
+}
+
+/* ── mukoko weather: the day's forecast in each provincial capital ─── */
+export function loadWeatherDaily(env) {
+  return track(env, "weather", async () => {
+    if (!env.WEATHER) throw new Error("No mukoko weather binding");
+    const now = new Date().toISOString();
+    const date = harareToday();
+    const rows = [];
+    for (const c of CAPITALS) {
+      const r = await env.WEATHER.fetch(
+        new Request(
+          `https://weather-api.mukoko.com/v1/weather?lat=${c.lat}&lon=${c.lon}`,
+          { headers: { accept: "application/json" } },
+        ),
+      );
+      if (!r.ok) continue;
+      const w = await r.json();
+      const d = w.daily || {};
+      const first = (a) => (Array.isArray(a) ? (a[0] ?? null) : null);
+      rows.push([
+        date,
+        c.city,
+        c.province,
+        c.lat,
+        c.lon,
+        first(d.temperature_2m_max),
+        first(d.temperature_2m_min),
+        first(d.precipitation_probability_max),
+        first(d.weather_code),
+        r.headers.get("x-weather-provider"),
+        "mukoko-weather",
+        now,
+      ]);
+    }
+    if (!rows.length) throw new Error("mukoko weather answered for no capital");
+    await insertMany(
+      env,
+      "INSERT INTO weather_daily (date, city, province, lat, lon, temp_max, temp_min, rain_chance, weather_code, provider, source, retrieved_at)",
+      12,
+      rows,
+      "ON CONFLICT (date, city) DO UPDATE SET temp_max = excluded.temp_max, temp_min = excluded.temp_min, rain_chance = excluded.rain_chance, weather_code = excluded.weather_code, provider = excluded.provider, retrieved_at = excluded.retrieved_at",
+    );
+    return { rows: rows.length, detail: { date } };
+  });
+}
+
+// ZIMSTAT has no API. Read its own listing pages and record the newest release they link to,
+// so the dashboard can say when figures here are behind.
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+export function checkReleases(env) {
+  return track(env, "releases", async () => {
+    const now = new Date().toISOString();
+    const out = [];
+    const cpi = RELEASES_SHOWN.cpi,
+      tour = RELEASES_SHOWN.tourism;
+    try {
+      const html = await getText("https://zimstat.co.zw/consumer-price-index/");
+      let best = null;
+      for (const m of html.matchAll(
+        /https?:\/\/[^"'\s>]*CPI_ZWG_(\d{2})_(\d{4})\.pdf/g,
+      )) {
+        const key = Number(m[2]) * 100 + Number(m[1]);
+        if (!best || key > best.key)
+          best = {
+            key,
+            url: m[0],
+            label: `${MONTHS[Number(m[1]) - 1]} ${m[2]}`,
+          };
+      }
+      out.push([
+        "zimstat-cpi",
+        "ZIMSTAT",
+        "Consumer price index",
+        cpi.label,
+        best && best.label,
+        best && best.url,
+        best && best.key > cpi.key ? 1 : 0,
+        best ? 1 : 0,
+        now,
+      ]);
+    } catch {
+      out.push([
+        "zimstat-cpi",
+        "ZIMSTAT",
+        "Consumer price index",
+        cpi.label,
+        null,
+        null,
+        0,
+        0,
+        now,
+      ]);
+    }
+    try {
+      const html = await getText("https://zimstat.co.zw/industrial/tourism/");
+      let best = null;
+      for (const m of html.matchAll(
+        /https?:\/\/[^"'\s>]*\/tourism\/(\d{4})\/Q([1-4])\/[^"'\s>]*\.pdf/g,
+      )) {
+        const key = Number(m[1]) * 10 + Number(m[2]);
+        if (!best || key > best.key)
+          best = { key, url: m[0], label: `Q${m[2]} ${m[1]}` };
+      }
+      out.push([
+        "zimstat-tourism",
+        "ZIMSTAT",
+        "Tourist arrivals",
+        tour.label,
+        best && best.label,
+        best && best.url,
+        best && best.key > tour.key ? 1 : 0,
+        best ? 1 : 0,
+        now,
+      ]);
+    } catch {
+      out.push([
+        "zimstat-tourism",
+        "ZIMSTAT",
+        "Tourist arrivals",
+        tour.label,
+        null,
+        null,
+        0,
+        0,
+        now,
+      ]);
+    }
+    await insertMany(
+      env,
+      "INSERT INTO releases (id, publisher, title, shown, latest, url, newer, ok, checked_at)",
+      9,
+      out,
+      "ON CONFLICT (id) DO UPDATE SET shown = excluded.shown, latest = excluded.latest, url = excluded.url, newer = excluded.newer, ok = excluded.ok, checked_at = excluded.checked_at",
+    );
+    return { rows: out.length, detail: null };
+  });
+}
+
+// Nightly bulk files in R2: every table as CSV and JSON Lines, plus a manifest that names each
+// file's sources and their licences. Written to exports/latest/ and to a dated folder.
+const csvCell = (v) => {
+  if (v === null || v === undefined) return "";
+  const s = String(v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+function toCsv(rows) {
+  if (!rows.length) return "";
+  const cols = Object.keys(rows[0]);
+  return (
+    [
+      cols.join(","),
+      ...rows.map((r) => cols.map((c) => csvCell(r[c])).join(",")),
+    ].join("\n") + "\n"
+  );
+}
+// The flag in force for a row: its series' override if there is one, else its source's.
+export const FLAG = (series, alias) =>
+  `COALESCE((SELECT t.allow_training FROM training_overrides t WHERE t.series = ${series} AND t.source = ${alias}.source), s.allow_training)`;
+export const TABLE_SQL = {
+  observations: `SELECT o.*, s.licence, s.licence_url, s.attribution, ${FLAG("o.indicator", "o")} AS allow_training FROM observations o JOIN sources s ON s.id = o.source`,
+  fx_rates: `SELECT f.*, s.licence, s.licence_url, s.attribution, ${FLAG("'fx_rates'", "f")} AS allow_training FROM fx_rates f JOIN sources s ON s.id = f.source`,
+  weather_daily: `SELECT w.*, s.licence, s.licence_url, s.attribution, ${FLAG("'weather_daily'", "w")} AS allow_training FROM weather_daily w JOIN sources s ON s.id = w.source`,
+};
+export const TABLE_ORDER = {
+  loads: "id",
+  observations: "indicator, source, country, period",
+  fx_rates: "date, currency, source",
+  weather_daily: "date, city",
+};
+
+// Two sets each night, both read the training switch as it stands at that moment:
+//   exports/{day}/ and exports/latest/            every row, each with its allow_training flag
+//   exports/{day}/training/ and exports/latest/training/   only rows whose flag is on
+export function exportAll(env) {
+  return track(env, "export", async () => {
+    if (!env.EXPORTS) throw new Error("No R2 bucket bound");
+    const day = new Date().toISOString().slice(0, 10);
+    const files = [];
+    const put = async (path, body, type) => {
+      for (const prefix of [`exports/${day}/`, "exports/latest/"])
+        await env.EXPORTS.put(prefix + path, body, {
+          httpMetadata: { contentType: type },
+        });
+    };
+    const write = async (path, results) => {
+      const srcIds = [...new Set(results.map((r) => r.source).filter(Boolean))];
+      for (const [ext, body, type] of [
+        ["csv", toCsv(results), "text/csv; charset=utf-8"],
+        [
+          "jsonl",
+          results.map((r) => JSON.stringify(r)).join("\n") +
+            (results.length ? "\n" : ""),
+          "application/x-ndjson",
+        ],
+      ]) {
+        await put(`${path}.${ext}`, body, type);
+        files.push({
+          file: `${path}.${ext}`,
+          rows: results.length,
+          bytes: new TextEncoder().encode(body).length,
+          sources: srcIds,
+        });
+      }
+    };
+    for (const [name, sql] of Object.entries(TABLE_SQL)) {
+      const { results } = await env.DB.prepare(
+        `${sql} ORDER BY ${TABLE_ORDER[name]}`,
+      ).all();
+      await write(name, results);
+      await write(
+        `training/${name}`,
+        results.filter((r) => r.allow_training === 1),
+      );
+    }
+    for (const [name, sql] of [
+      ["indicators", "SELECT * FROM indicators ORDER BY id"],
+      ["sources", "SELECT * FROM sources ORDER BY id"],
+      ["events", "SELECT * FROM events ORDER BY year"],
+    ]) {
+      await write(name, (await env.DB.prepare(sql).all()).results);
+    }
+    const { results: srcs } = await env.DB.prepare(
+      "SELECT id, name, publisher, licence, licence_url, attribution, public, allow_training, last_reviewed, training_note FROM sources ORDER BY id",
+    ).all();
+    const { results: overrides } = await env.DB.prepare(
+      "SELECT * FROM training_overrides ORDER BY source, series",
+    ).all();
+    const manifest = {
+      generated_at: new Date().toISOString(),
+      day,
+      note:
+        "Every row carries its source, the page it came from, its licence, when it was retrieved and allow_training, " +
+        "read from the database when this export ran. Files under training/ hold only rows with allow_training = 1. " +
+        "Check each source's licence and attribution before any reuse.",
+      files,
+      sources: srcs.map((r) => ({
+        ...r,
+        public: !!r.public,
+        allow_training: !!r.allow_training,
+      })),
+      training_overrides: overrides.map((r) => ({
+        ...r,
+        allow_training: !!r.allow_training,
+      })),
+    };
+    await put(
+      "manifest.json",
+      JSON.stringify(manifest, null, 2),
+      "application/json",
+    );
+    return {
+      rows: files.reduce((a, f) => a + f.rows, 0),
+      detail: { day, files: files.length },
+    };
+  });
+}
