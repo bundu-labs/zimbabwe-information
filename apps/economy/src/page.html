@@ -758,7 +758,7 @@
         height: 18px;
         flex: none;
       }
-      html.solo main section .sec-head h2 {
+      html.solo main section:not(#guide) .sec-head h2 {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -1530,6 +1530,30 @@
               <p>
                 What one person needs a month for food, and for food and other
                 basics, in ZiG, from ZIMSTAT's poverty datum lines.
+              </p>
+            </div>
+            <div class="grid tiles" data-part="tiles"></div>
+            <div class="toolbar" style="margin-top: 16px">
+              <div
+                class="pills"
+                role="group"
+                aria-label="Series"
+                data-part="pills"
+              ></div>
+            </div>
+            <div class="grid charts" data-part="chart"></div>
+            <p class="meta-line" data-part="note"></p>
+          </section>
+          <section
+            id="tourism"
+            aria-labelledby="h-tourism"
+            data-topic="tourism"
+          >
+            <div class="sec-head">
+              <h2 id="h-tourism">Travel and tourism</h2>
+              <p>
+                How many visitors come to Zimbabwe, what they spend, and how
+                much of the country's export earnings that is.
               </p>
             </div>
             <div class="grid tiles" data-part="tiles"></div>
@@ -2688,6 +2712,8 @@
         usd: { div: 1, fmt: (v) => "US$" + fmtNum(v, 2) },
         zwg: { div: 1, fmt: (v) => "ZiG " + fmtNum(v, 2) },
         zwgk: { div: 1e6, fmt: (v) => "ZiG " + fmtNum(v, 1) + "bn" },
+        usd_bn: { div: 1, fmt: (v) => "US$" + fmtNum(v, 2) + "bn" },
+        count_m: { div: 1, fmt: (v) => fmtNum(v, 2) + "m" },
         num: { div: 1, fmt: (v) => fmtNum(v, 2) },
       };
       const unitOf = (x) => UNIT_FMT[x.fmt] || UNIT_FMT.num;
@@ -3935,7 +3961,7 @@
       if (PARAMS.get("embed")) document.documentElement.classList.add("embed");
 
       /* ── Load ─────────────────────────────────────────────────── */
-      fetch("/api/data?v=6")
+      fetch("/api/data?v=7")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();

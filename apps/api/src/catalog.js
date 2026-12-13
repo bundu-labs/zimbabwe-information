@@ -745,11 +745,49 @@ export const INDICATORS = [
     group: "cost_of_living",
     series: [{ source: "zimstat-pdl", feed: true, countries: ["ZWE"] }],
   },
+  {
+    id: "tourism_arrivals",
+    title: "Tourist arrivals",
+    unit: "international visitors a year, millions",
+    fmt: "count_m",
+    group: "tourism",
+    series: [
+      { source: "wb", code: "ST.INT.ARVL", countries: ["ZWE"], scale: 1e-6 },
+    ],
+  },
+  {
+    id: "tourism_receipts",
+    title: "What visitors spend",
+    unit: "international tourism receipts, current US$ billions",
+    fmt: "usd_bn",
+    group: "tourism",
+    series: [
+      { source: "wb", code: "ST.INT.RCPT.CD", countries: ["ZWE"], scale: 1e-9 },
+    ],
+  },
+  {
+    id: "tourism_receipts_exports",
+    title: "Tourism's share of exports",
+    unit: "international tourism receipts, % of total exports",
+    fmt: "pct",
+    group: "tourism",
+    series: [{ source: "wb", code: "ST.INT.RCPT.XP.ZS", countries: ["ZWE"] }],
+  },
+  {
+    id: "tourism_spend_abroad",
+    title: "Spent on trips abroad",
+    unit: "international tourism expenditure by Zimbabweans, current US$ billions",
+    fmt: "usd_bn",
+    group: "tourism",
+    series: [
+      { source: "wb", code: "ST.INT.XPND.CD", countries: ["ZWE"], scale: 1e-9 },
+    ],
+  },
 ];
 
 // Bump when INDICATORS changes, so the first request after a deploy loads the new series
 // instead of waiting for the night.
-export const CATALOG_VERSION = "2026-12-14c";
+export const CATALOG_VERSION = "2026-12-14d";
 
 // Topics the dashboard has a page for; each indicator with a group belongs to one.
 export const TOPICS = [
@@ -759,6 +797,7 @@ export const TOPICS = [
   "cost_of_living",
   "money",
   "government",
+  "tourism",
 ];
 
 export const CURRENCIES = [
