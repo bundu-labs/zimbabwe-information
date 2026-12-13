@@ -1,7 +1,7 @@
 // The OpenAPI 3.1 description of the API. The Worker validates every request
 // against it (paths, parameters, types, enums, ranges), serves it at
 // /openapi.json and builds /docs from it. Upload the same file to API Shield.
-import { INDICATORS, COUNTRIES, CURRENCIES } from "./catalog.js";
+import { INDICATORS, COUNTRIES, CURRENCIES, TOPICS } from "./catalog.js";
 
 // Shared pieces, reused by the private spec in openapi-private.js.
 
@@ -175,6 +175,28 @@ export const SPEC = {
         responses: std(
           ok({ $ref: "#/components/schemas/Rates" }, "The newest rates"),
         ),
+      },
+    },
+    "/v1/topics/{topic}": {
+      get: {
+        tags: ["Data"],
+        operationId: "getTopic",
+        summary:
+          "Every series in one topic for Zimbabwe, each with its history, latest value and sources",
+        parameters: [
+          {
+            name: "topic",
+            in: "path",
+            required: true,
+            schema: { type: "string", enum: TOPICS },
+          },
+          {
+            name: "format",
+            in: "query",
+            schema: { type: "string", enum: ["json", "csv"], default: "json" },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The topic's series", true)),
       },
     },
     "/v1/mining": {

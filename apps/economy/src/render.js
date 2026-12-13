@@ -89,6 +89,56 @@ const DATASETS = {
       "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
     ],
   ],
+  farming: [
+    [
+      "Zimbabwe cereal production and agriculture share of GDP",
+      "World Bank",
+      "https://data.worldbank.org/indicator/AG.PRD.CREL.MT?locations=ZW",
+    ],
+  ],
+  money: [
+    [
+      "Zimbabwe bank lending and deposit rates and money supply, monthly",
+      "Reserve Bank of Zimbabwe",
+      "https://www.rbz.co.zw/index.php/research/markets/interest-rates",
+    ],
+    [
+      "Zimbabwe lending rate, deposit rate and broad money",
+      "World Bank",
+      "https://data.worldbank.org/indicator/FR.INR.LEND?locations=ZW",
+    ],
+  ],
+  cost_of_living: [
+    [
+      "Zimbabwe poverty datum lines",
+      "Zimbabwe National Statistics Agency",
+      "https://www.zimstat.co.zw/poverty-datum-line/",
+    ],
+  ],
+  government: [
+    [
+      "Zimbabwe general government revenue, expenditure and balance",
+      "International Monetary Fund",
+      "https://www.imf.org/external/datamapper/profile/ZWE",
+    ],
+    [
+      "Zimbabwe interest payments, % of revenue",
+      "World Bank",
+      "https://data.worldbank.org/indicator/GC.XPN.INTP.RV.ZS?locations=ZW",
+    ],
+  ],
+  energy: [
+    [
+      "Zimbabwe fuel prices",
+      "Zimbabwe Energy Regulatory Authority",
+      "https://www.zera.co.zw/",
+    ],
+    [
+      "Lake Kariba water level",
+      "Zambezi River Authority",
+      "https://www.zambezira.org/hydrology/lake-levels",
+    ],
+  ],
   flows: [
     [
       "Zimbabwe tourism, remittances and foreign investment",
@@ -164,8 +214,20 @@ function summary(page, d) {
           ", by exports plus imports.",
       );
     }
-    if (page.slug === "mining" && d.mining && d.mining.ok) {
-      const g = d.mining.series.find((s) => s.id === "mining_gold");
+    const topic = page.sections.find((s) => d.topics && d.topics[s]);
+    if (topic && d.topics[topic].ok && page.slug !== "mining") {
+      const lines = d.topics[topic].series
+        .filter((s) => s.latest)
+        .slice(0, 3)
+        .map(
+          (s) =>
+            `${s.title}: ${+s.latest.value.toFixed(2)} (${s.unit}) in ${s.latest.period}`,
+        );
+      if (lines.length) out.push(lines.join(". ") + ".");
+    }
+    const mining = d.topics && d.topics.mining;
+    if (page.slug === "mining" && mining && mining.ok) {
+      const g = mining.series.find((s) => s.id === "mining_gold");
       if (g && g.latest)
         out.push(
           `Zimbabwe produced ${(g.latest.value / 1000).toFixed(1)} tonnes of gold in ${g.latest.year}, according to the US Geological Survey.`,
@@ -212,7 +274,7 @@ export function renderPage(template, page, data) {
   html = html.replace(/<!--nav:start-->[\s\S]*?<!--nav:end-->/, nav(page));
   // Keep only this page's sections.
   html = html.replace(
-    /\s*<section id="([\w-]+)"[\s\S]*?<\/section>/g,
+    /\s*<section\s+id="([\w-]+)"[\s\S]*?<\/section>/g,
     (m, id) => (page.sections.includes(id) ? m : ""),
   );
   if (page.slug) {
@@ -227,7 +289,7 @@ export function renderPage(template, page, data) {
       `${summary(page, data)}<p class="meta-line" id="fetched"`,
     );
     html = html.replace(
-      /(<section id="overview"[\s\S]*?<\/section>)/,
+      /(<section\s+id="overview"[\s\S]*?<\/section>)/,
       `$1\n${topicCards()}`,
     );
   }

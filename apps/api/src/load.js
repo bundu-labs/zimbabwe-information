@@ -1,6 +1,12 @@
 // Scheduled jobs: fill D1 from the publishers, snapshot the rates, watch ZIMSTAT,
 // and write the nightly bulk files to R2. Every job writes a row to `loads`.
-import { SOURCES, INDICATORS, CURRENCIES, CAPITALS } from "./catalog.js";
+import {
+  SOURCES,
+  INDICATORS,
+  CURRENCIES,
+  CAPITALS,
+  CATALOG_VERSION,
+} from "./catalog.js";
 import { DATASETS, EVENTS, RELEASES_SHOWN } from "./datasets.js";
 import {
   imtsRows,
@@ -10,6 +16,20 @@ import {
   TRADE_DDL,
 } from "./trade.js";
 import TRADE_SNAPSHOT from "./trade-snapshot.json" with { type: "json" };
+import {
+  parseZeraFuel,
+  parseKaribaLevels,
+  parseTimbTicker,
+} from "./parse-pages.js";
+import { readXlsx } from "./xlsx.js";
+import {
+  findPdlLinks,
+  parsePdl,
+  findRbzLinks,
+  parseLending,
+  parseDeposit,
+  parseMoney,
+} from "./parse-xlsx.js";
 
 const UA = {
   "user-agent": "zimbabwe-data-api/1.0 (+https://api.travel-info.co.zw)",
@@ -243,7 +263,13 @@ export function loadIndicators(env) {
     };
     await Promise.all(Array.from({ length: 6 }, worker));
     if (failed.length && !rows) throw new Error(failed.join("; "));
-    return { rows, detail: failed.length ? { failed } : null };
+    return {
+      rows,
+      detail: {
+        catalog: CATALOG_VERSION,
+        ...(failed.length ? { failed } : {}),
+      },
+    };
   });
 }
 
@@ -306,6 +332,238 @@ export function loadTrade(env) {
             }
           : {}),
       },
+    };
+  });
+}
+
+// Figures read from publishers' own web pages: ZERA's fuel prices, Lake Kariba's level and TIMB's
+// tobacco sales. Each page is read on its own, so one failing doesn't stop the others. Values are
+// stored by the date the publisher gives, so reading the same page twice changes nothing.
+export function loadPages(env) {
+  return track(env, "pages", async () => {
+    await loadCatalog(env);
+    const now = new Date().toISOString();
+    const rows = [];
+    const failed = [];
+    const obs = (indicator, source, date, value, code, url) =>
+      value == null || Number.isNaN(value)
+        ? null
+        : [
+            indicator,
+            source,
+            "ZWE",
+            date,
+            Number(date.slice(0, 4)),
+            value,
+            0,
+            code,
+            url,
+            now,
+          ];
+    const jobs = [
+      [
+        "zera",
+        "https://www.zera.co.zw/",
+        (html, url) => {
+          const f = parseZeraFuel(html);
+          const by = Object.fromEntries(f.items.map((i) => [i.id, i]));
+          return [
+            obs(
+              "fuel_petrol_usd",
+              "zera",
+              f.asOf,
+              by.petrol && by.petrol.usd,
+              "petrol",
+              url,
+            ),
+            obs(
+              "fuel_diesel_usd",
+              "zera",
+              f.asOf,
+              by.diesel && by.diesel.usd,
+              "diesel",
+              url,
+            ),
+            obs(
+              "fuel_lpg_usd",
+              "zera",
+              f.asOf,
+              by.lpg && by.lpg.usd,
+              "lpg",
+              url,
+            ),
+            obs(
+              "fuel_petrol_zwg",
+              "zera",
+              f.asOf,
+              by.petrol && by.petrol.zwg,
+              "petrol",
+              url,
+            ),
+            obs(
+              "fuel_diesel_zwg",
+              "zera",
+              f.asOf,
+              by.diesel && by.diesel.zwg,
+              "diesel",
+              url,
+            ),
+          ];
+        },
+      ],
+      [
+        "zra",
+        "https://www.zambezira.org/hydrology/lake-levels",
+        (html, url) =>
+          parseKaribaLevels(html).flatMap((r) => [
+            obs("kariba_level", "zra", r.date, r.level_m, "kariba", url),
+            obs("kariba_storage", "zra", r.date, r.storage_pct, "kariba", url),
+          ]),
+      ],
+      [
+        "timb",
+        "https://www.timb.co.zw/",
+        (html, url) => {
+          const t = parseTimbTicker(html);
+          return [
+            obs("tobacco_sold", "timb", t.date, t.ytd_kg, "ticker", url),
+            obs(
+              "tobacco_price",
+              "timb",
+              t.date,
+              t.avg_price_usd_per_kg,
+              "ticker",
+              url,
+            ),
+          ];
+        },
+      ],
+    ];
+    for (const [id, url, parse] of jobs) {
+      try {
+        const r = await fetch(url, {
+          headers: { ...UA, accept: "text/html" },
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        rows.push(...parse(await r.text(), url).filter(Boolean));
+      } catch (err) {
+        failed.push(`${id}: ${String((err && err.message) || err)}`);
+      }
+    }
+    if (!rows.length) throw new Error(failed.join("; ") || "No figures found");
+    await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
+    return { rows: rows.length, detail: failed.length ? { failed } : null };
+  });
+}
+
+// Monthly tables published as spreadsheets: ZIMSTAT's poverty datum lines and the Reserve Bank's
+// lending rates, deposit rates and money supply. Each listing page is read for its newest file;
+// each file is read on its own, so one failing doesn't stop the others. Values are stored by the
+// month they describe, so reading the same file twice changes nothing.
+const STATS_SERIES = {
+  lending_individual_max_zwg: "lending_individual_max",
+  lending_individual_min_zwg: "lending_individual_min",
+  lending_corporate_max_zwg: "lending_corporate_max",
+  lending_corporate_min_zwg: "lending_corporate_min",
+  deposit_savings_max_zwg: "deposit_savings_max",
+  deposit_savings_min_zwg: "deposit_savings_min",
+  deposit_3m_max_zwg: "deposit_3m_max",
+  deposit_3m_min_zwg: "deposit_3m_min",
+  m3: "money_m3",
+  m3_yoy_pct: "money_m3_yoy",
+  reserve_money: "money_reserve",
+};
+export function loadStats(env) {
+  return track(env, "stats", async () => {
+    await loadCatalog(env);
+    const now = new Date().toISOString();
+    const rows = [];
+    const failed = [];
+    const latest = {};
+    const visible = (_name, _i, state) => state === "visible";
+    const getBytes = async (url) => {
+      const r = await fetch(url, { headers: { ...UA, accept: "*/*" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return new Uint8Array(await r.arrayBuffer());
+    };
+    const obs = (indicator, source, period, value, code, url) => [
+      indicator,
+      source,
+      "ZWE",
+      period,
+      Number(period.slice(0, 4)),
+      value,
+      0,
+      code,
+      url,
+      now,
+    ];
+    const keep = (id, period) => {
+      if (!latest[id] || period > latest[id]) latest[id] = period;
+    };
+
+    // ZIMSTAT: national lines only for now; the file also has the ten provinces.
+    try {
+      const page = "https://www.zimstat.co.zw/poverty-datum-line/";
+      const url = findPdlLinks(await getText(page))[0];
+      if (!url) throw new Error("no spreadsheet linked");
+      for (const r of parsePdl(await readXlsx(await getBytes(url))))
+        if (r.area === "National") {
+          rows.push(
+            obs(`pdl_${r.line}`, "zimstat-pdl", r.period, r.value, r.line, url),
+          );
+          keep(`pdl_${r.line}`, r.period);
+        }
+    } catch (err) {
+      failed.push(`zimstat: ${String((err && err.message) || err)}`);
+    }
+
+    // RBZ: the ZiG-era rates and the money supply. The rate rows from before April 2024 mix US
+    // dollar and ZWL years, so they aren't loaded.
+    const pages = [
+      "https://www.rbz.co.zw/index.php/research/markets/interest-rates",
+      "https://www.rbz.co.zw/index.php/research/markets/monetary-financial-statistics",
+    ];
+    const files = {};
+    for (const page of pages) {
+      try {
+        for (const f of findRbzLinks(await getText(page)))
+          if (!files[f.kind]) files[f.kind] = f.url;
+      } catch (err) {
+        failed.push(
+          `rbz ${new URL(page).pathname}: ${String((err && err.message) || err)}`,
+        );
+      }
+    }
+    const parsers = {
+      lending: parseLending,
+      deposit: parseDeposit,
+      money: parseMoney,
+    };
+    for (const [kind, parse] of Object.entries(parsers)) {
+      const url = files[kind];
+      if (!url) {
+        failed.push(`rbz ${kind}: no spreadsheet linked`);
+        continue;
+      }
+      try {
+        const wb = await readXlsx(await getBytes(url), { sheets: visible });
+        for (const r of parse(wb)) {
+          const id = STATS_SERIES[r.series];
+          if (!id) continue;
+          rows.push(obs(id, "rbz-stats", r.period, r.value, r.series, url));
+          keep(id, r.period);
+        }
+      } catch (err) {
+        failed.push(`rbz ${kind}: ${String((err && err.message) || err)}`);
+      }
+    }
+
+    if (!rows.length) throw new Error(failed.join("; ") || "No figures found");
+    await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
+    return {
+      rows: rows.length,
+      detail: { latest, ...(failed.length ? { failed } : {}) },
     };
   });
 }

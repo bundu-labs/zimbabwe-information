@@ -44,6 +44,17 @@ export const GROUPS = [
         description:
           "How Zimbabwe's growth, inflation, trade and investment compare with South Africa, Zambia, Botswana and Mozambique, from World Bank figures.",
       },
+      {
+        slug: "cost-of-living",
+        nav: "Cost of living",
+        icon: '<path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" />',
+        sections: ["cost_of_living"],
+        title:
+          "Zimbabwe's poverty datum line: what a person needs a month, in ZiG",
+        h1: "Cost of living",
+        description:
+          "ZIMSTAT's monthly poverty datum lines: what one person in Zimbabwe needs a month for food, and for food and other basics, in ZiG, since 2024.",
+      },
     ],
   },
   {
@@ -59,6 +70,17 @@ export const GROUPS = [
         h1: "Exchange rates",
         description:
           "The official ZiG (ZWG) rate per US dollar from the Reserve Bank of Zimbabwe's daily rates, plus the rand, pula, kwacha, metical, yuan, euro and pound.",
+      },
+      {
+        slug: "interest-rates",
+        nav: "Interest rates and money",
+        icon: '<line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" />',
+        sections: ["money"],
+        title:
+          "Zimbabwe interest rates and money supply: lending and deposit rates",
+        h1: "Interest rates and money",
+        description:
+          "What Zimbabwe's banks charge to lend and pay on deposits, and how much money circulates compared with the size of the economy.",
       },
     ],
   },
@@ -97,6 +119,54 @@ export const GROUPS = [
         h1: "Tourism and money flows",
         description:
           "The money that comes into Zimbabwe from abroad: tourist arrivals, remittances from family abroad and foreign direct investment, year by year.",
+      },
+    ],
+  },
+  {
+    name: "Farming",
+    icon: '<path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />',
+    pages: [
+      {
+        slug: "farming",
+        nav: "Harvests and farming",
+        icon: '<path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />',
+        sections: ["farming"],
+        title: "Zimbabwe's cereal harvest and farming's share of the economy",
+        h1: "Harvests and farming",
+        description:
+          "How much maize, wheat and other grain Zimbabwe harvests each year, and how much of the economy comes from farming.",
+      },
+    ],
+  },
+  {
+    name: "Government",
+    icon: '<line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" />',
+    pages: [
+      {
+        slug: "budget",
+        nav: "Government budget",
+        icon: '<line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" />',
+        sections: ["government"],
+        title: "Zimbabwe government revenue, spending, debt and interest",
+        h1: "Government budget",
+        description:
+          "What Zimbabwe's government collects and spends as a share of the economy, the budget gap, what it owes and what that debt costs.",
+      },
+    ],
+  },
+  {
+    name: "Energy and fuel",
+    icon: '<line x1="3" x2="15" y1="22" y2="22" /> <line x1="4" x2="14" y1="9" y2="9" /> <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /> <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" />',
+    pages: [
+      {
+        slug: "fuel-and-power",
+        nav: "Fuel and power",
+        icon: '<line x1="3" x2="15" y1="22" y2="22" /> <line x1="4" x2="14" y1="9" y2="9" /> <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /> <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" />',
+        sections: ["energy"],
+        title: "Zimbabwe fuel prices today and Lake Kariba's level",
+        h1: "Fuel and power",
+        description:
+          "Today's petrol, diesel and cooking gas prices set by ZERA, in US dollars and ZiG, and how full Lake Kariba is for hydro power.",
       },
     ],
   },
