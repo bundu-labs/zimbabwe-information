@@ -716,6 +716,11 @@
       "source": "/discover",
       "destination": "/introduction",
       "permanent": true
+    },
+    {
+      "source": "/destinations/bvumba",
+      "destination": "/destinations/bvumba-mountains",
+      "permanent": true
     }
   ]
 }
