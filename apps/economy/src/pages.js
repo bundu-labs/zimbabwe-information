@@ -1,5 +1,5 @@
 // The site's pages, grouped as the sidebar shows them. Each page lists the sections of page.html it
-// keeps. Icons are Lucide glyphs, the set Mzizi's icon registry maps its semantic names to.
+// keeps, and guide lists its related pages in the travel guide. Icons are Lucide glyphs, the set Mzizi's icon registry maps its semantic names to.
 // Generated from lucide-static; to add a page, copy an entry and paste the icon's inner SVG.
 export const GROUPS = [
   {
@@ -15,6 +15,10 @@ export const GROUPS = [
         h1: "Zim Economy",
         description:
           "Zimbabwe's economy in open data: growth, inflation, the ZiG exchange rate, trade partners and mining, with the source and date of every figure.",
+        guide: [
+          ["Zimbabwe Travel Guide", "/introduction"],
+          ["About Zimbabwe", "/about-zimbabwe"],
+        ],
       },
     ],
   },
@@ -32,6 +36,13 @@ export const GROUPS = [
         h1: "Growth and inflation",
         description:
           "Zimbabwe's GDP growth, inflation, debt and other headline measures from the World Bank, the IMF and ZIMSTAT, side by side, since 1960.",
+        guide: [
+          ["About Zimbabwe", "/about-zimbabwe"],
+          [
+            "Colonial era and independence",
+            "/history/colonial-era-and-independence",
+          ],
+        ],
       },
       {
         slug: "neighbours",
@@ -43,6 +54,12 @@ export const GROUPS = [
         h1: "Zimbabwe and its neighbours",
         description:
           "How Zimbabwe's growth, inflation, trade and investment compare with South Africa, Zambia, Botswana and Mozambique, from World Bank figures.",
+        guide: [
+          [
+            "Zimbabwe vs Zambia vs Botswana",
+            "/planning/zimbabwe-vs-zambia-vs-botswana",
+          ],
+        ],
       },
       {
         slug: "cost-of-living",
@@ -54,6 +71,35 @@ export const GROUPS = [
         h1: "Cost of living",
         description:
           "ZIMSTAT's monthly poverty datum lines: what one person in Zimbabwe needs a month for food, and for food and other basics, in ZiG, since 2024.",
+        guide: [
+          ["Budget Travel", "/planning/budget-travel"],
+          ["Shopping Guide", "/culture/shopping-guide"],
+          ["Tipping Guide", "/essentials/tipping-guide"],
+        ],
+      },
+    ],
+  },
+  {
+    name: "Travel and tourism",
+    icon: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /> <path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /> <path d="M10 20h4" /> <circle cx="16" cy="20" r="2" /> <circle cx="8" cy="20" r="2" />',
+    pages: [
+      {
+        slug: "tourism",
+        nav: "Travel and tourism",
+        icon: '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /> <path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /> <path d="M10 20h4" /> <circle cx="16" cy="20" r="2" /> <circle cx="8" cy="20" r="2" />',
+        sections: ["tourism"],
+        title:
+          "Zimbabwe tourism figures: visitor arrivals, spending and share of exports",
+        h1: "Travel and tourism",
+        description:
+          "How many international visitors come to Zimbabwe each year, what they spend, how much of the country's export earnings tourism brings in, and what Zimbabweans spend travelling abroad.",
+        guide: [
+          ["First-Time Visitors", "/planning/first-time-visitors"],
+          ["National Park Fees 2026", "/essentials/park-fees"],
+          ["Victoria Falls", "/destinations/victoria-falls"],
+          ["When to Visit Zimbabwe", "/when-to-visit"],
+          ["Responsible Tourism", "/essentials/responsible-tourism"],
+        ],
       },
     ],
   },
@@ -70,6 +116,10 @@ export const GROUPS = [
         h1: "Exchange rates",
         description:
           "The official ZiG (ZWG) rate per US dollar from the Reserve Bank of Zimbabwe's daily rates, plus the rand, pula, kwacha, metical, yuan, euro and pound.",
+        guide: [
+          ["Currency and Money", "/essentials/currency-and-money"],
+          ["First-Time Visitors", "/planning/first-time-visitors"],
+        ],
       },
       {
         slug: "interest-rates",
@@ -81,6 +131,10 @@ export const GROUPS = [
         h1: "Interest rates and money",
         description:
           "What Zimbabwe's banks charge to lend and pay on deposits, and how much money circulates compared with the size of the economy.",
+        guide: [
+          ["Currency and Money", "/essentials/currency-and-money"],
+          ["Business Travel Guide", "/planning/business-travel"],
+        ],
       },
     ],
   },
@@ -98,6 +152,10 @@ export const GROUPS = [
         h1: "Trade partners",
         description:
           "Who Zimbabwe trades with: exports, imports and the trade balance with South Africa, the UAE, China and its other top ten partners since 2010, from the IMF.",
+        guide: [
+          ["Business Travel Guide", "/planning/business-travel"],
+          ["Beitbridge Border Crossing", "/essentials/beitbridge-border"],
+        ],
       },
       {
         slug: "mining",
@@ -109,6 +167,7 @@ export const GROUPS = [
         h1: "Mining",
         description:
           "How much gold, platinum-group metals, chrome, nickel, diamonds, lithium and coal Zimbabwe produces each year, and how much of its exports come from minerals.",
+        guide: [["Geological Wonders", "/geological"]],
       },
       {
         slug: "money-flows",
@@ -119,6 +178,7 @@ export const GROUPS = [
         h1: "Tourism and money flows",
         description:
           "The money that comes into Zimbabwe from abroad: tourist arrivals, remittances from family abroad and foreign direct investment, year by year.",
+        guide: [["Travel Trade", "/resources/travel-trade"]],
       },
     ],
   },
@@ -135,6 +195,7 @@ export const GROUPS = [
         h1: "Harvests and farming",
         description:
           "How much maize, wheat and other grain Zimbabwe harvests each year, and how much of the economy comes from farming.",
+        guide: [["Cuisine", "/culture/cuisine"]],
       },
     ],
   },
@@ -151,6 +212,10 @@ export const GROUPS = [
         h1: "Government budget",
         description:
           "What Zimbabwe's government collects and spends as a share of the economy, the budget gap, what it owes and what that debt costs.",
+        guide: [
+          ["National Park Fees 2026", "/essentials/park-fees"],
+          ["Visas and Entry", "/essentials/visas-and-entry"],
+        ],
       },
     ],
   },
@@ -167,6 +232,11 @@ export const GROUPS = [
         h1: "Fuel and power",
         description:
           "Today's petrol, diesel and cooking gas prices set by ZERA, in US dollars and ZiG, and how full Lake Kariba is for hydro power.",
+        guide: [
+          ["Transportation", "/essentials/transportation"],
+          ["Travel Distances and Times", "/essentials/distances"],
+          ["Lake Kariba", "/destinations/lake-kariba"],
+        ],
       },
     ],
   },
@@ -184,6 +254,9 @@ export const GROUPS = [
         h1: "Provinces",
         description:
           "A map of Zimbabwe's ten provinces, shaded by population, poverty and other measures, with links to each province in the travel guide.",
+        guide: [
+          ["Zimbabwe Provinces & Regions", "/destinations/provinces-regions"],
+        ],
       },
       {
         slug: "weather",
@@ -194,6 +267,10 @@ export const GROUPS = [
         h1: "Weather now",
         description:
           "Current weather in Harare, Bulawayo, Mutare, Gweru and Zimbabwe's other provincial capitals, refreshed every 15 minutes.",
+        guide: [
+          ["Weather by Region", "/essentials/weather-by-region"],
+          ["When to Visit Zimbabwe", "/when-to-visit"],
+        ],
       },
     ],
   },
@@ -210,6 +287,13 @@ export const GROUPS = [
         h1: "How we got here",
         description:
           "The dates behind the biggest swings in Zimbabwe's economy, from land reform and hyperinflation to dollarisation and the ZiG, each with its source.",
+        guide: [
+          ["History timeline", "/history"],
+          [
+            "Colonial era and independence",
+            "/history/colonial-era-and-independence",
+          ],
+        ],
       },
       {
         slug: "other-perspectives",
@@ -220,6 +304,7 @@ export const GROUPS = [
         h1: "Other perspectives",
         description:
           "Figures from Zimbabwe's own statistics agency and AidData's research on Chinese lending, beside the World Bank and IMF view.",
+        guide: [["Research Resources", "/resources/research-resources"]],
       },
       {
         slug: "sources",
@@ -230,6 +315,10 @@ export const GROUPS = [
         h1: "Sources and methods",
         description:
           "Every source Zim Economy reads, its licence, how fresh it is, and the sources we checked but can't show yet.",
+        guide: [
+          ["About This Guide", "/about-this-guide"],
+          ["Research Resources", "/resources/research-resources"],
+        ],
       },
     ],
   },

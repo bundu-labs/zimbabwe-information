@@ -47,6 +47,20 @@ function topicCards() {
   return `<section id="topics" aria-labelledby="h-topics"><div class="sec-head"><h2 id="h-topics">Explore by topic</h2><p>Each topic has its own page, with charts, the figures behind them and their sources.</p></div><div class="grid topics">${cards}</div></section>`;
 }
 
+// Links from each page to the travel guide pages on the same subject, so a reader can go from the
+// figures to what they mean for a trip, and search engines see the two sites as one body of work.
+const GUIDE_ORIGIN = "https://www.travel-info.co.zw";
+function guideLinks(page) {
+  if (!page.guide || !page.guide.length) return "";
+  const cards = page.guide
+    .map(
+      ([name, path]) =>
+        `<a class="card topic" href="${GUIDE_ORIGIN}${path}"><span><b>${esc(name)}</b><small>In the Zimbabwe travel guide</small></span></a>`,
+    )
+    .join("");
+  return `<section id="guide" aria-labelledby="h-guide"><div class="sec-head"><h2 id="h-guide">In the travel guide</h2><p>What these figures mean if you're visiting Zimbabwe, from the Zimbabwe Travel Information guide.</p></div><div class="grid topics">${cards}</div></section>`;
+}
+
 // What a page holds, as schema.org data: the page itself, and a Dataset for each source's series.
 const DATASETS = {
   compare: [
@@ -106,6 +120,13 @@ const DATASETS = {
       "Zimbabwe lending rate, deposit rate and broad money",
       "World Bank",
       "https://data.worldbank.org/indicator/FR.INR.LEND?locations=ZW",
+    ],
+  ],
+  tourism: [
+    [
+      "Zimbabwe international tourism arrivals, receipts and expenditure",
+      "World Bank (from UN Tourism)",
+      "https://data.worldbank.org/indicator/ST.INT.ARVL?locations=ZW",
     ],
   ],
   cost_of_living: [
@@ -293,6 +314,7 @@ export function renderPage(template, page, data) {
       `$1\n${topicCards()}`,
     );
   }
+  html = html.replace("</main>", `${guideLinks(page)}\n        </main>`);
   return html;
 }
 

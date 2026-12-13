@@ -176,6 +176,8 @@ function match(routes, url) {
 
 /* ── Handlers ─────────────────────────────────────────────────────── */
 const TOPIC_NOTES = {
+  tourism:
+    "Tourism figures come from the World Bank, which takes them from UN Tourism; they run a few years behind and can stop when a country stops reporting. The Zimbabwe Tourism Authority publishes newer counts only as PDF reports.",
   money:
     "Monthly bank rates and money supply come from the Reserve Bank's tables, which run a month or two behind; banks quote a range, so each rate has a lowest and a highest. The World Bank's yearly averages sit beside them.",
   cost_of_living:
