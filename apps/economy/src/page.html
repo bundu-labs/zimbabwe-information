@@ -1520,6 +1520,30 @@
             <div class="grid charts" data-part="chart"></div>
             <p class="meta-line" data-part="note"></p>
           </section>
+          <section
+            id="cost_of_living"
+            aria-labelledby="h-cost_of_living"
+            data-topic="cost_of_living"
+          >
+            <div class="sec-head">
+              <h2 id="h-cost_of_living">Cost of living</h2>
+              <p>
+                What one person needs a month for food, and for food and other
+                basics, in ZiG, from ZIMSTAT's poverty datum lines.
+              </p>
+            </div>
+            <div class="grid tiles" data-part="tiles"></div>
+            <div class="toolbar" style="margin-top: 16px">
+              <div
+                class="pills"
+                role="group"
+                aria-label="Series"
+                data-part="pills"
+              ></div>
+            </div>
+            <div class="grid charts" data-part="chart"></div>
+            <p class="meta-line" data-part="note"></p>
+          </section>
           <section id="money" aria-labelledby="h-money" data-topic="money">
             <div class="sec-head">
               <h2 id="h-money">Interest rates and money</h2>
@@ -2663,6 +2687,7 @@
         m: { div: 1, fmt: (v) => fmtNum(v, 2) + " m" },
         usd: { div: 1, fmt: (v) => "US$" + fmtNum(v, 2) },
         zwg: { div: 1, fmt: (v) => "ZiG " + fmtNum(v, 2) },
+        zwgk: { div: 1e6, fmt: (v) => "ZiG " + fmtNum(v, 1) + "bn" },
         num: { div: 1, fmt: (v) => fmtNum(v, 2) },
       };
       const unitOf = (x) => UNIT_FMT[x.fmt] || UNIT_FMT.num;
@@ -3910,7 +3935,7 @@
       if (PARAMS.get("embed")) document.documentElement.classList.add("embed");
 
       /* ── Load ─────────────────────────────────────────────────── */
-      fetch("/api/data?v=5")
+      fetch("/api/data?v=6")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();

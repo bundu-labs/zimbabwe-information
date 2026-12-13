@@ -44,6 +44,17 @@ export const GROUPS = [
         description:
           "How Zimbabwe's growth, inflation, trade and investment compare with South Africa, Zambia, Botswana and Mozambique, from World Bank figures.",
       },
+      {
+        slug: "cost-of-living",
+        nav: "Cost of living",
+        icon: '<path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" />',
+        sections: ["cost_of_living"],
+        title:
+          "Zimbabwe's poverty datum line: what a person needs a month, in ZiG",
+        h1: "Cost of living",
+        description:
+          "ZIMSTAT's monthly poverty datum lines: what one person in Zimbabwe needs a month for food, and for food and other basics, in ZiG, since 2024.",
+      },
     ],
   },
   {

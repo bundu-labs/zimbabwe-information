@@ -32,6 +32,7 @@ import {
   loadWeatherDaily,
   loadTrade,
   loadPages,
+  loadStats,
   checkReleases,
   exportAll,
   TABLE_SQL,
@@ -175,6 +176,10 @@ function match(routes, url) {
 
 /* ── Handlers ─────────────────────────────────────────────────────── */
 const TOPIC_NOTES = {
+  money:
+    "Monthly bank rates and money supply come from the Reserve Bank's tables, which run a month or two behind; banks quote a range, so each rate has a lowest and a highest. The World Bank's yearly averages sit beside them.",
+  cost_of_living:
+    "ZIMSTAT's poverty datum lines: what one person needs a month for food alone, and for food and other basics. A household of five needs about five times as much. ZIMSTAT also publishes each province's lines.",
   mining:
     "Production volumes come from the USGS Minerals Yearbook, which runs two to three years behind. US dollar export values by mineral aren't included: the only source that has them, UN Comtrade, doesn't allow republishing.",
 };
@@ -749,6 +754,12 @@ async function ensureLoaded(env, ctx) {
     .bind(new Date(Date.now() - 15 * 60e3).toISOString())
     .first();
   if (!pages || (!pages.done && !pages.running)) ctx.waitUntil(loadPages(env));
+  const stats = await env.DB.prepare(
+    "SELECT SUM(CASE WHEN ok = 1 THEN 1 ELSE 0 END) AS done, SUM(CASE WHEN started_at > ? THEN 1 ELSE 0 END) AS running FROM loads WHERE job = 'stats'",
+  )
+    .bind(new Date(Date.now() - 15 * 60e3).toISOString())
+    .first();
+  if (!stats || (!stats.done && !stats.running)) ctx.waitUntil(loadStats(env));
   // Indicators added since the last full run load on the first request after the deploy,
   // instead of waiting for the night.
   if (row && row.done && !row.running) {
@@ -1008,6 +1019,7 @@ const worker = {
       ctx.waitUntil(
         loadIndicators(env)
           .then(() => loadTrade(env))
+          .then(() => loadStats(env))
           .then(() => exportAll(env)),
       );
     else if (event.cron === "15 * * * *")

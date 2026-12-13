@@ -98,9 +98,21 @@ const DATASETS = {
   ],
   money: [
     [
+      "Zimbabwe bank lending and deposit rates and money supply, monthly",
+      "Reserve Bank of Zimbabwe",
+      "https://www.rbz.co.zw/index.php/research/markets/interest-rates",
+    ],
+    [
       "Zimbabwe lending rate, deposit rate and broad money",
       "World Bank",
       "https://data.worldbank.org/indicator/FR.INR.LEND?locations=ZW",
+    ],
+  ],
+  cost_of_living: [
+    [
+      "Zimbabwe poverty datum lines",
+      "Zimbabwe National Statistics Agency",
+      "https://www.zimstat.co.zw/poverty-datum-line/",
     ],
   ],
   government: [
