@@ -37,7 +37,7 @@ import LocationMap from '/snippets/LocationMap';
 
 ### ExpertForm
 
-Interactive form for local experts to apply to join the expert network. Submissions are stored in Supabase.
+Interactive form for local experts to apply to join the expert network. Submissions go to the Nyuchi API (`POST https://api.nyuchi.com/v1/applications/experts`).
 
 **Usage:**
 
@@ -48,7 +48,7 @@ Interactive form for local experts to apply to join the expert network. Submissi
 **Features:**
 
 - Real-time form validation
-- Supabase integration for data storage
+- Submits to the Nyuchi API
 - Success/error states with user feedback
 - Dark mode support
 
@@ -146,18 +146,13 @@ Form for businesses to apply for listing in the directory.
 
 ## Configuration
 
-### Supabase Setup
+### Nyuchi API
 
-All components require the Supabase client configured in `_components/supabase.js`.
-
-**Connection details:**
-
-- URL: `https://aqjhuyqhgmmdutwzqvyv.supabase.co`
-- Uses Row Level Security (RLS) with anonymous key for client-side access
+The components read and write through the Nyuchi API at `https://api.nyuchi.com/v1`, using `fetch`. Mintlify snippets allow no package imports, so there is no client library to configure.
 
 ### Expert Categories
 
-Available categories defined in `supabase.js`:
+Available categories, defined in `ApplicationForm.jsx` and `ExpertDirectory.jsx`:
 
 - Safari Guide
 - Birding Specialist
@@ -180,13 +175,7 @@ Predefined regions for location filtering:
 
 ## Installation & Dependencies
 
-Ensure these dependencies are installed:
-
-```bash
-npm install @supabase/supabase-js react
-```
-
-Or if using the Mintlify platform, dependencies are managed automatically via `package.json`.
+The snippets need no packages beyond what Mintlify provides: React and its hooks are globals, and data comes from the Nyuchi API over `fetch`. `npm install` at the repo root only installs the test and formatting tools.
 
 ---
 
@@ -199,7 +188,7 @@ If you see errors like:
 - `SES Removing unpermitted intrinsics`
 - `SES_UNCAUGHT_EXCEPTION: SyntaxError: import declarations may only appear at top level of a module`
 
-**Solution:** Ensure `@supabase/supabase-js` is listed in `package.json` dependencies. The package manager needs to install this before the components can load.
+**Solution:** Mintlify keeps only a snippet's exports and allows no package imports. Remove any `import` of a package from the snippet and use the globals or `fetch` instead.
 
 ### Analytics CORS Errors (Amplitude, Google Analytics)
 
@@ -264,14 +253,13 @@ Components use Tailwind CSS classes and follow the site's design system:
 3. Navigate to a page using the components
 4. Check browser console for any errors
 
-### Debugging Supabase Connection
+### Debugging the Nyuchi API connection
 
 If components aren't loading data:
 
-1. Check browser network tab for Supabase API calls
-2. Verify RLS policies in Supabase dashboard
-3. Check that the `status` field is set correctly (e.g., 'approved' for listings)
-4. Ensure data exists in the database tables
+1. Check the browser network tab for calls to `api.nyuchi.com`
+2. Check the response status: the directory treats 401, 404, 405 and 501 as "not live yet"
+3. Check that the listing is approved and at the right verification level
 
 ---
 

@@ -46,5 +46,5 @@ under `apps/`. The site deploys through the Mintlify GitHub App on push to
 - PR titles are Conventional Commits: lowercase, imperative subject, no
   trailing period. Put `Closes #n` in the PR description.
 - Never disable or weaken a check to get green. Fix the cause or escalate.
-- Never commit secrets, `.env` files or credentials. The Supabase keys the
+- Never commit secrets, `.env` files or credentials. Any keys the
   apps use come from the secret store, never from the repo.

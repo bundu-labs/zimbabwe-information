@@ -29,9 +29,8 @@ guides can reuse it.
 The repository is also configured as an npm workspace root (`apps/*`) for the
 wider Zimbabwe Information Platform. Only the Mintlify site is in this tree
 today; `apps/README.md` records the sibling applications and where they live.
-There is no database schema here — `supabase/schema.sql` is a deprecated stub
-that says so, and this repo is a read-only consumer of the shared platform
-database.
+There is no database here: the site reads and writes its listings and
+applications through the Nyuchi API.
 
 ## What's inside
 

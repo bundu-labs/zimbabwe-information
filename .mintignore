@@ -7,7 +7,6 @@ FUTURE_PAGES_PLAN.md
 LICENSE
 apps/
 tests/
-supabase/
 .github/
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
