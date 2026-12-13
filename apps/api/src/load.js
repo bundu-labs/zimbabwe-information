@@ -226,7 +226,9 @@ export async function loadCatalog(env) {
     "INSERT INTO events (id, year, date, short, title, text, source, url)",
     8,
     ev,
-    "",
+    // Two jobs can start together on the first request after a deploy, each rewriting the
+    // events; without this the second insert fails on the first one's rows.
+    "ON CONFLICT (id) DO UPDATE SET year = excluded.year, date = excluded.date, short = excluded.short, title = excluded.title, text = excluded.text, source = excluded.source, url = excluded.url",
   );
   return src.length + inds.length + ev.length;
 }
