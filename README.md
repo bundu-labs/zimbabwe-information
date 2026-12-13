@@ -38,7 +38,7 @@ database.
 ### Destinations
 
 - [Victoria Falls](https://travel-info.co.zw/destinations/victoria-falls) — one of the Seven Natural Wonders
-- [Hwange National Park](https://travel-info.co.zw/destinations/hwange-national-park) — Zimbabwe's largest wildlife reserve
+- [Hwange National Park](https://travel-info.co.zw/destinations/hwange) — Zimbabwe's largest wildlife reserve
 - [Mana Pools](https://travel-info.co.zw/destinations/mana-pools) — UNESCO World Heritage walking-safari destination
 - [Great Zimbabwe](https://travel-info.co.zw/destinations/great-zimbabwe) — the ancient stone city
 - [Eastern Highlands](https://travel-info.co.zw/destinations/eastern-highlands) — mountain scenery and hiking

@@ -148,6 +148,165 @@
         ]
       },
       {
+        "tab": "Travel Essentials",
+        "groups": [
+          {
+            "group": "Entry & Money",
+            "pages": [
+              "essentials/visas-and-entry",
+              "essentials/currency-and-money",
+              "essentials/park-fees",
+              "essentials/travel-advice",
+              "essentials/travel-insurance"
+            ]
+          },
+          {
+            "group": "Getting There & Around",
+            "pages": [
+              "essentials/beitbridge-border",
+              "essentials/distances",
+              "essentials/airport-guide",
+              "essentials/transportation"
+            ]
+          },
+          {
+            "group": "When to Go",
+            "pages": [
+              "essentials/weather-by-month",
+              "essentials/weather-by-region",
+              "essentials/public-holidays"
+            ]
+          },
+          {
+            "group": "On the Ground",
+            "pages": [
+              "essentials/health-and-safety",
+              "essentials/accommodation",
+              "essentials/communication",
+              "essentials/packing-guide",
+              "essentials/safari-etiquette",
+              "essentials/responsible-tourism",
+              "essentials/images"
+            ]
+          },
+          {
+            "group": "Culture & Customs",
+            "pages": [
+              "essentials/local-customs",
+              "essentials/tipping-guide",
+              "essentials/accessibility-guide"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Destinations",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "destinations/provinces-regions",
+              "adventure/things-to-do-by-region"
+            ]
+          },
+          {
+            "group": "Top Destinations",
+            "pages": [
+              "destinations/victoria-falls",
+              "destinations/victoria-falls-zimbabwe-vs-zambia",
+              "destinations/zambezi-national-park",
+              "destinations/hwange",
+              "destinations/great-zimbabwe",
+              "destinations/mana-pools",
+              "destinations/matusadona",
+              "destinations/chizarira",
+              "destinations/matobo-hills",
+              "destinations/lake-kariba",
+              "destinations/gonarezhou",
+              "destinations/save-valley-and-malilangwe",
+              "destinations/umfurudzi"
+            ]
+          },
+          {
+            "group": "Cities & Towns",
+            "pages": [
+              "destinations/harare",
+              "destinations/bulawayo",
+              "destinations/bulawayo-street-names",
+              "destinations/gweru-street-names",
+              "destinations/mutare",
+              "destinations/masvingo",
+              "destinations/gweru"
+            ]
+          },
+          {
+            "group": "Eastern Highlands",
+            "pages": [
+              "destinations/eastern-highlands",
+              "destinations/nyanga",
+              "destinations/bvumba",
+              "destinations/chimanimani"
+            ]
+          },
+          {
+            "group": "Day Trips & Attractions",
+            "pages": [
+              "destinations/chinhoyi-caves",
+              "destinations/lake-chivero",
+              "destinations/domboshava"
+            ]
+          },
+          {
+            "group": "Off the Beaten Path",
+            "pages": [
+              "destinations/secondary-destinations",
+              "destinations/small-towns",
+              "destinations/hidden-gems"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Trip Planning",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "planning/first-time-visitors",
+              "planning/quick-itineraries",
+              "planning/sample-itineraries",
+              "planning/zimbabwe-itineraries"
+            ]
+          },
+          {
+            "group": "Travel Styles",
+            "pages": [
+              "planning/budget-travel",
+              "planning/luxury-travel",
+              "planning/family-travel",
+              "planning/couples-travel",
+              "planning/solo-travel",
+              "planning/group-travel",
+              "planning/senior-travel",
+              "planning/lgbtq-travel",
+              "planning/destination-weddings",
+              "planning/safari-planning",
+              "planning/walking-and-canoe-safaris",
+              "planning/zimbabwe-vs-zambia-vs-botswana"
+            ]
+          },
+          {
+            "group": "Business Travel",
+            "pages": [
+              "planning/business-travel",
+              "business/coworking-spaces",
+              "business/business-dining",
+              "business/embassies-consulates"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Heritage & History",
         "groups": [
           {
@@ -232,150 +391,6 @@
         ]
       },
       {
-        "tab": "Travel Essentials",
-        "groups": [
-          {
-            "group": "Essential Information",
-            "pages": [
-              "essentials/travel-advice",
-              "essentials/visas-and-entry",
-              "essentials/park-fees",
-              "essentials/beitbridge-border",
-              "essentials/weather-by-month",
-              "essentials/health-and-safety",
-              "essentials/travel-insurance",
-              "essentials/safari-etiquette",
-              "essentials/currency-and-money",
-              "essentials/transportation",
-              "essentials/airport-guide",
-              "essentials/distances",
-              "essentials/accommodation",
-              "essentials/communication",
-              "essentials/packing-guide",
-              "essentials/responsible-tourism",
-              "essentials/images"
-            ]
-          },
-          {
-            "group": "Culture & Customs",
-            "pages": [
-              "essentials/local-customs",
-              "essentials/tipping-guide",
-              "essentials/public-holidays",
-              "essentials/weather-by-region",
-              "essentials/accessibility-guide"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Destinations",
-        "groups": [
-          {
-            "group": "Overview",
-            "pages": [
-              "destinations/provinces-regions",
-              "adventure/things-to-do-by-region"
-            ]
-          },
-          {
-            "group": "Top Destinations",
-            "pages": [
-              "destinations/victoria-falls",
-              "destinations/victoria-falls-zimbabwe-vs-zambia",
-              "destinations/zambezi-national-park",
-              "destinations/hwange-national-park",
-              "destinations/great-zimbabwe",
-              "destinations/mana-pools",
-              "destinations/matusadona-national-park",
-              "destinations/chizarira-national-park",
-              "destinations/matobo-hills",
-              "destinations/lake-kariba",
-              "destinations/gonarezhou",
-              "destinations/save-valley-and-malilangwe",
-              "destinations/umfurudzi-park"
-            ]
-          },
-          {
-            "group": "Cities & Towns",
-            "pages": [
-              "destinations/harare",
-              "destinations/bulawayo",
-              "destinations/bulawayo-street-names",
-              "destinations/gweru-street-names",
-              "destinations/mutare",
-              "destinations/masvingo",
-              "destinations/gweru"
-            ]
-          },
-          {
-            "group": "Eastern Highlands",
-            "pages": [
-              "destinations/eastern-highlands",
-              "destinations/nyanga",
-              "destinations/bvumba-mountains",
-              "destinations/chimanimani"
-            ]
-          },
-          {
-            "group": "Day Trips & Attractions",
-            "pages": [
-              "destinations/chinhoyi-caves",
-              "destinations/lake-chivero",
-              "destinations/domboshava"
-            ]
-          },
-          {
-            "group": "Off the Beaten Path",
-            "pages": [
-              "destinations/secondary-destinations",
-              "destinations/small-towns",
-              "destinations/hidden-gems"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Trip Planning",
-        "groups": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "planning/first-time-visitors",
-              "planning/quick-itineraries",
-              "planning/sample-itineraries",
-              "planning/zimbabwe-itineraries"
-            ]
-          },
-          {
-            "group": "Travel Styles",
-            "pages": [
-              "planning/budget-travel",
-              "planning/luxury-travel",
-              "planning/family-travel",
-              "planning/couples-travel",
-              "planning/solo-travel",
-              "planning/group-travel",
-              "planning/senior-travel",
-              "planning/lgbtq-travel",
-              "planning/destination-weddings",
-              "planning/safari-planning",
-              "planning/walking-and-canoe-safaris",
-              "planning/zimbabwe-vs-zambia-vs-botswana"
-            ]
-          },
-          {
-            "group": "Business Travel",
-            "pages": [
-              "planning/business-travel",
-              "business/coworking-spaces",
-              "business/business-dining",
-              "business/embassies-consulates"
-            ]
-          }
-        ]
-      },
-      {
         "tab": "Directory",
         "groups": [
           {
@@ -393,21 +408,6 @@
           {
             "group": "Businesses",
             "pages": ["directory/businesses", "directory/hospitality"]
-          }
-        ]
-      },
-      {
-        "tab": "Community Engagement",
-        "groups": [
-          {
-            "group": "Get Involved",
-            "pages": [
-              "get-involved/student-contributors-program",
-              "get-involved/travel-enthusiast-community",
-              "get-involved/business-partner-network",
-              "get-involved/local-expert-connections",
-              "get-involved/volunteer-opportunities"
-            ]
           }
         ]
       },
@@ -432,6 +432,21 @@
           {
             "group": "Updates",
             "pages": ["changelog"]
+          }
+        ]
+      },
+      {
+        "tab": "Community Engagement",
+        "groups": [
+          {
+            "group": "Get Involved",
+            "pages": [
+              "get-involved/student-contributors-program",
+              "get-involved/travel-enthusiast-community",
+              "get-involved/business-partner-network",
+              "get-involved/local-expert-connections",
+              "get-involved/volunteer-opportunities"
+            ]
           }
         ]
       },
@@ -493,7 +508,7 @@
           },
           {
             "label": "Hwange National Park",
-            "href": "https://www.travel-info.co.zw/destinations/hwange-national-park"
+            "href": "https://www.travel-info.co.zw/destinations/hwange"
           },
           {
             "label": "Mana Pools",
@@ -715,6 +730,36 @@
     {
       "source": "/discover",
       "destination": "/introduction",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/bvumba-mountains",
+      "destination": "/destinations/bvumba",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/hwange-national-park",
+      "destination": "/destinations/hwange",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/chizarira-national-park",
+      "destination": "/destinations/chizarira",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/matusadona-national-park",
+      "destination": "/destinations/matusadona",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/umfurudzi-park",
+      "destination": "/destinations/umfurudzi",
+      "permanent": true
+    },
+    {
+      "source": "/experts",
+      "destination": "/directory/experts",
       "permanent": true
     }
   ]
