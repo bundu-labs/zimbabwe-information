@@ -1,6 +1,6 @@
 # Edge Worker (`travel-info-edge`)
 
-Serves www.travel-info.co.zw from Mintlify and adds structured data (JSON-LD) to every page. Mintlify strips `<script>` from MDX, so this is the only way to publish FAQ, place and author markup (issue #66).
+Serves `www.travel-info.co.zw` from Mintlify and adds structured data (JSON-LD) to every page. Mintlify strips `<script>` from MDX, so this is the only way to publish FAQ, place and author markup (issue #66).
 
 ## What it adds
 
