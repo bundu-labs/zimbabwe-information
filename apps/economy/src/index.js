@@ -90,7 +90,7 @@ async function cached(request, ctx, path, build, freshSeconds) {
 
 // Zimbabwe's top trading partners and its trade with each since 2010, from the data API's D1
 // (the IMF's International Trade in Goods by partner country). Indonesia and the United Kingdom
-// are always included, so they can be compared even when they aren't in the top five.
+// are always included, so they can be compared even when they aren't in the top ten.
 const ALSO_SHOW = ["IDN", "GBR"];
 async function loadTrade(env) {
   if (!env.DATA) return { ok: false, error: "Data API not bound" };
@@ -100,7 +100,7 @@ async function loadTrade(env) {
     return r.json();
   };
   try {
-    const top = await get("/v1/trade/partners?limit=5");
+    const top = await get("/v1/trade/partners?limit=10");
     const codes = [
       ...top.data.map((p) => p.partner),
       ...ALSO_SHOW.filter((c) => !top.data.some((p) => p.partner === c)),
