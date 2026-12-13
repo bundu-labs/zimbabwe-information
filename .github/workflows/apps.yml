@@ -1,0 +1,71 @@
+# Checks for the Cloudflare Worker apps under apps/. Each job runs only when its
+# own folder changes, so content edits at the repo root never start them.
+# Deploys are done by Cloudflare Workers Builds, one build per app, each set to
+# watch only its own folder (apps/api/**, apps/economy/**).
+name: Apps
+
+on:
+  pull_request:
+    paths:
+      - "apps/api/**"
+      - "apps/economy/**"
+      - ".github/workflows/apps.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - "apps/economy/**"
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      economy: ${{ steps.filter.outputs.economy }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        with:
+          filters: |
+            api:
+              - "apps/api/**"
+              - ".github/workflows/apps.yml"
+            economy:
+              - "apps/economy/**"
+              - ".github/workflows/apps.yml"
+
+  api:
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm run check
+      - name: Bundle with wrangler (no deploy)
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist
+
+  economy:
+    needs: changes
+    if: needs.changes.outputs.economy == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/economy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm run check
+      - name: Bundle with wrangler (no deploy)
+        run: npx --yes wrangler@4 deploy --dry-run --outdir dist

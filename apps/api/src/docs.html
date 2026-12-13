@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zimbabwe data API</title>
+    <meta
+      name="description"
+      content="Open economic data on Zimbabwe and its neighbours, with the source and licence of every value."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600&family=JetBrains+Mono&display=swap"
+    />
+    <style>
+      /* Built from /openapi.json at load time, so the page always matches the spec. */
+      :root {
+        --bg: #f7f5f0;
+        --card: #fff;
+        --text: #1c1a17;
+        --muted: #5c574f;
+        --border: #e4ded3;
+        --gold: #8a6a00;
+        --gold-bg: #fff6d6;
+        --code: #f1ede4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1916;
+          --card: #12110f;
+          --text: #f2efe8;
+          --muted: #b5aea3;
+          --border: #34302a;
+          --gold: #f2c94c;
+          --gold-bg: #2d2610;
+          --code: #26231e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.55 "Noto Sans",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 32px 16px 64px;
+      }
+      h1,
+      h2 {
+        font-family: "Noto Serif", Georgia, serif;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 8px 0 12px;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin: 40px 0 12px;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--gold-bg);
+        color: var(--gold);
+        border-radius: 9999px;
+        padding: 2px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      p {
+        color: var(--muted);
+        margin: 0 0 12px;
+      }
+      a {
+        color: var(--gold);
+      }
+      code,
+      pre {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.85rem;
+      }
+      code {
+        background: var(--code);
+        padding: 1px 6px;
+        border-radius: 7px;
+      }
+      pre {
+        background: var(--code);
+        padding: 12px 14px;
+        border-radius: 12px;
+        overflow-x: auto;
+        margin: 8px 0 0;
+      }
+      .op {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin: 12px 0;
+      }
+      .op h3 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      .op h3 code {
+        background: none;
+        padding: 0;
+        font-size: 0.95rem;
+      }
+      .get {
+        color: #1f7a3f;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 6px 8px;
+        border-top: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .fact {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .fact b {
+        display: block;
+        font-size: 1.1rem;
+      }
+      .fact span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="badge">Open data · v1</span>
+      <h1>Zimbabwe data API</h1>
+      <p id="summary">
+        Open economic data on Zimbabwe and its neighbours, with the source of
+        every value.
+      </p>
+      <div class="facts">
+        <div class="fact">
+          <b>No key needed</b><span>Free and open for now</span>
+        </div>
+        <div class="fact">
+          <b>120 a minute</b
+          ><span>Per address. Over that you get 429 and Retry-After.</span>
+        </div>
+        <div class="fact">
+          <b>Every value sourced</b
+          ><span>Source, page, licence and retrieval date on each row</span>
+        </div>
+        <div class="fact">
+          <b>OpenAPI 3.1</b
+          ><span><a href="/openapi.json">/openapi.json</a></span>
+        </div>
+      </div>
+      <h2>Try it</h2>
+      <pre>
+curl https://api.travel-info.co.zw/v1/indicators/inflation?from=2000
+curl "https://api.travel-info.co.zw/v1/rates?currency=ZWG&amp;from=2026-01-01&amp;format=csv"</pre>
+      <p style="margin-top: 12px">
+        Answers are cached at the edge and carry an <code>ETag</code>; send it
+        back in <code>If-None-Match</code> to get a 304 when nothing changed.
+        Unknown parameters get a 400, so typos don't pass silently.
+      </p>
+      <div id="ops"><p>Loading the endpoints…</p></div>
+      <h2>Reuse</h2>
+      <p>
+        Each value keeps its publisher's licence. Check
+        <a href="/v1/sources">/v1/sources</a> for the licence and the credit
+        each source asks for before you republish anything. Built by Nyuchi Web
+        Services for
+        <a href="https://www.travel-info.co.zw">Zimbabwe Travel Information</a>.
+      </p>
+    </main>
+    <script>
+      (async () => {
+        const box = document.getElementById("ops");
+        const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+        const type = (s = {}) =>
+          s.enum
+            ? s.enum.join(" | ")
+            : s.pattern
+              ? `${s.type}, pattern`
+              : [
+                  s.type,
+                  s.minimum != null && s.maximum != null
+                    ? `${s.minimum} to ${s.maximum}`
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(", ");
+        try {
+          const spec = await (await fetch("/openapi.json")).json();
+          document.getElementById("summary").textContent =
+            spec.info.description;
+          const groups = {};
+          for (const [path, item] of Object.entries(spec.paths)) {
+            const op = item.get;
+            const tag = (op.tags || ["Other"])[0];
+            (groups[tag] = groups[tag] || []).push([path, op]);
+          }
+          box.innerHTML = Object.entries(groups)
+            .map(
+              ([tag, ops]) =>
+                `<h2>${esc(tag)}</h2>` +
+                ops
+                  .map(([path, op]) => {
+                    const params = (op.parameters || [])
+                      .map(
+                        (p) =>
+                          `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.in)}</td><td>${esc(type(p.schema))}${p.schema && p.schema.default !== undefined ? `, default <code>${esc(p.schema.default)}</code>` : ""}</td><td>${esc(p.description || "")}</td></tr>`,
+                      )
+                      .join("");
+                    return `<div class="op"><h3><span class="get">GET</span><code>${esc(path)}</code></h3><p>${esc(op.summary)}</p>${op.description ? `<p>${esc(op.description)}</p>` : ""}${params ? `<table><tr><th>Name</th><th>In</th><th>Type</th><th>About</th></tr>${params}</table>` : ""}</div>`;
+                  })
+                  .join(""),
+            )
+            .join("");
+        } catch {
+          box.innerHTML =
+            '<p>The endpoint list couldn\'t load. The spec is at <a href="/openapi.json">/openapi.json</a>.</p>';
+        }
+      })();
+    </script>
+  </body>
+</html>

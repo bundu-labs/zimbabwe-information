@@ -1,0 +1,16 @@
+{
+  "name": "@zimbabwe-information/api",
+  "description": "Zimbabwe data API at api.travel-info.co.zw: OpenAPI-first Cloudflare Worker on D1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js",
+    "migrate": "wrangler d1 migrations apply zimbabwe-data --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

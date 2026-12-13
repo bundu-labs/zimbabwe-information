@@ -1,0 +1,19 @@
+name = "zimbabwe-economy-dashboard"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+routes = [{ pattern = "economy.travel-info.co.zw", custom_domain = true }]
+
+# The page is a plain HTML file imported as text.
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+# Nyuchi Maps (basemap styles, tiles, fonts, sprites), reached Worker to Worker.
+[[services]]
+binding = "MAPS"
+service = "nyuchi-maps"
+
+# mukoko weather (weather.mukoko.com), same account
+[[services]]
+binding = "WEATHER"
+service = "mukoko-weather-api"

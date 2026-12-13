@@ -1,0 +1,45 @@
+# Zimbabwe data API at api.travel-info.co.zw. See README.md.
+name = "zimbabwe-data-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+routes = [{ pattern = "api.travel-info.co.zw", custom_domain = true }]
+
+# The docs page is a plain HTML file imported as text.
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[triggers]
+# Nightly full load and export; hourly Reserve Bank rates (and archive backfill);
+# every six hours the private rate snapshot, ZIMSTAT release check and the day's weather.
+crons = ["30 1 * * *", "15 * * * *", "0 */6 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zimbabwe-data"
+database_id = "b91b6f5d-612f-44c5-b2e2-198b8a178dab"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "EXPORTS"
+bucket_name = "zimbabwe-data-exports"
+
+[[analytics_engine_datasets]]
+binding = "USAGE"
+dataset = "zimbabwe_data_api_usage"
+
+# mukoko weather, Worker to Worker.
+[[services]]
+binding = "WEATHER"
+service = "mukoko-weather-api"
+
+# 120 requests a minute per address on the public side.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2401"
+simple = { limit = 120, period = 60 }
+
+# The private side from outside Cloudflare: Cloudflare Access with a service token.
+[vars]
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
