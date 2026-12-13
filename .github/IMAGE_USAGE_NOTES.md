@@ -124,7 +124,7 @@ import PhotoCredits from '/snippets/photo-credits.mdx';
 
 ### High Priority (Main Destination Pages)
 
-1. ❌ destinations/hwange-national-park.mdx - Use Iconic elephant at waterhole
+1. ❌ destinations/hwange.mdx - Use Iconic elephant at waterhole
 2. ❌ destinations/lake-kariba.mdx - Use Iconic Kariba sunset
 3. ❌ destinations/eastern-highlands.mdx - Need mountain photos
 4. ❌ destinations/nyanga.mdx - Need Mt. Nyangani photos

@@ -91,7 +91,7 @@ _Pixabay:_
 - Rainbow at the falls
 - Batoka Gorge
 
-#### Hwange National Park (`destinations/hwange-national-park.mdx`)
+#### Hwange National Park (`destinations/hwange.mdx`)
 
 **Images Needed:**
 
@@ -189,7 +189,7 @@ _Pixabay:_
 - <https://unsplash.com/s/photos/mountain-hiking>
 - <https://unsplash.com/s/photos/highland-landscape>
 
-##### Bvumba Mountains (`destinations/bvumba-mountains.mdx`)
+##### Bvumba Mountains (`destinations/bvumba.mdx`)
 
 **Images Needed:**
 

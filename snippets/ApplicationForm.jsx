@@ -613,7 +613,7 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
                 Optional. If we approve your application, your name, expertise,
                 area, years of experience, languages, services, about you and
                 website appear in the{" "}
-                <a href="/experts" className="underline">
+                <a href="/directory/experts" className="underline">
                   expert directory
                 </a>
                 . Your email, phone and certifications are never shown. To be
