@@ -742,9 +742,60 @@ function internalRequest(request) {
   return new Request(url.toString(), request);
 }
 
-export default {
+// Who may use the public side. "sites" (the default) answers only pages on travel-info.co.zw and
+// its subdomains, told apart by the browser's Origin or Referer header; everyone else gets a 403.
+// This keeps the API working for Nyuchi's own sites while it is not yet a public product. Set the
+// PUBLIC_ACCESS variable to "open" to open it to everyone. Other Workers use the Internal binding
+// and are not affected either way.
+const SITE_DOMAIN = "travel-info.co.zw";
+function siteOrigin(request) {
+  const raw = request.headers.get("origin") || request.headers.get("referer");
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    const host = u.hostname;
+    if (u.protocol !== "https:") return null;
+    if (host === SITE_DOMAIN || host.endsWith(`.${SITE_DOMAIN}`))
+      return u.origin;
+  } catch {
+    // An address that does not parse is not one of the sites.
+  }
+  return null;
+}
+function forOrigin(res, origin) {
+  const headers = new Headers(res.headers);
+  headers.set("access-control-allow-origin", origin);
+  headers.append("vary", "Origin");
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
+const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if ((env.PUBLIC_ACCESS || "sites") !== "open") {
+      if (url.pathname === "/robots.txt")
+        return new Response("User-agent: *\nDisallow: /\n", {
+          headers: { "content-type": "text/plain" },
+        });
+      if (!url.pathname.startsWith("/internal/")) {
+        const origin = siteOrigin(request);
+        if (!origin)
+          return fail(
+            403,
+            "This API is not public yet",
+            "It serves the travel-info.co.zw sites only",
+          );
+        return forOrigin(await worker.open(request, env, ctx, url), origin);
+      }
+    }
+    return worker.open(request, env, ctx, url);
+  },
+
+  async open(request, env, ctx, url) {
     if (
       url.pathname === "/" ||
       url.pathname === "/docs" ||
@@ -809,6 +860,8 @@ export default {
       );
   },
 };
+
+export default worker;
 
 // Other Workers in the account bind to this with { service: "zimbabwe-data-api", entrypoint: "Internal" }.
 // Requests through it skip the public rate limit and can reach both the public and private routes.

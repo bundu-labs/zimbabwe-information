@@ -13,6 +13,10 @@ Zimbabwe's economic series in D1 and serves them two ways:
 Every value carries its source, the source's code for the series, the page it came from, its
 licence and when it was retrieved.
 
+## Who can use it
+
+The API is not a public product yet (Bryan, 2026-12-13). With `PUBLIC_ACCESS = "sites"` in `wrangler.toml`, the public side answers only browser requests from pages on `travel-info.co.zw` and its subdomains, judged by the `Origin` or `Referer` header. Everything else, `/docs` and `/openapi.json` included, gets a 403 and `robots.txt` disallows crawling. This keeps casual use out; it is not a security boundary, since a script can send any `Origin`. Other Workers that bind to the `Internal` entrypoint are not affected. Set `PUBLIC_ACCESS = "open"` to open it to everyone.
+
 ## Endpoints
 
 | Side    | Path                            | What                                                        |
