@@ -988,7 +988,11 @@ async function ingest(request, env, url) {
     body,
     request.headers.get("x-fetched-at"),
   );
-  return new Response(JSON.stringify(out), {
+  // The reason a document was refused stays in the loads row (fly:<source>), not in the answer.
+  const answer = out.ok
+    ? { ok: true, rows: out.rows }
+    : { ok: false, error: "The document could not be read" };
+  return new Response(JSON.stringify(answer), {
     status: out.ok ? 200 : 422,
     headers: {
       "content-type": "application/json; charset=utf-8",
