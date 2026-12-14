@@ -33,6 +33,8 @@ import {
   loadTrade,
   loadPages,
   loadStats,
+  ingestPushed,
+  PUSHED_SOURCES,
   checkReleases,
   exportAll,
   TABLE_SQL,
@@ -949,9 +951,56 @@ async function retryTrade(env) {
   if (!ok) await loadTrade(env);
 }
 
+// Documents pushed by the ingestion pipeline on Fly for the publishers that refuse Cloudflare's
+// network (see ingestPushed in load.js). POST /ingest/{source} with the raw page or file as the
+// body, "Authorization: Bearer <INGEST_TOKEN>" and "X-Fetched-At: <ISO time it was read>".
+// Answers 404 while the INGEST_TOKEN secret isn't set, so the route doesn't exist until then.
+const MAX_PUSH_BYTES = 8 * 1024 * 1024;
+async function sameSecret(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  return crypto.subtle.timingSafeEqual(x, y);
+}
+async function ingest(request, env, url) {
+  const token = (env.INGEST_TOKEN || "").trim();
+  const source = url.pathname.slice("/ingest/".length);
+  if (!token || !PUSHED_SOURCES.includes(source))
+    return fail(404, "No such endpoint", "See /docs and /openapi.json");
+  if (request.method !== "POST")
+    return fail(405, "Use POST", "This route takes a pushed document");
+  const auth = request.headers.get("authorization") || "";
+  if (
+    !auth.startsWith("Bearer ") ||
+    !(await sameSecret(auth.slice(7).trim(), token))
+  )
+    return fail(401, "Not authorised", "Send the ingest token");
+  if (Number(request.headers.get("content-length") || 0) > MAX_PUSH_BYTES)
+    return fail(413, "Too large", "Documents are limited to 8 MB");
+  const body = await request.text();
+  if (body.length > MAX_PUSH_BYTES)
+    return fail(413, "Too large", "Documents are limited to 8 MB");
+  const out = await ingestPushed(
+    env,
+    source,
+    body,
+    request.headers.get("x-fetched-at"),
+  );
+  return new Response(JSON.stringify(out), {
+    status: out.ok ? 200 : 422,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
+}
+
 const worker = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/ingest/")) return ingest(request, env, url);
     if ((env.PUBLIC_ACCESS || "sites") !== "open") {
       if (url.pathname === "/robots.txt")
         return new Response("User-agent: *\nDisallow: /\n", {
