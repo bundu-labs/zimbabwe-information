@@ -1151,3 +1151,67 @@ export function exportAll(env) {
     };
   });
 }
+
+// Documents read by the ingestion pipeline on Fly (mukoko-dev/mukoko-ingestion-pipeline, job
+// zimbabwe_data) for the publishers that refuse Cloudflare's network: TIMB's home page (its
+// certificate chain is incomplete) and the IMF's trade files (api.imf.org turns Workers away).
+// Fly only fetches; the document is parsed here with the same code as the Worker's own loads,
+// so source, licence and the time it was read are set in one place. Each source writes a
+// `loads` row of its own, named fly:<source>.
+export const PUSHED_SOURCES = ["timb", "imf-imts-export", "imf-imts-import"];
+const MAX_PUSH_AGE_MS = 2 * 24 * 60 * 60 * 1000;
+
+export function ingestPushed(env, source, body, fetchedAt) {
+  return track(env, `fly:${source}`, async () => {
+    await loadCatalog(env);
+    // The time Fly read the page, when it is a sane one; otherwise the time it arrived.
+    const t = Date.parse(fetchedAt || "");
+    const now =
+      Number.isFinite(t) &&
+      t <= Date.now() + 5 * 60 * 1000 &&
+      Date.now() - t < MAX_PUSH_AGE_MS
+        ? new Date(t).toISOString()
+        : new Date().toISOString();
+    if (source === "timb") {
+      const url = "https://www.timb.co.zw/";
+      const tk = parseTimbTicker(body);
+      const row = (indicator, value) =>
+        value == null || Number.isNaN(value)
+          ? null
+          : [
+              indicator,
+              "timb",
+              "ZWE",
+              tk.date,
+              Number(tk.date.slice(0, 4)),
+              value,
+              0,
+              "ticker",
+              url,
+              now,
+            ];
+      const rows = [
+        row("tobacco_sold", tk.ytd_kg),
+        row("tobacco_price", tk.avg_price_usd_per_kg),
+      ].filter(Boolean);
+      if (!rows.length) throw new Error("No figures found on TIMB's page");
+      await insertMany(env, OBS_SQL, 10, rows, OBS_UPSERT);
+      return { rows: rows.length, detail: { date: tk.date, read_at: now } };
+    }
+    const flow = { "imf-imts-export": "export", "imf-imts-import": "import" }[
+      source
+    ];
+    if (!flow) throw new Error(`Unknown source ${source}`);
+    await env.DB.batch(TRADE_DDL.map((sql) => env.DB.prepare(sql)));
+    const rows = await imtsRows(flow, now, async () => body);
+    if (!rows.length) throw new Error("The IMF file held no trade figures");
+    await insertMany(env, TRADE_SQL, 10, rows, TRADE_UPSERT);
+    return {
+      rows: rows.length,
+      detail: {
+        latest: rows.reduce((a, x) => Math.max(a, x[0]), 0),
+        read_at: now,
+      },
+    };
+  });
+}

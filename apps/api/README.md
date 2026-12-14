@@ -107,6 +107,12 @@ The nightly export writes CSV and JSON Lines to the `zimbabwe-data-exports` R2 b
 `exports/{day}/` and `exports/latest/`, with `training/` copies holding only flagged rows and a
 `manifest.json` naming each file's sources, licences and flags.
 
+## Sources read from Fly
+
+TIMB and the IMF can't be read from a Cloudflare Worker: TIMB's server leaves out part of its certificate chain, and api.imf.org turns Cloudflare's network away. The ingestion pipeline on Fly (`mukoko-dev/mukoko-ingestion-pipeline`, job `zimbabwe_data`, every six hours) reads TIMB's home page and the IMF's two trade files and posts each one, unparsed, to `POST /ingest/{source}` here (`timb`, `imf-imts-export`, `imf-imts-import`), with `Authorization: Bearer <INGEST_TOKEN>` and `X-Fetched-At`. This Worker parses it with the same code as its own loads and records a `loads` row named `fly:<source>`, so source, licence and the time it was read stay on every value.
+
+The route answers 404 until the `INGEST_TOKEN` secret is set (`wrangler secret put INGEST_TOKEN`), and the Fly app needs the same value as `ZW_DATA_INGEST_TOKEN` (`fly secrets set ZW_DATA_INGEST_TOKEN=...`). The Worker's own attempts and the dated copies stay as the fallback.
+
 ## Limits and caching
 
 - 120 requests a minute per address on the public side (429 with `Retry-After: 60`).
