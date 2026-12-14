@@ -177,7 +177,7 @@ export async function tradePartners(env, p) {
 
 // Exports, imports and the balance with one or more partners, year by year.
 export async function tradeSeries(env, p) {
-  const partners = p.partner.split(",").slice(0, 10);
+  const partners = p.partner.split(",").slice(0, 12);
   const where = [
     "source = 'imf-imts'",
     `partner IN (${partners.map(() => "?").join(",")})`,

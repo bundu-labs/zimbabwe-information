@@ -3961,7 +3961,7 @@
       if (PARAMS.get("embed")) document.documentElement.classList.add("embed");
 
       /* ── Load ─────────────────────────────────────────────────── */
-      fetch("/api/data?v=7")
+      fetch("/api/data?v=8")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
