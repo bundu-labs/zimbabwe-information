@@ -2,11 +2,11 @@
 
 This directory contains the other apps in the Zimbabwe Information Platform monorepo.
 
-| App        | Domain                    | Status                                       |
-| ---------- | ------------------------- | -------------------------------------------- |
-| `api/`     | api.travel-info.co.zw     | Cloudflare Worker, D1, OpenAPI 3.1           |
-| `economy/` | economy.travel-info.co.zw | Cloudflare Worker dashboard                  |
-| `edge/`    | www.travel-info.co.zw     | Cloudflare Worker in front of Mintlify (SEO) |
+| App        | Domain                      | Status                                       |
+| ---------- | --------------------------- | -------------------------------------------- |
+| `api/`     | `api.travel-info.co.zw`     | Cloudflare Worker, D1, OpenAPI 3.1           |
+| `economy/` | `economy.travel-info.co.zw` | Cloudflare Worker dashboard                  |
+| `edge/`    | `www.travel-info.co.zw`     | Cloudflare Worker in front of Mintlify (SEO) |
 
 Data comes from the Nyuchi API. None of these apps uses Supabase.
 
