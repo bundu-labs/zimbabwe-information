@@ -2312,8 +2312,8 @@
         "url": "https://www.travel-info.co.zw/heritage/naletale-ruins",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -19.4833,
-          "longitude": 29.7333
+          "latitude": -19.8811,
+          "longitude": 29.5306
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2346,8 +2346,8 @@
         "url": "https://www.travel-info.co.zw/heritage/dhlo-dhlo-ruins",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -19.7833,
-          "longitude": 29.2333
+          "latitude": -19.9467,
+          "longitude": 29.3314
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2380,8 +2380,8 @@
         "url": "https://www.travel-info.co.zw/heritage/ziwa-ruins",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.6833,
-          "longitude": 32.3333
+          "latitude": -18.1361,
+          "longitude": 32.6376
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2455,12 +2455,12 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/rock-art/nswatugi-cave#place",
         "name": "Nswatugi Cave",
-        "description": "Explore Nswatugi Cave in Matobo Hills, one of Zimbabwe's most spectacular rock art galleries with life-sized giraffe paintings and thousands of San artworks.",
+        "description": "Nswatugi Cave in Matobo National Park: a small cave with shaded polychrome giraffes, kudu and zebra. How to get there, what you'll see and visiting tips.",
         "url": "https://www.travel-info.co.zw/rock-art/nswatugi-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.5333,
-          "longitude": 28.5333
+          "latitude": -20.5357,
+          "longitude": 28.4784
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2489,7 +2489,7 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/rock-art/pomongwe-cave#place",
         "name": "Pomongwe Cave",
-        "description": "Visit Pomongwe Cave in Matobo Hills, one of southern Africa's most archaeologically important sites with 40,000 years of human occupation and rich San rock art.",
+        "description": "Visit Pomongwe Cave in Matobo Hills, a key Stone Age site with deep Middle and Later Stone Age layers, a site museum and San rock art.",
         "url": "https://www.travel-info.co.zw/rock-art/pomongwe-cave",
         "geo": {
           "@type": "GeoCoordinates",
@@ -2523,12 +2523,12 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/rock-art/chikupo-cave#place",
         "name": "Chikupo Rock Art Shelter",
-        "description": "Visit Chikupo Rock Art Shelter in Guruve District, home to Zimbabwe's finest formling paintings and exceptional San trance imagery in a remote cave setting.",
+        "description": "Visit Chikupo, a group of painted caves in the Chinamora Communal Lands north-east of Harare, with elephant friezes, handprints, trance scenes and formlings.",
         "url": "https://www.travel-info.co.zw/rock-art/chikupo-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -16.65,
-          "longitude": 30.25
+          "latitude": -17.4452,
+          "longitude": 31.2892
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2557,12 +2557,12 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/rock-art/zombepata-cave#place",
         "name": "Zombepata Cave",
-        "description": "Explore Zombepata Cave with its rare San rock art including formlings, porcupines, ostriches, and white zebras. Location, access details, and visiting tips.",
+        "description": "Zombepata Cave near Mvurwi has some of Zimbabwe's best formlings and rare San paintings of porcupines, ostrich and white zebras. Access and visiting tips.",
         "url": "https://www.travel-info.co.zw/rock-art/zombepata-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -16.5333,
-          "longitude": 30.1833
+          "latitude": -16.8407,
+          "longitude": 30.8183
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2625,8 +2625,8 @@
         "url": "https://www.travel-info.co.zw/geological/balancing-rocks",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.8917,
-          "longitude": 31.15
+          "latitude": -17.8871,
+          "longitude": 31.1248
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2659,8 +2659,8 @@
         "url": "https://www.travel-info.co.zw/geological/ngomakurira",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.6,
-          "longitude": 31.3
+          "latitude": -17.5576,
+          "longitude": 31.2352
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2704,12 +2704,12 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga#place",
         "name": "World's View (Nyanga)",
-        "description": "Visit World's View in Nyanga National Park, a stunning viewpoint over the Eastern Highlands with panoramic views stretching to Mozambique's coastal plains.",
+        "description": "Visit World's View near Troutbeck in Nyanga, a National Trust viewpoint on the edge of the Eastern Highlands with views west over the central plateau.",
         "url": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.2167,
-          "longitude": 32.7333
+          "latitude": -18.1637,
+          "longitude": 32.7744
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2810,8 +2810,8 @@
         "url": "https://www.travel-info.co.zw/scenic/mtarazi-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.9833,
-          "longitude": 32.85
+          "latitude": -18.484,
+          "longitude": 32.7912
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2844,8 +2844,8 @@
         "url": "https://www.travel-info.co.zw/scenic/pungwe-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.85,
-          "longitude": 32.9
+          "latitude": -18.4218,
+          "longitude": 32.7803
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2874,7 +2874,7 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/scenic/bridal-veil-falls#place",
         "name": "Bridal Veil Falls",
-        "description": "Visit Bridal Veil Falls near Chimanimani in Zimbabwe's Eastern Highlands. A scenic cascade with natural pools for swimming, picnics, and photography day trips.",
+        "description": "Visit Bridal Veil Falls near Chimanimani in Zimbabwe's Eastern Highlands. A scenic cascade in Chimanimani National Park for picnics, walks, and photos.",
         "url": "https://www.travel-info.co.zw/scenic/bridal-veil-falls",
         "geo": {
           "@type": "GeoCoordinates",
