@@ -1,0 +1,26 @@
+# Fails a pull request when apps/edge/schema.json no longer matches the pages.
+# The edge Worker serves FAQ, place and author markup from that file, so a page
+# change that adds an FAQ or a map needs the file regenerated in the same PR.
+name: Edge schema
+
+on:
+  pull_request:
+    paths:
+      - "**/*.mdx"
+      - "docs.json"
+      - "apps/edge/**"
+      - ".github/workflows/edge-schema.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Check schema.json matches the pages
+        run: node apps/edge/scripts/build-schema.mjs --check

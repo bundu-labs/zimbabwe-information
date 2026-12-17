@@ -1173,7 +1173,7 @@
         "@type": "TouristDestination",
         "@id": "https://www.travel-info.co.zw/destinations/gonarezhou#place",
         "name": "Gonarezhou National Park",
-        "description": "Gonarezhou, Zimbabwe's second-largest national park: the Chilojo Cliffs, 11,500 elephants, 2026 fees, campsites and bush camps, gates, closures and how to get there.",
+        "description": "Gonarezhou, Zimbabwe's second-largest park: the Chilojo Cliffs, 11,500 elephants, 2026 fees, campsites, gates, closures and how to get there.",
         "url": "https://www.travel-info.co.zw/destinations/gonarezhou",
         "geo": {
           "@type": "GeoCoordinates",

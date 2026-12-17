@@ -4,6 +4,7 @@
 // sameAs and contact point) is generated here from the site's own content.
 //
 // Run from the repo root: node apps/edge/scripts/build-schema.mjs
+// With --check it writes nothing and exits 1 if schema.json is out of date.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const SITE = "https://www.travel-info.co.zw";
@@ -156,10 +157,21 @@ const org = {
   ...(sd.contactPoint ? { contactPoint: { ...sd.contactPoint } } : {}),
 };
 
-writeFileSync(
-  "apps/edge/schema.json",
-  JSON.stringify({ organization: org, pages: schema }, null, 2) + "\n",
-);
+const OUT = "apps/edge/schema.json";
+const built = { organization: org, pages: schema };
+if (process.argv.includes("--check")) {
+  // Compare the data, not the text: the file is formatted by vp fmt.
+  const current = existsSync(OUT) ? readFileSync(OUT, "utf8") : "{}";
+  if (JSON.stringify(JSON.parse(current)) !== JSON.stringify(built)) {
+    console.error(
+      "apps/edge/schema.json is out of date. Run: node apps/edge/scripts/build-schema.mjs && npx vp check --fix apps/edge",
+    );
+    process.exit(1);
+  }
+  console.log("apps/edge/schema.json is up to date.");
+  process.exit(0);
+}
+writeFileSync(OUT, JSON.stringify(built, null, 2) + "\n");
 const faqCount = Object.values(schema)
   .flat()
   .filter((n) => n["@type"] === "FAQPage").length;

@@ -2,19 +2,13 @@
 
 This directory contains the other apps in the Zimbabwe Information Platform monorepo.
 
-| App         | Domain                    | Repo                | Status                             |
-| ----------- | ------------------------- | ------------------- | ---------------------------------- |
-| `travel/`   | travel.mukoko.com         | nyuchitech/zti-app  | Next.js 15, App Router             |
-| `barstool/` | barstool.mukoko.com       | nyuchitech/barstool | Next.js 15, App Router             |
-| `api/`      | api.travel-info.co.zw     | this repo           | Cloudflare Worker, D1, OpenAPI 3.1 |
-| `economy/`  | economy.travel-info.co.zw | this repo           | Cloudflare Worker dashboard        |
+| App        | Domain                    | Status                                       |
+| ---------- | ------------------------- | -------------------------------------------- |
+| `api/`     | api.travel-info.co.zw     | Cloudflare Worker, D1, OpenAPI 3.1           |
+| `economy/` | economy.travel-info.co.zw | Cloudflare Worker dashboard                  |
+| `edge/`    | www.travel-info.co.zw     | Cloudflare Worker in front of Mintlify (SEO) |
 
-All apps share:
-
-- **Database**: Supabase `mukoko_platform_cloud` (`tdcpuzqyoodrdsxldgsh`)
-- **Auth**: Supabase Auth (shared Mukoko identity — one login, all apps)
-- **Design system**: Nyuchi Design Portal (`https://design.nyuchi.com`)
-- **Maps**: MapLibre GL JS on OpenStreetMap vector tiles
+Data comes from the Nyuchi API. None of these apps uses Supabase.
 
 The Mintlify documentation site (travel-info.co.zw) lives at the repo root.
 
@@ -22,4 +16,4 @@ Business listings, places and verification live on Mukoko Kweli (kweli.mukoko.co
 
 ## Cloudflare Worker apps
 
-`api/` and `economy/` are Cloudflare Workers in the Nyuchi Web Services account. Each deploys through its own Cloudflare Workers Builds project, which watches only its own folder, so travel content changes never redeploy them. GitHub Actions in `.github/workflows/apps.yml` checks and bundles each app only when its folder changes. Mintlify ignores `apps/` (see `.mintignore`).
+`api/`, `economy/` and `edge/` are Cloudflare Workers in the Nyuchi Web Services account. Each deploys through its own Cloudflare Workers Builds project, which watches only its own folder, so travel content changes never redeploy them. GitHub Actions in `.github/workflows/apps.yml` checks and bundles `api/` and `economy/` only when their folders change, and `.github/workflows/edge-schema.yml` checks that `edge/schema.json` matches the pages. Mintlify ignores `apps/` (see `.mintignore`).
