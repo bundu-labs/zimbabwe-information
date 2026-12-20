@@ -891,8 +891,8 @@
         "url": "https://www.travel-info.co.zw/destinations/victoria-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.9243,
-          "longitude": 25.8572
+          "latitude": -17.923,
+          "longitude": 25.8474
         },
         "containedInPlace": {
           "@type": "Country",
@@ -934,12 +934,31 @@
     ],
     "/destinations/zambezi-national-park": [
       {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/zambezi-national-park#place",
+        "name": "Zambezi National Park",
+        "description": "Zambezi National Park in 2026: the river drive and Chamabonda Vlei next to Victoria Falls, wildlife, ZimParks fees, lodges, when to go and Kazuma Pan.",
+        "url": "https://www.travel-info.co.zw/destinations/zambezi-national-park",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.9276,
+          "longitude": 25.6809
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
         "@type": "Article",
         "@id": "https://www.travel-info.co.zw/destinations/zambezi-national-park#article",
         "author": {
           "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
         },
-        "datePublished": "2026-10-21T00:00:00.000Z"
+        "datePublished": "2026-10-21T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/zambezi-national-park#place"
+        }
       },
       {
         "@type": "Person",
@@ -957,8 +976,8 @@
         "url": "https://www.travel-info.co.zw/destinations/hwange",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.3667,
-          "longitude": 26.5
+          "latitude": -19.189,
+          "longitude": 26.7401
         },
         "containedInPlace": {
           "@type": "Country",
@@ -991,8 +1010,8 @@
         "url": "https://www.travel-info.co.zw/destinations/great-zimbabwe",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.2744,
-          "longitude": 30.9339
+          "latitude": -20.2686,
+          "longitude": 30.9342
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1025,8 +1044,8 @@
         "url": "https://www.travel-info.co.zw/destinations/mana-pools",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -15.75,
-          "longitude": 29.4
+          "latitude": -15.966,
+          "longitude": 29.4312
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1059,8 +1078,8 @@
         "url": "https://www.travel-info.co.zw/destinations/matusadona",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -16.75,
-          "longitude": 28.4167
+          "latitude": -16.9685,
+          "longitude": 28.6296
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1086,12 +1105,31 @@
     ],
     "/destinations/chizarira": [
       {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/chizarira#place",
+        "name": "Chizarira",
+        "description": "Chizarira National Park in 2026: Zambezi Escarpment gorges, wildlife and birds, the drive from Harare or Bulawayo, ZimParks camping, fees and when to go.",
+        "url": "https://www.travel-info.co.zw/destinations/chizarira",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.7714,
+          "longitude": 27.846
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
         "@type": "Article",
         "@id": "https://www.travel-info.co.zw/destinations/chizarira#article",
         "author": {
           "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
         },
-        "datePublished": "2026-10-21T00:00:00.000Z"
+        "datePublished": "2026-10-21T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/chizarira#place"
+        }
       },
       {
         "@type": "Person",
@@ -1109,8 +1147,8 @@
         "url": "https://www.travel-info.co.zw/destinations/matobo-hills",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.5,
-          "longitude": 28.5
+          "latitude": -20.4892,
+          "longitude": 28.5326
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1177,8 +1215,8 @@
         "url": "https://www.travel-info.co.zw/destinations/gonarezhou",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -21.5,
-          "longitude": 31.5
+          "latitude": -21.6815,
+          "longitude": 31.8347
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1204,12 +1242,31 @@
     ],
     "/destinations/save-valley-and-malilangwe": [
       {
+        "@type": "TouristDestination",
+        "@id": "https://www.travel-info.co.zw/destinations/save-valley-and-malilangwe#place",
+        "name": "Save Valley and Malilangwe",
+        "description": "Save Valley Conservancy and Malilangwe in Zimbabwe's south-east lowveld: rhino and wild dog, getting there, lodges, fees and the best time to visit in 2026.",
+        "url": "https://www.travel-info.co.zw/destinations/save-valley-and-malilangwe",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -20.4528,
+          "longitude": 32.1037
+        },
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Zimbabwe"
+        }
+      },
+      {
         "@type": "Article",
         "@id": "https://www.travel-info.co.zw/destinations/save-valley-and-malilangwe#article",
         "author": {
           "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
         },
-        "datePublished": "2026-10-21T00:00:00.000Z"
+        "datePublished": "2026-10-21T00:00:00.000Z",
+        "about": {
+          "@id": "https://www.travel-info.co.zw/destinations/save-valley-and-malilangwe#place"
+        }
       },
       {
         "@type": "Person",
@@ -1262,8 +1319,8 @@
         "url": "https://www.travel-info.co.zw/destinations/harare",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.8292,
-          "longitude": 31.0522
+          "latitude": -17.8318,
+          "longitude": 31.0457
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1296,8 +1353,8 @@
         "url": "https://www.travel-info.co.zw/destinations/bulawayo",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.1325,
-          "longitude": 28.5833
+          "latitude": -20.1561,
+          "longitude": 28.5887
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1362,8 +1419,8 @@
         "url": "https://www.travel-info.co.zw/destinations/mutare",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.9707,
-          "longitude": 32.6709
+          "latitude": -18.9747,
+          "longitude": 32.6705
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1396,8 +1453,8 @@
         "url": "https://www.travel-info.co.zw/destinations/masvingo",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.0744,
-          "longitude": 30.8328
+          "latitude": -20.072,
+          "longitude": 30.8342
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1430,8 +1487,8 @@
         "url": "https://www.travel-info.co.zw/destinations/gweru",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -19.45,
-          "longitude": 29.8167
+          "latitude": -19.4616,
+          "longitude": 29.8206
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1498,8 +1555,8 @@
         "url": "https://www.travel-info.co.zw/destinations/nyanga",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.2167,
-          "longitude": 32.75
+          "latitude": -18.307,
+          "longitude": 32.7774
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1600,8 +1657,8 @@
         "url": "https://www.travel-info.co.zw/destinations/chinhoyi-caves",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.35,
-          "longitude": 30.1333
+          "latitude": -17.3569,
+          "longitude": 30.1295
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1634,8 +1691,8 @@
         "url": "https://www.travel-info.co.zw/destinations/lake-chivero",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.9,
-          "longitude": 30.8167
+          "latitude": -17.9024,
+          "longitude": 30.7941
         },
         "containedInPlace": {
           "@type": "Country",
@@ -1668,8 +1725,8 @@
         "url": "https://www.travel-info.co.zw/destinations/domboshava",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.6167,
-          "longitude": 31.1667
+          "latitude": -17.6117,
+          "longitude": 31.1736
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2278,8 +2335,8 @@
         "url": "https://www.travel-info.co.zw/heritage/khami-ruins",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.1583,
-          "longitude": 28.4417
+          "latitude": -20.1442,
+          "longitude": 28.4233
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2459,8 +2516,8 @@
         "url": "https://www.travel-info.co.zw/rock-art/nswatugi-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.5357,
-          "longitude": 28.4784
+          "latitude": -20.5356,
+          "longitude": 28.475
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2493,8 +2550,8 @@
         "url": "https://www.travel-info.co.zw/rock-art/pomongwe-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.5167,
-          "longitude": 28.4833
+          "latitude": -20.5477,
+          "longitude": 28.5133
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2561,8 +2618,8 @@
         "url": "https://www.travel-info.co.zw/rock-art/zombepata-cave",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -16.8407,
-          "longitude": 30.8183
+          "latitude": -16.8413,
+          "longitude": 30.8176
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2625,8 +2682,8 @@
         "url": "https://www.travel-info.co.zw/geological/balancing-rocks",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.8871,
-          "longitude": 31.1248
+          "latitude": -17.8841,
+          "longitude": 31.1263
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2659,8 +2716,8 @@
         "url": "https://www.travel-info.co.zw/geological/ngomakurira",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.5576,
-          "longitude": 31.2352
+          "latitude": -17.5616,
+          "longitude": 31.2397
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2708,8 +2765,8 @@
         "url": "https://www.travel-info.co.zw/scenic/worlds-view-nyanga",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.1637,
-          "longitude": 32.7744
+          "latitude": -18.1592,
+          "longitude": 32.7745
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2742,8 +2799,8 @@
         "url": "https://www.travel-info.co.zw/scenic/worlds-view-matobo",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.55,
-          "longitude": 28.5167
+          "latitude": -20.4974,
+          "longitude": 28.5202
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2776,8 +2833,8 @@
         "url": "https://www.travel-info.co.zw/scenic/chilojo-cliffs",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -21.65,
-          "longitude": 31.4833
+          "latitude": -21.4494,
+          "longitude": 32.0821
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2810,8 +2867,8 @@
         "url": "https://www.travel-info.co.zw/scenic/mtarazi-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.484,
-          "longitude": 32.7912
+          "latitude": -18.4841,
+          "longitude": 32.7924
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2844,8 +2901,8 @@
         "url": "https://www.travel-info.co.zw/scenic/pungwe-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -18.4218,
-          "longitude": 32.7803
+          "latitude": -18.4215,
+          "longitude": 32.7808
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2878,8 +2935,8 @@
         "url": "https://www.travel-info.co.zw/scenic/bridal-veil-falls",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -19.75,
-          "longitude": 32.8667
+          "latitude": -19.7921,
+          "longitude": 32.8481
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2942,8 +2999,8 @@
         "url": "https://www.travel-info.co.zw/historic/national-heroes-acre",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -17.8344,
-          "longitude": 30.9872
+          "latitude": -17.8345,
+          "longitude": 30.9873
         },
         "containedInPlace": {
           "@type": "Country",
@@ -2977,8 +3034,8 @@
         "url": "https://www.travel-info.co.zw/historic/old-bulawayo",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": -20.3023,
-          "longitude": 28.6264
+          "latitude": -20.3394,
+          "longitude": 28.653
         },
         "containedInPlace": {
           "@type": "Country",

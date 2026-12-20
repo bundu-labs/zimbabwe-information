@@ -1,11 +1,22 @@
 /**
- * LocationMap - Embeds an OpenStreetMap for a destination
+ * LocationMap - a Nyuchi Maps map of one place (or a few), for destination
+ * and place pages.
  *
- * @param {number} lat - Latitude coordinate
- * @param {number} lng - Longitude coordinate
- * @param {number} zoom - Zoom level (1-18, default 12)
- * @param {string} title - Location name for accessibility
- * @param {boolean} showMarker - Whether to show a marker pin (default true)
+ * The map is Nyuchi Maps' embed page (https://maps.nyuchi.com/embed/) in a
+ * lazy iframe: the map library and tiles load only when the reader scrolls
+ * near the map, so a page costs nothing extra until then. maps.nyuchi.com
+ * only lets the sites in its ALLOWED_ORIGINS frame the embed; travel-info.co.zw
+ * must be on that list.
+ *
+ * Every coordinate must come from a cited source (normally the OpenStreetMap
+ * object, linked in the page's "## Sources" section). Never estimate one.
+ *
+ * @param {number} lat - Latitude of the place (the pin)
+ * @param {number} lng - Longitude of the place (the pin)
+ * @param {number} zoom - Zoom level 1-18 (default 12)
+ * @param {string} title - Place name, used for the map's accessible label
+ * @param {boolean} showMarker - Whether to pin lat/lng (default true)
+ * @param {Array<{lat:number,lng:number}>} points - Extra pins (optional)
  * @param {string} height - Map height (default "400px")
  *
  * Usage in MDX:
@@ -18,26 +29,36 @@ export const LocationMap = ({
   zoom = 12,
   title = "Location",
   showMarker = true,
+  points = [],
   height = "400px",
 }) => {
-  if (!lat || !lng) {
+  const ok = (n, limit) =>
+    typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= limit;
+  if (!ok(lat, 85) || !ok(lng, 180)) {
     return (
       <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg text-center text-gray-600 dark:text-gray-400">
         Map coordinates not available
       </div>
     );
   }
-  // Calculate bounding box for the embed (rough approximation based on zoom)
-  // Higher zoom = smaller bbox
-  const delta = 0.5 / Math.pow(2, zoom - 10);
-  const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`;
-  // Build OpenStreetMap embed URL
-  let mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
-  if (showMarker) {
-    mapUrl += `&marker=${lat},${lng}`;
-  }
-  // Link to full map
-  const fullMapUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`;
+  const base = "https://maps.nyuchi.com";
+  // The embed takes "lng,lat" pairs; markers are separated by "|" (max 50).
+  const pins = [
+    ...(showMarker ? [{ lat, lng }] : []),
+    ...points.filter((p) => p && ok(p.lat, 85) && ok(p.lng, 180)),
+  ]
+    .slice(0, 50)
+    .map((p) => `${p.lng},${p.lat}`)
+    .join("|");
+  const query = new URLSearchParams({
+    center: `${lng},${lat}`,
+    zoom: String(zoom),
+    label: `Map of ${title}`,
+  });
+  if (pins) query.set("markers", pins);
+  const mapUrl = `${base}/embed/?${query.toString()}`;
+  // The Explorer keeps its view in the hash: #zoom/lat/lng.
+  const fullMapUrl = `${base}/explorer/#${zoom}/${lat}/${lng}`;
   return (
     <div className="my-6">
       {/* GPS Coordinates Display */}
@@ -48,6 +69,7 @@ export const LocationMap = ({
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
@@ -63,8 +85,8 @@ export const LocationMap = ({
             />
           </svg>
           <span className="font-mono">
-            {lat.toFixed(4)}°{lat >= 0 ? "N" : "S"}, {lng.toFixed(4)}°
-            {lng >= 0 ? "E" : "W"}
+            {Math.abs(lat).toFixed(4)}°{lat >= 0 ? "N" : "S"},{" "}
+            {Math.abs(lng).toFixed(4)}°{lng >= 0 ? "E" : "W"}
           </span>
         </div>
         <a
@@ -90,13 +112,22 @@ export const LocationMap = ({
           }}
           title={`Map of ${title}`}
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="no-referrer"
           allowFullScreen
         />
       </div>
       {/* Attribution */}
       <div className="mt-2 text-xs text-gray-500 dark:text-gray-500">
-        Map data ©{" "}
+        Map by{" "}
+        <a
+          href={base}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:underline"
+        >
+          Nyuchi Maps
+        </a>
+        . Map data ©{" "}
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
