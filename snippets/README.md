@@ -6,32 +6,47 @@ This directory contains custom React components used throughout the Zimbabwe Tra
 
 ### LocationMap
 
-Embeds an interactive OpenStreetMap with GPS coordinates for destination pages.
+Shows a [Nyuchi Maps](https://maps.nyuchi.com) map of a place, with its GPS coordinates and a link to the larger map. Use it on every destination and place page.
 
 **Usage:**
 
 ```mdx
-import LocationMap from '/snippets/LocationMap';
+import { LocationMap } from '/snippets/LocationMap.jsx';
 
-<LocationMap lat={-17.9243} lng={25.8572} zoom={14} title="Victoria Falls" />
+<LocationMap lat={-17.9230} lng={25.8474} zoom={14} title="Victoria Falls" />
 ```
 
 **Props:**
 
-- `lat` (number, required): Latitude coordinate
-- `lng` (number, required): Longitude coordinate
+- `lat` (number, required): Latitude of the place
+- `lng` (number, required): Longitude of the place
 - `zoom` (number): Zoom level 1-18 (default: 12)
-- `title` (string): Location name for accessibility
-- `showMarker` (boolean): Show marker pin (default: true)
+- `title` (string): Place name, for the map's accessible label
+- `showMarker` (boolean): Pin the place (default: true)
+- `points` (array of `{ lat, lng }`): Extra pins, for a page about more than one place
 - `height` (string): Map height (default: "400px")
 
-**Features:**
+**Where the coordinates come from:** every coordinate comes from a cited source, normally the OpenStreetMap object for the place, linked in the page's `## Sources` section as "OpenStreetMap — Name (map location)". Never estimate a coordinate. Keep `lat` and `lng` as the first two props: `apps/edge/scripts/build-schema.mjs` reads them for the page's JSON-LD, so run it after changing one.
 
-- Free OpenStreetMap embed (no API key required)
-- Displays GPS coordinates in human-readable format
-- Link to view larger map on OpenStreetMap
-- Responsive design with dark mode support
-- Proper attribution included
+**How it works:**
+
+- The map is the Nyuchi Maps embed page, `https://maps.nyuchi.com/embed/`, in an iframe with `loading="lazy"`. The map library and tiles load only when the reader scrolls near the map, so pages stay fast on mobile.
+- Any website may frame the Nyuchi Maps embed, so the map also shows on Mintlify preview deployments.
+- The map follows the reader's light or dark system setting. Credits: "Map by Nyuchi Maps. Map data © OpenStreetMap contributors" under the map, and the map's own (i) button.
+
+**Using the same map on another site** (for example a WordPress site): put the embed in an iframe. No sign-up or listing is needed. The [Nyuchi Maps embed builder](https://maps.nyuchi.com/embed-builder/) writes the snippet.
+
+```html
+<iframe
+  src="https://maps.nyuchi.com/embed/?center=25.8474,-17.9230&zoom=14&markers=25.8474,-17.9230&label=Map%20of%20Victoria%20Falls"
+  title="Map of Victoria Falls"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+  style="width:100%;height:400px;border:0"
+></iframe>
+```
+
+Embed parameters: `center` and each pin in `markers` are `longitude,latitude` (longitude first); pins are separated by `|`, up to 50. `zoom` is 0 to 22. `label` is the map's name for screen readers. `style` is `light` or `dark` (default: the reader's system setting). `controls=0` hides the zoom buttons. `lang` picks the label language (a two- or three-letter code).
 
 ---
 
