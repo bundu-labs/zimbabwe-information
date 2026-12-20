@@ -4,9 +4,8 @@
  *
  * The map is Nyuchi Maps' embed page (https://maps.nyuchi.com/embed/) in a
  * lazy iframe: the map library and tiles load only when the reader scrolls
- * near the map, so a page costs nothing extra until then. maps.nyuchi.com
- * only lets the sites in its ALLOWED_ORIGINS frame the embed; travel-info.co.zw
- * must be on that list.
+ * near the map, so a page costs nothing extra until then. Any site may frame
+ * the embed, so it also shows on Mintlify preview deployments.
  *
  * Every coordinate must come from a cited source (normally the OpenStreetMap
  * object, linked in the page's "## Sources" section). Never estimate one.

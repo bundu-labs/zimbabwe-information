@@ -31,10 +31,10 @@ import { LocationMap } from '/snippets/LocationMap.jsx';
 **How it works:**
 
 - The map is the Nyuchi Maps embed page, `https://maps.nyuchi.com/embed/`, in an iframe with `loading="lazy"`. The map library and tiles load only when the reader scrolls near the map, so pages stay fast on mobile.
-- maps.nyuchi.com lets only the sites in its `ALLOWED_ORIGINS` (in `nyuchi/maps`, `wrangler.jsonc`) frame the embed. `https://travel-info.co.zw` and `https://www.travel-info.co.zw` are on it. Mintlify preview deployments are not, so the map is blank there.
+- Any website may frame the Nyuchi Maps embed, so the map also shows on Mintlify preview deployments.
 - The map follows the reader's light or dark system setting. Credits: "Map by Nyuchi Maps. Map data © OpenStreetMap contributors" under the map, and the map's own (i) button.
 
-**Using the same map on another site** (for example a WordPress site): put the embed in an iframe. The site's origin must first be added to `ALLOWED_ORIGINS` in `nyuchi/maps`.
+**Using the same map on another site** (for example a WordPress site): put the embed in an iframe. No sign-up or listing is needed. The [Nyuchi Maps embed builder](https://maps.nyuchi.com/embed-builder/) writes the snippet.
 
 ```html
 <iframe
