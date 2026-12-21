@@ -3156,6 +3156,21 @@
         "url": "https://www.travel-info.co.zw/about-this-guide"
       }
     ],
+    "/resources/emergency-numbers-by-town": [
+      {
+        "@type": "Article",
+        "@id": "https://www.travel-info.co.zw/resources/emergency-numbers-by-town#article",
+        "author": {
+          "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.travel-info.co.zw/about-this-guide#bryan-fawcett",
+        "name": "Bryan Fawcett",
+        "url": "https://www.travel-info.co.zw/about-this-guide"
+      }
+    ],
     "/resources/travel-trade": [
       {
         "@type": "FAQPage",
