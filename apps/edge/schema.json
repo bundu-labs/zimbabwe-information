@@ -3425,10 +3425,26 @@
           },
           {
             "@type": "Question",
-            "name": "What is a Verified Listing?",
+            "name": "What does the badge on a listing mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A Verified Listing includes a badge that shows travelers your business has been verified by our team. This gives you priority placement in search results and enhanced credibility. Contact us to learn about the verification process."
+              "text": "It shows how much has been checked about who runs the business. There are four levels: Community verified, Contact verified, Government verified and Licensed professional. The first two are free. Unverified businesses aren't shown in our directory, and higher levels are listed first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the document check cost, and what does it cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It costs \\$4.99, one time. We confirm who you are and that your business is a legal entity. The fee pays for the check, whatever its result, and your trust level goes up only if you pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I be listed if my business isn't registered?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. People who know your business can vouch for it on Mukoko Kweli, free of charge. Once enough people have vouched, your business is community verified and can appear in our directory."
             }
           },
           {
@@ -3436,12 +3452,12 @@
             "name": "How does the Promotional Package work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For a \\$100 contribution, we create custom social media content featuring your business and insert your images into relevant destination guides across our site. This gives you exposure to travelers actively researching Zimbabwe, while helping us maintain free listings for all businesses."
+              "text": "For a \\$100 contribution, we create custom social media content featuring your business and insert your images into relevant destination guides across our site. This gives you exposure to travelers actively researching Zimbabwe, while helping us maintain free listings for all businesses. It doesn't change your trust level or your place in the directory."
             }
           },
           {
             "@type": "Question",
-            "name": "What payment methods do you accept?",
+            "name": "How can I pay for the promotion package?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "We accept major credit cards, PayPal, and USD bank transfers. Payment is processed securely."
