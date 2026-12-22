@@ -91,11 +91,10 @@ Closes #
       fixed 10-billion MXT supply cap.
 - [ ] **Schema.org compliance** — new database tables, columns, or API fields
       map to Schema.org types, or the PR description justifies any deviation.
-- [ ] **Locked counts respected** — no change to the platform's locked counts
-      (17 mini-apps · 7 data layers · 7 covenants · 40 interest categories ·
-      12 manifesto sections · 3 sources of truth) without Founder approval
-      documented in the PR description. Nyuchi products are **not** a
-      locked count (the Bundu Order) — do not re-add a count for them.
+- [ ] **Locked counts respected** — no change to a sealed set of
+      [the Bundu Order](https://standards.bundu.org/bundu-order/) without
+      Founder approval documented in the PR description. Mini-apps and
+      products can grow — do not write a fixed count for them.
 - [ ] **Frontier defaults** — for user-facing or infrastructure work:
       offline / local-first behaviour has been considered; any new
       cryptographic primitive has a documented post-quantum migration path;
