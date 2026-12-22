@@ -183,7 +183,10 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
           kind: "select",
           options: opts([
             ["free", "Free listing"],
-            ["verified", "Free listing, and I want to apply for verification"],
+            [
+              "verified",
+              "Free listing, and I want the document check ($4.99, one time)",
+            ],
           ]),
           initial: "free",
         },

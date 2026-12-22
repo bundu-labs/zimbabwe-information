@@ -407,8 +407,9 @@ export const TravelDirectory = ({
               Verified listings appear here as businesses are checked on Kweli.
               If your lodge, camp or property, your guides, or you yourself
               aren't in this directory, get verified on Mukoko Kweli. Every
-              listing here is verified there first. Listing is free, and no one
-              can pay for a higher tier.
+              listing here is verified there first. Listing is free, and so are
+              the first two trust levels. A one-time $4.99 pays for a document
+              check, whatever its result.
             </p>
             <a
               href={kweliListUrl}
