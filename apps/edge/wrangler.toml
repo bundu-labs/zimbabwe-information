@@ -8,3 +8,16 @@ workers_dev = false
 routes = [
   { pattern = "www.travel-info.co.zw/*", zone_name = "travel-info.co.zw" },
 ]
+
+# Logs, faults grouped into issues, and a trace of one request in ten.
+# Addresses can carry sign-in codes, so records keep none of their query.
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[observability.issues]
+enabled = true
