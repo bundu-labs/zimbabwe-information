@@ -1,7 +1,7 @@
 // The get-involved application forms (snippets/ApplicationForm.jsx) render
-// on the server here: no browser, no network. They check the "opening soon"
-// state (no Turnstile site key yet), that every control has a label, and
-// that the privacy consent and API target are where the API expects them.
+// on the server here: no browser, no network. They check that the forms are
+// open, that every control has a label, and that the privacy consent and API
+// target are where the API expects them.
 import { readFileSync } from "node:fs";
 import { createElement, useEffect, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -30,11 +30,16 @@ describe.each([
 ])("%s form", (kind, firstField) => {
   const html = render(kind);
 
-  it("is closed, saying so, until a Turnstile site key is set", () => {
-    expect(html).toContain("Applications open soon");
-    expect(html).toMatch(/<fieldset[^>]*disabled/);
+  it("is open, with the human check in place", () => {
+    expect(html).not.toContain("Applications open soon");
+    expect(html).not.toContain("Opening soon");
+    expect(html).not.toMatch(/<fieldset[^>]*disabled/);
+    expect(html).toContain("Send application");
+    expect(html).toContain("check by Cloudflare Turnstile");
+  });
+
+  it("cannot be sent until the privacy notice is agreed to", () => {
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*disabled/);
-    expect(html).toContain("Opening soon");
   });
 
   it("labels every control", () => {
@@ -108,6 +113,7 @@ describe("Mintlify constraints", () => {
 describe("no secrets in the snippet", () => {
   it("carries only the public Turnstile site key, never a secret", () => {
     expect(source).not.toMatch(/TURNSTILE_SECRET|secret\s*[:=]/i);
+    expect(source).toMatch(/TURNSTILE_SITE_KEY = "0x4[\w-]{20,}"/);
     expect(source).toContain('"CF-Turnstile-Response": token');
   });
 });

@@ -16,7 +16,8 @@
 // shows only approved experts who ticked it, and never contact details.
 //
 // TURNSTILE_SITE_KEY is the widget's PUBLIC site key; it is not a secret.
-// While it is empty the forms show "opening soon" and cannot be sent.
+// The matching secret key lives in the API's settings, never here. To close
+// the forms, empty the site key: they show "opening soon" and cannot be sent.
 //
 // Everything lives inside the one exported component: Mintlify keeps only a
 // snippet's exports, so top-level helpers would be undefined at runtime, and
@@ -35,7 +36,7 @@
  */
 export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
   const API_BASE = "https://api.nyuchi.com/v1";
-  const TURNSTILE_SITE_KEY = "";
+  const TURNSTILE_SITE_KEY = "0x4AAAAAAHAd6H1dnS4vA91X";
   const TURNSTILE_SCRIPT =
     "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   const CONTACT_EMAIL = "hi@travel-info.co.zw";
