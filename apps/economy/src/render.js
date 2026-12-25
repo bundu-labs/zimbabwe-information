@@ -220,6 +220,51 @@ function jsonLd(page, modified) {
 // A few sentences with the page's main figures, from the cached data, for readers and crawlers
 // that don't run JavaScript. The live page replaces nothing here; it sits under the heading.
 const bn = (v) => "US$" + (v / 1e9).toFixed(1) + "bn";
+
+// The page's opening line, written on the server, shows each figure the way its
+// card does below it (page.html's UNIT_FMT), not as a raw number.
+const num = (v, d) =>
+  v.toLocaleString("en", {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  });
+const UNIT_FMT = {
+  kg: (v) => num(v / 1000, 1) + " t",
+  t: (v) =>
+    v >= 1e6 ? num(v / 1e6, 2) + "m t" : num(v / 1000, v < 1e5 ? 1 : 0) + "k t",
+  kt: (v) => num(v / 1000, 2) + "m t",
+  carats: (v) => num(v / 1e6, 2) + "m ct",
+  pct: (v) => num(v, 1) + "%",
+  m: (v) => num(v, 2) + " m",
+  usd: (v) => "US$" + num(v, 2),
+  zwg: (v) => "ZiG " + num(v, 2),
+  zwgk: (v) => "ZiG " + num(v / 1e6, 1) + "bn",
+  usd_bn: (v) => "US$" + num(v, 2) + "bn",
+  count_m: (v) => num(v, 2) + "m",
+  num: (v) => num(v, 2),
+};
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+// "2026-11" reads as "in November 2026", "2026-09-22" as "on 22 September 2026".
+const periodText = (p) => {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(p));
+  if (!m) return "in " + p;
+  const month = MONTHS[Number(m[2]) - 1];
+  return m[3] ? `on ${Number(m[3])} ${month} ${m[1]}` : `in ${month} ${m[1]}`;
+};
+const figure = (s) => (UNIT_FMT[s.fmt] || UNIT_FMT.num)(s.latest.value);
 function summary(page, d) {
   if (!d) return "";
   const out = [];
@@ -240,10 +285,7 @@ function summary(page, d) {
       const lines = d.topics[topic].series
         .filter((s) => s.latest)
         .slice(0, 3)
-        .map(
-          (s) =>
-            `${s.title}: ${+s.latest.value.toFixed(2)} (${s.unit}) in ${s.latest.period}`,
-        );
+        .map((s) => `${s.title}: ${figure(s)} ${periodText(s.latest.period)}`);
       if (lines.length) out.push(lines.join(". ") + ".");
     }
     const mining = d.topics && d.topics.mining;
