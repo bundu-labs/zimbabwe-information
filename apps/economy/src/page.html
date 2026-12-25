@@ -1898,6 +1898,31 @@
                 ? fmtNum(v, 0)
                 : String(+v.toPrecision(1));
       };
+      // Monthly readings sit at year + (month - 0.5) / 12 on a chart's axis; this
+      // turns such a position back into "April 2024" for screen readers.
+      const MONTH_NAMES = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+      const yearText = (yr) => {
+        const whole = Math.floor(yr);
+        if (yr === whole) return String(yr);
+        const mo = Math.min(
+          12,
+          Math.max(1, Math.round((yr - whole) * 12 + 0.5)),
+        );
+        return MONTH_NAMES[mo - 1] + " " + whole;
+      };
       const FMT = {
         pct: (v) => fmtNum(v, Math.abs(v) >= 100 ? 0 : 1) + "%",
         usd_bn: (v) => "US$" + fmtNum(v, 1) + "bn",
@@ -2228,7 +2253,7 @@
           height: H,
           role: "img",
           tabindex: "0",
-          "aria-label": `${chart.title}, ${chart.unit}, ${minYear} to ${maxYear}, from ${series.map((s) => s.name).join(" and ")}. Use the arrow keys to read each year.`,
+          "aria-label": `${chart.title}, ${chart.unit}, ${yearText(minYear)} to ${yearText(maxYear)}, from ${series.map((s) => s.name).join(" and ")}. Use the arrow keys to read each year.`,
         });
         plot.appendChild(svg);
         const colW = (W - m.l - m.r) / Math.max(1, maxYear - minYear);
