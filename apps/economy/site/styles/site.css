@@ -1,16 +1,22 @@
-/* Mzizi's tokens, base and shell from @bundu/ui, in the Nyuchi brand (gold), then this site's own
-   content styles. Tailwind reads classes only from the kit parts the frame uses and from this
+/* Mzizi's tokens, base and shell from @bundu/ui, in malachite, then this site's own content
+   styles. Tailwind reads classes only from the kit parts the frame uses and from this
    site's components, so nothing it writes can collide with a class in the page content. */
 @import "tailwindcss" source(none);
 @import "@bundu/ui/styles/theme.css";
 @import "@bundu/ui/styles/globals.css";
 @import "@bundu/ui/styles/color-scheme.css";
-@import "@bundu/ui/styles/brand-nyuchi.css";
 @import "./page.css";
 
 @source "../components";
 @source "../../node_modules/@bundu/ui/src/{app/{AppShell,Header,SideNav,BottomNav,QuickSearch,CommandPalette,BrandMark},Icon,MineralStrip,NativeSelect}.astro";
 @source "../../../../node_modules/@bundu/ui/src/{app/{AppShell,Header,SideNav,BottomNav,QuickSearch,CommandPalette,BrandMark},Icon,MineralStrip,NativeSelect}.astro";
+
+/* Zimbabwe travel's colour is Mzizi's malachite, the same as the travel guide's. The kit has no
+   brand sheet for it, so the two names a brand sheet sets are set here. */
+:root {
+  --primary: var(--color-malachite);
+  --ring: var(--color-malachite);
+}
 
 /* The skip link: off the page until a keyboard reaches it. */
 .skip {
