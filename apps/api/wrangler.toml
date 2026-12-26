@@ -43,7 +43,8 @@ simple = { limit = 120, period = 60 }
 [vars]
 ACCESS_TEAM_DOMAIN = ""
 ACCESS_AUD = ""
-# Who may use the public side: "sites" = travel-info.co.zw pages only, "open" = everyone.
+# Who may use the public side: "sites" = travel-info.co.zw pages only, "open" = everyone, with only
+# the freely licensed series in src/open.js.
 PUBLIC_ACCESS = "sites"
 
 # Logs, faults grouped into issues, and a trace of one request in ten.

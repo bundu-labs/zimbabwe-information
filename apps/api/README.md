@@ -15,7 +15,9 @@ licence and when it was retrieved.
 
 ## Who can use it
 
-The API is not a public product yet (Bryan, 2026-12-13). With `PUBLIC_ACCESS = "sites"` in `wrangler.toml`, the public side answers only browser requests from pages on `travel-info.co.zw` and its subdomains, judged by the `Origin` or `Referer` header. Everything else, `/docs` and `/openapi.json` included, gets a 403 and `robots.txt` disallows crawling. This keeps casual use out; it is not a security boundary, since a script can send any `Origin`. Other Workers that bind to the `Internal` entrypoint are not affected. Set `PUBLIC_ACCESS = "open"` to open it to everyone.
+The API is not a public product yet (Bryan, 2026-12-13). With `PUBLIC_ACCESS = "sites"` in `wrangler.toml`, the public side answers only browser requests from pages on `travel-info.co.zw` and its subdomains, judged by the `Origin` or `Referer` header. Everything else, `/docs` and `/openapi.json` included, gets a 403 and `robots.txt` disallows crawling. This keeps casual use out; it is not a security boundary, since a script can send any `Origin`. Other Workers that bind to the `Internal` entrypoint are not affected.
+
+With `PUBLIC_ACCESS = "open"`, everyone gets the small public version in `src/open.js` and nothing more: the World Bank and US Geological Survey series, the turning points and the list of sources. Those publishers let anyone pass their figures on, commercial use included. The Reserve Bank, ZIMSTAT, ZERA, Zambezi River Authority, TIMB, IMF and ExchangeRate-API figures stay on the private side then, because their terms don't give everyone that permission. Opening it is Bryan's decision.
 
 ## Endpoints
 
