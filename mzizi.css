@@ -15,7 +15,6 @@
   --mz-muted-foreground: #504f4e;
   --mz-foreground: #1a1a17;
   --mz-border: #e7e5e0;
-  --mz-accent: #0a7a60;
   --mz-cobalt: #0047ab;
   --mz-tanzanite: #4b0082;
   --mz-malachite: #004d40;
@@ -23,6 +22,8 @@
   --mz-terracotta: #a0522d;
   --mz-sodalite: #283593;
   --mz-copper: #bf5a36;
+  /* The travel guide's own colour is malachite; docs.json holds the same pair. */
+  --mz-accent: var(--mz-malachite);
 }
 
 html.dark {
@@ -31,7 +32,6 @@ html.dark {
   --mz-muted-foreground: #ccccca;
   --mz-foreground: #f0efe9;
   --mz-border: #2a2927;
-  --mz-accent: #07c983;
   --mz-cobalt: #00b0ff;
   --mz-tanzanite: #b388ff;
   --mz-malachite: #64ffda;
@@ -111,12 +111,6 @@ form button[type="submit"] {
 #sidebar-content li[data-active] > a {
   border-radius: 9999px;
   background-color: var(--mz-muted);
-}
-
-/* The brand green is under 4.5:1 on this background, so current places take a deeper mix of it. */
-#sidebar-content li[data-active] > a,
-#table-of-contents .toc-item[data-active] > a {
-  color: color-mix(in oklab, var(--mz-accent) 70%, var(--mz-foreground));
 }
 
 /* Body text is 17px on a phone or tablet. */

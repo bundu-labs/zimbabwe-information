@@ -13,7 +13,16 @@
 :root {
   --font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
   --font-family-heading: "Noto Serif", Georgia, serif;
-  --primary-color: #0d9373;
+  /* Mzizi's malachite, light and dark, with the text colour that goes on it. */
+  --primary-color: #004d40;
+  --on-primary-color: #ffffff;
+  --primary-hover-color: #00332b;
+}
+
+html.dark {
+  --primary-color: #64ffda;
+  --on-primary-color: #00332b;
+  --primary-hover-color: #a7ffeb;
 }
 
 /*
@@ -49,6 +58,11 @@ textarea:focus,
 select:focus {
   outline: 3px solid var(--primary-color);
   outline-offset: 2px;
+}
+
+/* Mintlify's focus rings have no dark version of the brand colour. */
+html.dark [class*="ring-primary"]:focus {
+  --tw-ring-color: var(--primary-color);
 }
 
 /* Reduced motion preferences */
@@ -109,7 +123,8 @@ form select:focus,
 form textarea:focus {
   border-color: var(--primary-color);
   outline: none;
-  box-shadow: 0 0 0 2px rgba(13, 147, 115, 0.2);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--primary-color) 20%, transparent);
 }
 
 /* Checkbox inputs */
@@ -128,7 +143,7 @@ form button[type="submit"] {
   justify-content: center;
   padding: 0.625rem 1rem;
   background-color: var(--primary-color);
-  color: #fff;
+  color: var(--on-primary-color);
   font-weight: 500;
   border: none;
   border-radius: 0.375rem;
@@ -138,7 +153,7 @@ form button[type="submit"] {
 }
 
 form button[type="submit"]:hover {
-  background-color: #0a7a60;
+  background-color: var(--primary-hover-color);
 }
 
 /* Dark mode support */
