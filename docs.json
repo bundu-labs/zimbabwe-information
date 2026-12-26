@@ -690,7 +690,10 @@
     "copyright": "© 2026 Zimbabwe Travel Information. Content under CC BY 4.0."
   },
   "background": {
-    "decoration": "grid"
+    "color": {
+      "light": "#F3F3F1",
+      "dark": "#0E0D0C"
+    }
   },
   "appearance": {
     "default": "system"

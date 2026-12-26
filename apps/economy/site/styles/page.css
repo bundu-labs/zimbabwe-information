@@ -440,6 +440,8 @@
     display: flex;
     gap: 6px;
     overflow-x: auto;
+    /* Each tab's touch area is taller than the tab: room for it, and no second scrollbar. */
+    overflow-y: hidden;
     margin: 0 0 12px;
     padding-bottom: 4px;
     scrollbar-width: thin;
