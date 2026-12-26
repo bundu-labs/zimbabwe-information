@@ -5,19 +5,19 @@
    below are this site's own. */
 :root {
   --border-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
-  --link: var(--color-cobalt);
+  --link: var(--primary);
   --split-band: rgba(122, 92, 0, 0.1);
   /* Chart series: mineral hues stepped into the chart lightness band (validated for CVD) */
   --series-1: #1565c0;
   --series-2: #bf5a36;
   --series-3: #00897b;
   --series-4: #7b3fa0;
-  /* Sequential ramp for the map: gold, light to dark */
-  --seq-1: #fff8e1;
-  --seq-2: #f1d9a6;
-  --seq-3: #d8ae6e;
-  --seq-4: #a97c4c;
-  --seq-5: #5d4037;
+  /* Sequential ramp for the map: malachite, light to dark */
+  --seq-1: #e0f2f1;
+  --seq-2: #97cbc6;
+  --seq-3: #4ea499;
+  --seq-4: #10796b;
+  --seq-5: #004d40;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -26,11 +26,11 @@
     --series-2: #e07850;
     --series-3: #2bae94;
     --series-4: #9c7ae0;
-    --seq-1: #3a2a06;
-    --seq-2: #6b5110;
-    --seq-3: #a8851e;
-    --seq-4: #d9b02e;
-    --seq-5: #ffd740;
+    --seq-1: #003a2e;
+    --seq-2: #166654;
+    --seq-3: #27977e;
+    --seq-4: #42caab;
+    --seq-5: #64ffda;
   }
 }
 
@@ -124,8 +124,8 @@
     border-radius: var(--radius-full);
     letter-spacing: normal;
     text-transform: none;
-    background: var(--color-gold-container);
-    color: var(--color-gold-on-container);
+    background: var(--color-malachite-container);
+    color: var(--color-malachite-on-container);
     font: 600 14px/1 var(--font-sans);
   }
   .page-head h1 {

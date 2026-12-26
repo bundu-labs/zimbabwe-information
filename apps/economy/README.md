@@ -77,7 +77,7 @@ Worker writes in what changes: the structured data and the opening line with the
 
 ## Design
 
-**Mzizi** design system, **nyuchi** brand with gold as the brand mineral. The header, sidebar, search panel, footer
+**Mzizi** design system, in malachite, the same mineral as the travel guide. The header, sidebar, search panel, footer
 and phone menu are Mzizi's own parts from [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`AppShell`,
 `Header`, `SideNav`, `CommandPalette`, `BottomNav`), and the colours, type and sizes are its tokens. Don't copy a
 part or a value into this app: take a newer `@bundu/ui` instead. Workarounds for things the kit can't do yet
