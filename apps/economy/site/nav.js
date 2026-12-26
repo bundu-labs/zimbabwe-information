@@ -59,5 +59,6 @@ export const footerLinks = [
   { label: "FAQ", href: GUIDE_ORIGIN + "/faq" },
   { label: "About this guide", href: GUIDE_ORIGIN + "/about-this-guide" },
   { label: "Sources and methods", href: "/sources" },
+  { label: "Use the data", href: "/sources#figures" },
   { label: "All figures as JSON", href: "/api/data" },
 ];

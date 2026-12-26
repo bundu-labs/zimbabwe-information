@@ -396,6 +396,43 @@
     line-height: 1.55;
     max-width: 68ch;
   }
+  /* The page's figures as a table, written by the Worker (src/figures.js) */
+  #figures table + .meta-line,
+  #figures .tbl-wrap + .tbl-wrap {
+    margin-top: 24px;
+  }
+  #figures caption {
+    caption-side: top;
+    padding-bottom: 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+  #figures :is(th, td) {
+    white-space: normal;
+    text-align: left;
+    vertical-align: top;
+  }
+  #figures small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+  #figures .card + .card {
+    margin-top: 16px;
+  }
+  #figures h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .file-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 8px 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
   .grid.topics {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
@@ -713,7 +750,7 @@
 }
 
 /* A page with one section shows its title once, in the page head. */
-html.solo .page section:not(#guide) .sec-head h2 {
+html.solo .page section:not(#guide, #figures) .sec-head h2 {
   position: absolute;
   width: 1px;
   height: 1px;
