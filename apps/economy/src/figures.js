@@ -1019,7 +1019,6 @@ export const OPEN_FILES = {
   gdp_usd: "GDP in US dollars",
   gdp_per_person: "GDP per person, Zimbabwe and neighbours",
   current_account: "Current account balance",
-  government_debt: "Government debt",
   exports: "Exports, share of GDP",
   fx_official: "Official exchange rate, yearly average since 1960",
   tourist_arrivals: "Tourist arrivals to 2020",

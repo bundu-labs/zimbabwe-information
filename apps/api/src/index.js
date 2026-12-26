@@ -17,6 +17,7 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { SPEC } from "./openapi.js";
 import { PRIVATE_SPEC } from "./openapi-private.js";
+import { OPEN_INDICATORS, OPEN_SOURCES, OPEN_SPEC } from "./open.js";
 import {
   INDICATORS,
   TOPICS,
@@ -116,6 +117,15 @@ function compile(spec, side) {
 }
 const PUBLIC_ROUTES = compile(SPEC, "public");
 const PRIVATE_ROUTES = compile(PRIVATE_SPEC, "private");
+// Everyone's, once PUBLIC_ACCESS is "open": only the series in open.js.
+const OPEN_ROUTES = compile(OPEN_SPEC, "open");
+
+// Which sources a side may read, as SQL for a WHERE clause. The names come from open.js, never
+// from a request.
+const SOURCES_FOR = {
+  public: "source IN (SELECT id FROM sources WHERE public = 1)",
+  open: `source IN (${OPEN_SOURCES.map((id) => `'${id}'`).join(", ")})`,
+};
 
 function checkValue(p, raw) {
   const s = p.schema || {};
@@ -194,9 +204,13 @@ const TOPIC_NOTES = {
 const PUBLIC_SOURCE_COLS =
   "id, name, publisher, url, licence, licence_url, attribution, note";
 async function sourcesById(env, side) {
-  const cols = side === "public" ? PUBLIC_SOURCE_COLS : "*";
+  const cols = side === "private" ? "*" : PUBLIC_SOURCE_COLS;
   const { results } = await env.DB.prepare(`SELECT ${cols} FROM sources`).all();
-  return Object.fromEntries(results.map((s) => [s.id, s]));
+  return Object.fromEntries(
+    results
+      .filter((s) => side !== "open" || OPEN_SOURCES.includes(s.id))
+      .map((s) => [s.id, s]),
+  );
 }
 const pick = (all, ids) =>
   Object.fromEntries(
@@ -251,11 +265,18 @@ async function latestRates(env, side, sourcesAllowed) {
 }
 
 const H = {
-  async listIndicators(env) {
+  async listIndicators(env, p, side) {
     const { results } = await env.DB.prepare(
-      "SELECT indicator, source, country, MIN(year) AS first_year, MAX(year) AS last_year, COUNT(*) AS n, MAX(retrieved_at) AS retrieved_at FROM observations WHERE source IN (SELECT id FROM sources WHERE public = 1) GROUP BY indicator, source, country",
+      `SELECT indicator, source, country, MIN(year) AS first_year, MAX(year) AS last_year, COUNT(*) AS n, MAX(retrieved_at) AS retrieved_at FROM observations WHERE ${SOURCES_FOR[side] || SOURCES_FOR.public} GROUP BY indicator, source, country`,
     ).all();
-    const data = INDICATORS.map((i) => ({
+    // The public version lists only what it can answer with.
+    const list =
+      side === "open"
+        ? OPEN_INDICATORS.filter((i) =>
+            results.some((r) => r.indicator === i.id),
+          )
+        : INDICATORS;
+    const data = list.map((i) => ({
       id: i.id,
       title: i.title,
       unit: i.unit,
@@ -276,8 +297,7 @@ const H = {
       `country IN (${countries.map(() => "?").join(",")})`,
     ];
     const args = [p.id, ...countries];
-    if (side === "public")
-      where.push("source IN (SELECT id FROM sources WHERE public = 1)");
+    if (SOURCES_FOR[side]) where.push(SOURCES_FOR[side]);
     if (p.source) {
       where.push("source = ?");
       args.push(p.source);
@@ -813,10 +833,14 @@ async function serve(request, env, ctx, routes, { publicSide }) {
   const endpoint = m.route.path.replace(/\{(\w+)\}/g, (_, n) => m.params[n]);
   const started = Date.now();
 
-  // Edge cache, keyed by the normalised address (parameters sorted).
+  // Edge cache, keyed by the normalised address (parameters sorted) and the side that answers, so
+  // one side's answer is never served to another.
   const cache = caches.default;
+  const side = routes[0].side;
   const keyUrl = new URL(
-    url.origin + (publicSide ? "" : "/__internal") + url.pathname,
+    url.origin +
+      { public: "", private: "/__internal", open: "/__open" }[side] +
+      url.pathname,
   );
   [...url.searchParams.entries()]
     .sort()
@@ -925,8 +949,8 @@ function internalRequest(request) {
 // Who may use the public side. "sites" (the default) answers only pages on travel-info.co.zw and
 // its subdomains, told apart by the browser's Origin or Referer header; everyone else gets a 403.
 // This keeps the API working for Nyuchi's own sites while it is not yet a public product. Set the
-// PUBLIC_ACCESS variable to "open" to open it to everyone. Other Workers use the Internal binding
-// and are not affected either way.
+// PUBLIC_ACCESS variable to "open" to open the small public version (open.js) to everyone; nothing
+// else becomes public with it. Other Workers use the Internal binding and are not affected.
 const SITE_DOMAIN = "travel-info.co.zw";
 function siteOrigin(request) {
   const raw = request.headers.get("origin") || request.headers.get("referer");
@@ -1051,8 +1075,11 @@ const worker = {
         },
       });
     }
+    const isOpen = env.PUBLIC_ACCESS === "open";
     if (url.pathname === "/openapi.json")
-      return json(SPEC, 200, { "cache-control": "public, max-age=3600" });
+      return json(isOpen ? OPEN_SPEC : SPEC, 200, {
+        "cache-control": "public, max-age=3600",
+      });
     if (url.pathname === "/robots.txt")
       return new Response("User-agent: *\nAllow: /\n", {
         headers: { "content-type": "text/plain" },
@@ -1082,10 +1109,9 @@ const worker = {
           },
         );
     }
-    const res = await serve(request, env, ctx, PUBLIC_ROUTES, {
+    return serve(request, env, ctx, isOpen ? OPEN_ROUTES : PUBLIC_ROUTES, {
       publicSide: true,
     });
-    return res;
   },
 
   async scheduled(event, env, ctx) {
