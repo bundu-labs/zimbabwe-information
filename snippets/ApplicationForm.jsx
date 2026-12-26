@@ -643,12 +643,11 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
           >
             I agree that the details in this form may be stored and used to
             review my application and to contact me about it. They are sent to
-            the Nyuchi API, the platform behind Zimbabwe Travel Information, and
-            are not published
+            the Nyuchi API, the platform behind Zimbabwe Travel Information
             {offersListing
-              ? " unless you choose to be listed in the expert directory"
-              : ""}
-            . Read the{" "}
+              ? ", and are not published unless you choose to be listed in the expert directory. "
+              : ". The application itself is not published. If my business is listed, its public listing can show its name, type, location, description, price range, phone, email and website. The contact person’s name and who we serve are never shown. "}
+            Read the{" "}
             <a href="/privacy-policy" className="underline">
               privacy policy
             </a>

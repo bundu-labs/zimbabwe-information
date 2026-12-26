@@ -95,6 +95,31 @@ describe("the expert directory opt-in", () => {
   });
 });
 
+describe("what the privacy consent says is published", () => {
+  const consent = (kind) =>
+    render(kind)
+      .match(/<label for="[^"]+-consent"[^>]*>(.*?)<\/label>/s)?.[1]
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ");
+
+  it("tells a business what its listing shows, and what stays private", () => {
+    const text = consent("businesses");
+    expect(text).toContain("The application itself is not published.");
+    expect(text).toContain(
+      "its public listing can show its name, type, location, description, price range, phone, email and website.",
+    );
+    expect(text).toContain(
+      "The contact person’s name and who we serve are never shown. Read the privacy policy.",
+    );
+  });
+
+  it("tells an expert that nothing is published unless they ask for it", () => {
+    expect(consent("experts")).toContain(
+      "and are not published unless you choose to be listed in the expert directory. Read the privacy policy.",
+    );
+  });
+});
+
 describe("Mintlify constraints", () => {
   it("imports nothing (Mintlify allows only local imports)", () => {
     expect(source).not.toMatch(/^import /m);
