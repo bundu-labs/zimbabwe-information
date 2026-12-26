@@ -39,8 +39,6 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
   const TURNSTILE_SCRIPT =
     "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
   const CONTACT_EMAIL = "hi@travel-info.co.zw";
-  // The site's #0D9373, darkened so white text on it passes WCAG AA (5.3:1).
-  const BUTTON_GREEN = "#0A7A60";
 
   const regions = [
     "Victoria Falls",
@@ -335,7 +333,7 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
   };
 
   const inputClass =
-    "w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent disabled:opacity-60";
+    "w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:opacity-60";
   const labelClass =
     "block text-sm font-medium text-gray-800 dark:text-gray-200 mb-1";
   const hintClass = "mt-1 text-xs text-gray-600 dark:text-gray-400";
@@ -534,20 +532,20 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
   if (state === "sent") {
     return (
       <div
-        className="not-prose rounded-xl border border-green-300 dark:border-green-800 bg-green-50 dark:bg-green-900/20 p-6"
+        className="not-prose rounded-xl border border-primary dark:border-primary-light bg-primary/10 dark:bg-primary-light/10 p-6"
         role="status"
       >
         <h3
           ref={doneRef}
           tabIndex={-1}
-          className="text-lg font-semibold text-green-900 dark:text-green-200 focus:outline-none"
+          className="text-lg font-semibold text-primary dark:text-primary-light focus:outline-none"
         >
           Application sent
         </h3>
-        <p className="mt-2 text-sm text-green-900 dark:text-green-200">
+        <p className="mt-2 text-sm text-primary dark:text-primary-light">
           {config.success(data)}
         </p>
-        <p className="mt-2 text-sm text-green-800 dark:text-green-300">
+        <p className="mt-2 text-sm text-primary dark:text-primary-light">
           Our team reviews every application, usually within five working days.
           We may email or call you to check details.
         </p>
@@ -688,8 +686,7 @@ export const ApplicationForm = ({ kind: requestedKind = "businesses" }) => {
         <button
           type="submit"
           disabled={!open || state === "sending" || !data.privacy_consent}
-          className="w-full rounded-lg px-4 py-3 font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ backgroundColor: BUTTON_GREEN }}
+          className="w-full rounded-lg px-4 py-3 font-medium hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state === "sending"
             ? "Sending…"
