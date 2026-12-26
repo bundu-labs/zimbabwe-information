@@ -1,0 +1,42 @@
+---
+/**
+ * "Your view": what the header's profile button opens. The site has no accounts, so the button
+ * holds the one choice a reader makes here, how far back every chart goes.
+ */
+import NativeSelect from "@bundu/ui/NativeSelect.astro";
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div
+  id={id}
+  popover
+  role="dialog"
+  aria-labelledby={`${id}-title`}
+  data-slot="view-panel"
+  class="fixed inset-auto top-[4.875rem] right-3.5 m-0 w-[min(20rem,calc(100vw-1.75rem))] rounded-xl border border-border bg-popover p-[1.3125rem] text-popover-foreground shadow-lg md:right-7"
+>
+  <p id={`${id}-title`} class="font-serif text-body font-semibold">
+    Your view
+  </p>
+  <label for="range" class="mt-3 mb-[7px] block text-body-sm font-medium">
+    Years shown on every chart
+  </label>
+  <NativeSelect
+    id="range"
+    class="w-full"
+    value="1980"
+    options={[
+      ["1960", "All, from 1960"],
+      ["1980", "From 1980"],
+      ["2000", "From 2000"],
+      ["2010", "From 2010"],
+    ]}
+  />
+  <p class="mt-3 text-body-sm text-muted-foreground">
+    Every chart's CSV download has its full history.
+  </p>
+</div>

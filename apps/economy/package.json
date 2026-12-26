@@ -6,10 +6,18 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "build": "astro build",
     "deploy": "wrangler deploy",
-    "check": "node --check src/index.js"
+    "check": "node --check src/index.js && node --check src/render.js"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.176.0"
+  },
+  "dependencies": {
+    "@bundu/server": "^0.2.0",
+    "@bundu/ui": "^1.5.0"
   }
 }

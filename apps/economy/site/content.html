@@ -1,0 +1,335 @@
+<div id="embedBox"></div>
+<section id="overview" aria-labelledby="h-overview">
+  <div class="page-head">
+    <span class="eyebrow">Live open data</span>
+    <h1 id="h-overview">Zim Economy</h1>
+    <p class="lede">
+      The main numbers for Zimbabwe's economy from several open sources side by
+      side, so you can see where they agree and where they don't. Every figure
+      names its source and the year it covers.
+    </p>
+    <p class="meta-line" id="fetched" aria-live="polite">Loading live data…</p>
+  </div>
+  <div class="grid tiles" id="tiles" style="margin-top: 20px">
+    <div class="card tile">
+      <div class="skel" style="height: 14px; width: 60%"></div>
+      <div
+        class="skel"
+        style="height: 30px; width: 45%; margin-top: 18px"
+      ></div>
+    </div>
+    <div class="card tile">
+      <div class="skel" style="height: 14px; width: 60%"></div>
+      <div
+        class="skel"
+        style="height: 30px; width: 45%; margin-top: 18px"
+      ></div>
+    </div>
+    <div class="card tile">
+      <div class="skel" style="height: 14px; width: 60%"></div>
+      <div
+        class="skel"
+        style="height: 30px; width: 45%; margin-top: 18px"
+      ></div>
+    </div>
+    <div class="card tile">
+      <div class="skel" style="height: 14px; width: 60%"></div>
+      <div
+        class="skel"
+        style="height: 30px; width: 45%; margin-top: 18px"
+      ></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" aria-labelledby="h-compare">
+  <div class="sec-head">
+    <h2 id="h-compare">Compare sources</h2>
+    <p>
+      Each chart plots the same measure from every open source that publishes
+      it. Shaded years are where the sources moved in opposite directions. When
+      the lines rise and fall together, you can trust the trend more than any
+      single number. Dashed lines are IMF forecasts. Dotted lines mark turning
+      points, explained under How we got here. Pick how many years to show under
+      Your view, the last button at the top of the page; every chart has the
+      full history in its CSV download.
+    </p>
+  </div>
+  <div class="toolbar">
+    <label
+      style="
+        font-size: 13px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      "
+      ><input type="checkbox" id="evToggle" checked /> Show turning
+      points</label
+    >
+  </div>
+  <div class="grid charts" id="charts"></div>
+</section>
+
+<section id="flows" aria-labelledby="h-flows">
+  <div class="sec-head">
+    <h2 id="h-flows">Tourism and money flows</h2>
+    <p>
+      The money that comes into Zimbabwe from abroad: visitors, families working
+      in other countries, and foreign companies investing.
+    </p>
+  </div>
+  <div class="grid tiles" id="flowTiles" style="margin-bottom: 16px"></div>
+  <div class="grid charts" id="flowCharts"></div>
+</section>
+
+<section id="trade" aria-labelledby="h-trade">
+  <div class="sec-head">
+    <h2 id="h-trade">Trade partners</h2>
+    <p>
+      Who Zimbabwe sells to and buys from. The ten biggest partners by goods
+      traded in both directions, plus Indonesia and the United Kingdom for
+      comparison. Pick a country to see its trade with Zimbabwe since 2010.
+    </p>
+  </div>
+  <div class="card" id="tradeTop"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div
+      class="pills"
+      role="group"
+      aria-label="Partner country"
+      id="tradePills"
+    ></div>
+  </div>
+  <div class="grid charts" id="tradeChart"></div>
+  <p class="meta-line" id="tradeNote"></p>
+</section>
+
+<section id="mining" aria-labelledby="h-mining" data-topic="mining">
+  <div class="sec-head">
+    <h2 id="h-mining">Mining</h2>
+    <p>
+      What Zimbabwe digs up: gold, platinum, chrome, nickel, diamonds, lithium
+      and coal, in tonnes, kilograms or carats a year. Minerals are most of what
+      the country sells abroad.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section id="farming" aria-labelledby="h-farming" data-topic="farming">
+  <div class="sec-head">
+    <h2 id="h-farming">Farming</h2>
+    <p>
+      How much grain Zimbabwe harvests and how much of the economy comes from
+      farming, forestry and fishing.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section
+  id="cost_of_living"
+  aria-labelledby="h-cost_of_living"
+  data-topic="cost_of_living"
+>
+  <div class="sec-head">
+    <h2 id="h-cost_of_living">Cost of living</h2>
+    <p>
+      What one person needs a month for food, and for food and other basics, in
+      ZiG, from ZIMSTAT's poverty datum lines.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section id="tourism" aria-labelledby="h-tourism" data-topic="tourism">
+  <div class="sec-head">
+    <h2 id="h-tourism">Travel and tourism</h2>
+    <p>
+      How many visitors come to Zimbabwe, what they spend, and how much of the
+      country's export earnings that is.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section id="money" aria-labelledby="h-money" data-topic="money">
+  <div class="sec-head">
+    <h2 id="h-money">Interest rates and money</h2>
+    <p>
+      What banks charge to lend and pay on deposits, and how much money
+      circulates compared with the size of the economy.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section id="energy" aria-labelledby="h-energy" data-topic="energy">
+  <div class="sec-head">
+    <h2 id="h-energy">Fuel and power</h2>
+    <p>
+      Fuel prices as ZERA sets them, Lake Kariba's level, which decides how much
+      power its hydro station can make, and how many homes have electricity.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+<section id="government" aria-labelledby="h-government" data-topic="government">
+  <div class="sec-head">
+    <h2 id="h-government">Government budget</h2>
+    <p>
+      What the government collects and spends, the gap between them, what it
+      owes and what that debt costs.
+    </p>
+  </div>
+  <div class="grid tiles" data-part="tiles"></div>
+  <div class="toolbar" style="margin-top: 16px">
+    <div class="pills" role="group" aria-label="Series" data-part="pills"></div>
+  </div>
+  <div class="grid charts" data-part="chart"></div>
+  <p class="meta-line" data-part="note"></p>
+</section>
+
+<section id="region" aria-labelledby="h-region">
+  <div class="sec-head">
+    <h2 id="h-region">Zimbabwe and its neighbours</h2>
+    <p>
+      The same World Bank measure for Zimbabwe, South Africa, Zambia, Botswana
+      and Mozambique, so you can see whether a change was Zimbabwe's alone or
+      shared across the region.
+    </p>
+  </div>
+  <div class="toolbar">
+    <div
+      class="pills"
+      role="group"
+      aria-label="Measure to compare"
+      id="regionPills"
+    ></div>
+  </div>
+  <div class="grid charts" id="regionChart"></div>
+</section>
+
+<section id="provinces" aria-labelledby="h-prov">
+  <div class="sec-head">
+    <h2 id="h-prov">Provinces</h2>
+    <p>
+      Zimbabwe's ten provinces, shaded by the measure you pick. Hover over or
+      select a province for its figures and a link to its page in the travel
+      guide. The labels show the measure you pick at each provincial capital.
+    </p>
+  </div>
+  <div class="card map-card">
+    <div class="map-tools">
+      <div
+        class="pills"
+        role="group"
+        aria-label="Map measure"
+        id="metrics"
+      ></div>
+      <label
+        style="
+          font-size: 13px;
+          display: inline-flex;
+          gap: 8px;
+          align-items: center;
+        "
+        ><input type="checkbox" id="wxToggle" checked /> Labels on the
+        map</label
+      >
+    </div>
+    <div id="map" role="region" aria-label="Map of Zimbabwe's provinces"></div>
+    <div class="map-foot">
+      <div class="ramp" id="ramp" aria-label="Map legend"></div>
+      <span id="mapSrc"></span>
+    </div>
+    <div style="padding: 0 16px 14px">
+      <details class="table">
+        <summary>Show province table</summary>
+        <div class="tbl-wrap" id="provTable"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="weather" aria-labelledby="h-wx">
+  <div class="sec-head">
+    <h2 id="h-wx">Weather now</h2>
+    <p id="wxMeta">
+      Current conditions in each provincial capital, refreshed every 15 minutes.
+    </p>
+  </div>
+  <div class="grid tiles" id="wx"></div>
+</section>
+
+<section id="fx" aria-labelledby="h-fx">
+  <div class="sec-head">
+    <h2 id="h-fx">Exchange rates</h2>
+    <p>
+      Units of each currency per US dollar, from the official-rate feed.
+      Parallel-market rates aren't shown, because no open source publishes them
+      reliably.
+    </p>
+  </div>
+  <div class="grid tiles" id="fxTiles"></div>
+  <div class="grid charts" id="fxHist" style="margin-top: 16px"></div>
+</section>
+
+<section id="china" aria-labelledby="h-china">
+  <div class="sec-head">
+    <h2 id="h-china">Other perspectives</h2>
+    <p>
+      Most open economic series come from Washington-based institutions. These
+      figures come from Zimbabwe's own statistics agency and from research on
+      China's lending.
+    </p>
+  </div>
+  <div class="grid tiles" id="others"></div>
+</section>
+
+<section id="history" aria-labelledby="h-hist">
+  <div class="sec-head">
+    <h2 id="h-hist">How we got here</h2>
+    <p>
+      The charts above swing hard at a handful of dates. These are the turning
+      points behind the biggest moves, each with the source for its date.
+    </p>
+  </div>
+  <div class="card history"><ol id="events"></ol></div>
+</section>
+
+<section id="sources" aria-labelledby="h-src">
+  <div class="sec-head">
+    <h2 id="h-src">Sources and methods</h2>
+    <p>
+      What this page reads, how fresh it is, and the sources we checked but
+      can't show yet.
+    </p>
+  </div>
+  <div class="card"><ul class="src-list" id="srcList"></ul></div>
+</section>

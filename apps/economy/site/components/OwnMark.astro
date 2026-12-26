@@ -1,0 +1,17 @@
+---
+/**
+ * Puts this site's mark where Header draws a Bundu brand's. Header.astro takes only a `brand`
+ * from Mzizi's own set; its React build takes a `logo`, the Astro one doesn't yet.
+ * TODO(mzizi): drop this once Header.astro takes a logo of the product's own.
+ */
+
+const BRAND_MARK = /<span[^>]*data-slot="brand-mark"[\s\S]*?<\/span>/;
+const header = await Astro.slots.render("default");
+if (!BRAND_MARK.test(header))
+  throw new Error(
+    "OwnMark: Header.astro no longer draws a brand mark to replace",
+  );
+const mark = await Astro.slots.render("mark");
+---
+
+<Fragment set:html={header.replace(BRAND_MARK, () => mark)} />

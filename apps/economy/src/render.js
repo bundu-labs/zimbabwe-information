@@ -1,8 +1,7 @@
-// Builds each page of the site from page.html: its own title, description, canonical address,
-// structured data, sidebar and sections, so every topic has a URL that search engines and
-// people can link to. The figures themselves still come from /api/data in the browser; where
-// they are already cached, a short summary is written into the page so it reads without
-// JavaScript.
+// What each built page needs from the Worker: the structured data, the opening line with the figures
+// as last cached (so a page reads without JavaScript), and the site's sitemap, robots.txt and
+// llms.txt. The pages themselves are built by Astro from site/, inside Mzizi's app shell; the
+// figures still come from /api/data in the browser.
 import { GROUPS, PAGES } from "./pages.js";
 
 export const ORIGIN = "https://economy.travel-info.co.zw";
@@ -12,53 +11,12 @@ const esc = (s) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-const svg = (inner) =>
-  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 export const urlOf = (p) => `${ORIGIN}/${p.slug}`;
 
 export function pageFor(pathname) {
   const slug = pathname.replace(/^\/+|\/+$/g, "");
   if (slug === "index.html") return PAGES[0];
   return PAGES.find((p) => p.slug === slug) || null;
-}
-
-function nav(current) {
-  return GROUPS.map(
-    (g) =>
-      `<nav aria-label="${esc(g.name)}" class="nav-group"><p class="nav-label">${esc(g.name)}</p>` +
-      g.pages
-        .map(
-          (p) =>
-            `<a class="nav-item" href="/${p.slug}"${p === current ? ' aria-current="page"' : ""}>${svg(p.icon)}${esc(p.nav)}</a>`,
-        )
-        .join("") +
-      "</nav>",
-  ).join("\n");
-}
-
-// Links to every topic, for the overview page.
-function topicCards() {
-  const cards = PAGES.slice(1)
-    .map(
-      (p) =>
-        `<a class="card topic" href="/${p.slug}"><span class="topic-icon">${svg(p.icon)}</span><span><b>${esc(p.nav)}</b><small>${esc(p.description)}</small></span></a>`,
-    )
-    .join("");
-  return `<section id="topics" aria-labelledby="h-topics"><div class="sec-head"><h2 id="h-topics">Explore by topic</h2><p>Each topic has its own page, with charts, the figures behind them and their sources.</p></div><div class="grid topics">${cards}</div></section>`;
-}
-
-// Links from each page to the travel guide pages on the same subject, so a reader can go from the
-// figures to what they mean for a trip, and search engines see the two sites as one body of work.
-const GUIDE_ORIGIN = "https://www.travel-info.co.zw";
-function guideLinks(page) {
-  if (!page.guide || !page.guide.length) return "";
-  const cards = page.guide
-    .map(
-      ([name, path]) =>
-        `<a class="card topic" href="${GUIDE_ORIGIN}${path}"><span><b>${esc(name)}</b><small>In the Zimbabwe travel guide</small></span></a>`,
-    )
-    .join("");
-  return `<section id="guide" aria-labelledby="h-guide"><div class="sec-head"><h2 id="h-guide">In the travel guide</h2><p>What these figures mean if you're visiting Zimbabwe, from the Zimbabwe Travel Information guide.</p></div><div class="grid topics">${cards}</div></section>`;
 }
 
 // What a page holds, as schema.org data: the page itself, and a Dataset for each source's series.
@@ -222,7 +180,7 @@ function jsonLd(page, modified) {
 const bn = (v) => "US$" + (v / 1e9).toFixed(1) + "bn";
 
 // The page's opening line, written on the server, shows each figure the way its
-// card does below it (page.html's UNIT_FMT), not as a raw number.
+// card does below it (UNIT_FMT in site/scripts/page.js), not as a raw number.
 const num = (v, d) =>
   v.toLocaleString("en", {
     minimumFractionDigits: d,
@@ -310,54 +268,26 @@ function summary(page, d) {
     : "";
 }
 
-export function renderPage(template, page, data) {
+// What the Worker writes into a built page when it is asked for: the structured data with today's
+// date, the opening line from the cached figures, and whether this reader keeps the sidebar
+// collapsed. Each marker is put there by site/pages/[...slug].astro.
+export const MARK = {
+  jsonLd: "<!--live:json-ld-->",
+  summary: "<!--live:summary-->",
+};
+export function fillPage(html, page, data, { collapsed = false } = {}) {
   const modified = (data && data.fetchedAt) || new Date().toISOString();
-  let html = template;
-  const head = [
-    `<title>${esc(page.title)}</title>`,
-    `<meta name="description" content="${esc(page.description)}" />`,
-    `<link rel="canonical" href="${urlOf(page)}" />`,
-    `<meta property="og:site_name" content="Zim Economy" />`,
-    `<meta property="og:title" content="${esc(page.title)}" />`,
-    `<meta property="og:description" content="${esc(page.description)}" />`,
-    `<meta property="og:type" content="website" />`,
-    `<meta property="og:url" content="${urlOf(page)}" />`,
-    `<meta name="twitter:card" content="summary" />`,
-    `<meta name="twitter:title" content="${esc(page.title)}" />`,
-    `<meta name="twitter:description" content="${esc(page.description)}" />`,
-    `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
-    `<script type="application/ld+json">${jsonLd(page, modified)}</script>`,
-  ].join("\n    ");
-  // Replace the template's own head block (between the markers) with this page's.
-  html = html.replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, head);
-  html = html.replace(
-    '<html lang="en">',
-    `<html lang="en" data-page="${page.slug || "overview"}"${page.sections.length === 1 && page.slug ? ' class="solo"' : ""}>`,
-  );
-  html = html.replace(/<!--nav:start-->[\s\S]*?<!--nav:end-->/, nav(page));
-  // Keep only this page's sections.
-  html = html.replace(
-    /\s*<section\s+id="([\w-]+)"[\s\S]*?<\/section>/g,
-    (m, id) => (page.sections.includes(id) ? m : ""),
-  );
-  if (page.slug) {
-    const headBlock = `<div class="page-head"><span class="eyebrow">${esc(page.group)}</span><h1 id="h-page">${esc(page.nav)}</h1><p class="lede">${esc(page.description)}</p>${summary(page, data)}<p class="meta-line" id="fetched" aria-live="polite">Loading live data…</p></div>`;
-    html = html.replace(
-      '<div id="embedBox"></div>',
-      `<div id="embedBox"></div>\n${headBlock}`,
-    );
-  } else {
-    html = html.replace(
-      '<p class="meta-line" id="fetched"',
-      `${summary(page, data)}<p class="meta-line" id="fetched"`,
-    );
-    html = html.replace(
-      /(<section\s+id="overview"[\s\S]*?<\/section>)/,
-      `$1\n${topicCards()}`,
-    );
-  }
-  html = html.replace("</main>", `${guideLinks(page)}\n        </main>`);
-  return html;
+  // A function as the replacement, so a "$" in the figures is never read as a pattern.
+  html = html
+    .replace(
+      MARK.jsonLd,
+      () =>
+        `<script type="application/ld+json">${jsonLd(page, modified)}</script>`,
+    )
+    .replace(MARK.summary, () => summary(page, data));
+  return collapsed
+    ? html.replace("data-shell-collapse", "data-shell-collapse checked")
+    : html;
 }
 
 export function sitemap(modified) {

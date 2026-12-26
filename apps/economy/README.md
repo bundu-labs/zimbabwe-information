@@ -12,7 +12,7 @@ Zimbabwe's economy from several open sources side by side, served from one Cloud
   IMF years from the current year on are forecasts and are drawn dashed. Every chart has a table view,
   a CSV download of its full history and an embed code.
 - **Full history:** series go back as far as each source does (World Bank to 1960, IMF to 1980). The
-  "Years" control in the top bar picks 1960, 1980 (default), 2000 or 2010 for every chart.
+  "Your view" button in the header picks 1960, 1980 (default), 2000 or 2010 for every chart.
 - **Turning points:** dotted lines on every chart for dates that explain the big moves (1980, 2000,
   hyperinflation, the 2009 move to the US dollar, bond notes, the 2019 Zimbabwe dollar, ZiG in 2024),
   listed with a source each under "How we got here". Edit them in `EVENTS` in `src/datasets.js`.
@@ -47,7 +47,7 @@ Reserve Bank of Zimbabwe (no machine-readable rate), AfDB / SADC / UNECA (no con
 
 | Path             | Returns                                                                |
 | ---------------- | ---------------------------------------------------------------------- |
-| `/`              | The dashboard page                                                     |
+| `/`, `/<topic>`  | The pages, one per entry in `src/pages.js`                             |
 | `/api/data`      | Comparison series, exchange rates and dated datasets (JSON, CORS open) |
 | `/api/weather`   | Weather in the ten provincial capitals (JSON)                          |
 | `/api/provinces` | Province outlines with population and poverty figures (GeoJSON)        |
@@ -58,20 +58,39 @@ Embed one chart with `/?embed=<chart id>&from=<year>` (the Embed button writes t
 API responses are cached at the edge only when every part succeeded, and kept for a week: after their
 fresh time (6 h for data, 15 min for weather) the old copy is served at once while a new one is built
 in the background, so a slow source never holds up a page load. The cache key carries
-`CACHE_VERSION` in `src/index.js`; bump it (and the `?v=` in `src/page.html`) when a response shape changes.
+`CACHE_VERSION` in `src/index.js`; bump it (and the `?v=` in `site/scripts/page.js`) when a response shape changes.
+
+## How the pages are built
+
+Astro builds one page per topic from `site/` into `dist/`, and the Worker serves them. Before it answers, the
+Worker writes in what changes: the structured data and the opening line with the cached figures
+(`fillPage` in `src/render.js`).
+
+| Where                         | What                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| `src/pages.js`                | The topics: address, name, icon, sections, description and guide links        |
+| `site/nav.js`                 | The header's sections, the phone menu, the guide links and the footer's links |
+| `site/components/Frame.astro` | The frame around every page                                                   |
+| `site/content.html`           | The sections a page can show                                                  |
+| `site/scripts/page.js`        | Fetches the figures and draws the charts, tables and map                      |
+| `site/styles/page.css`        | Styles for the content only                                                   |
 
 ## Design
 
-**Mzizi** design system (doctrine v4.1.0), **nyuchi** brand with gold as the brand mineral: app shell with a
-fixed sidebar (a popover drawer below 64rem), sticky top bar and footer, the seven-mineral strip fixed to the
-left edge, Noto Serif headings, Noto Sans body, pill controls, rings instead of shadows, light and dark themes.
-Token values are inlined in `src/page.html` from `mzizi-registry` `styles/globals.css`.
+**Mzizi** design system, **nyuchi** brand with gold as the brand mineral. The header, sidebar, search panel, footer
+and phone menu are Mzizi's own parts from [`@bundu/ui`](https://www.npmjs.com/package/@bundu/ui) (`AppShell`,
+`Header`, `SideNav`, `CommandPalette`, `BottomNav`), and the colours, type and sizes are its tokens. Don't copy a
+part or a value into this app: take a newer `@bundu/ui` instead. Workarounds for things the kit can't do yet
+are marked `TODO(mzizi)`. Icons are names from Mzizi's own set.
+
+The site has no accounts, so the header's third button opens "Your view", which holds the years shown on every chart.
 
 ## Develop and deploy
 
 ```bash
 npm install
-npm run dev      # local preview with wrangler
+npm run dev      # local preview with wrangler, which builds the pages first
+npm run build    # the pages alone, into dist/
 npm run deploy   # deploys to the Nyuchi Web Services account; wrangler.toml attaches economy.travel-info.co.zw
 ```
 
