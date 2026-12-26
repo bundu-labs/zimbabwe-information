@@ -96,11 +96,14 @@ describe("the expert directory opt-in", () => {
 });
 
 describe("what the privacy consent says is published", () => {
-  const consent = (kind) =>
-    render(kind)
-      .match(/<label for="[^"]+-consent"[^>]*>(.*?)<\/label>/s)?.[1]
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ");
+  // The words between the tags of the consent checkbox's label.
+  const consent = (kind) => {
+    const label = render(kind).match(
+      /<label for="[^"]+-consent"[^>]*>(.*?)<\/label>/s,
+    )?.[1];
+    expect(label).toBeTruthy();
+    return [...label.matchAll(/(?:^|>)([^<]+)/g)].map((m) => m[1]).join("");
+  };
 
   it("tells a business what its listing shows, and what stays private", () => {
     const text = consent("businesses");
