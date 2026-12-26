@@ -75,6 +75,7 @@ applications through the Nyuchi API.
 | `wildlife/`, `heritage/`, `historic/`, `scenic/`, `geological/`, `rock-art/` | Thematic collections                                    |
 | `directory/`, `experts/`, `resources/`, `get-involved/`, `business/`         | Operators, contributors and commercial pages            |
 | `snippets/`, `images/`, `logo/`, `style.css`, `fonts.json`                   | Shared components and site chrome                       |
+| `mzizi.css`, `mzizi-menu.js`                                                 | Mzizi's look and phone menu, on top of Mintlify's pages |
 | `apps/`                                                                      | Workspace root for the sibling platform apps            |
 
 ## Local development
