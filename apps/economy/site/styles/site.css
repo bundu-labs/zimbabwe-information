@@ -42,3 +42,13 @@
 [data-slot="view-panel"] select {
   border-color: var(--border-strong);
 }
+
+/* The Intercom button is added to the page by Cloudflare Zaraz and sits in the corner where the
+   phone menu is, so while that menu shows, the button stands above it. */
+@media (max-width: 63.99rem) {
+  .intercom-lightweight-app-launcher,
+  .intercom-launcher-frame,
+  .intercom-launcher {
+    bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
