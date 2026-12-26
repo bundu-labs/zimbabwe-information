@@ -46,6 +46,9 @@ import DOCS from "./docs.html";
 
 const LIMIT_PER_MINUTE = 120;
 const MAX_URL_LENGTH = 2048;
+// Part of every cache key: bump it when an answer changes shape or meaning, so a new deploy never
+// serves an older one.
+const ANSWER_VERSION = "2";
 const TIME_LIMIT_MS = 10_000;
 
 // How long each answer may be cached: browsers (max-age) and Cloudflare's edge (s-maxage).
@@ -397,14 +400,22 @@ const H = {
     const ids = inds.map((i) => i.id);
     if (!ids.length) return { status: 404, error: "No such topic" };
     const { results } = await env.DB.prepare(
-      `SELECT indicator, source, period, year, value, source_code, source_url, retrieved_at FROM observations WHERE country = 'ZWE' AND indicator IN (${ids.map(() => "?").join(",")})${side === "public" ? " AND source IN (SELECT id FROM sources WHERE public = 1)" : ""} ORDER BY indicator, period`,
+      `SELECT indicator, source, period, year, value, forecast, source_code, source_url, retrieved_at FROM observations WHERE country = 'ZWE' AND indicator IN (${ids.map(() => "?").join(",")})${side === "public" ? " AND source IN (SELECT id FROM sources WHERE public = 1)" : ""} ORDER BY indicator, period`,
     )
       .bind(...ids)
       .all();
     const data = inds.map((i) => {
-      const pts = results.filter((r) => r.indicator === i.id);
-      const last = pts[pts.length - 1] || null;
-      const prev = pts[pts.length - 2] || null;
+      const pts = results
+        .filter((r) => r.indicator === i.id)
+        .map((r) => ({ ...r, forecast: !!r.forecast }));
+      // The latest figure is the newest that has happened, never an IMF forecast, and its change
+      // is against the same source's figure before it.
+      const actual = pts.filter((r) => !r.forecast);
+      const last = actual[actual.length - 1] || null;
+      const prev =
+        (last &&
+          actual.filter((r) => r.source === last.source).slice(-2, -1)[0]) ||
+        null;
       return {
         id: i.id,
         title: i.title,
@@ -415,6 +426,7 @@ const H = {
           period: last.period,
           year: last.year,
           value: last.value,
+          source: last.source,
           change_pct:
             prev && prev.value
               ? +(
@@ -809,6 +821,7 @@ async function serve(request, env, ctx, routes, { publicSide }) {
   [...url.searchParams.entries()]
     .sort()
     .forEach(([k, v]) => keyUrl.searchParams.append(k, v));
+  keyUrl.searchParams.append("_answer", ANSWER_VERSION);
   const key = new Request(keyUrl.toString());
   const hit = await cache.match(key);
   if (hit) {

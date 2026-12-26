@@ -58,6 +58,9 @@ const MONTH_NAMES = [
   "November",
   "December",
 ];
+// "2026-12-24" as "24 December 2026".
+const dayText = (d) =>
+  `${Number(d.slice(8, 10))} ${MONTH_NAMES[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const yearText = (yr) => {
   const whole = Math.floor(yr);
   if (yr === whole) return String(yr);
@@ -896,7 +899,7 @@ function renderTopic(sec) {
           ? ""
           : `${ch >= 0 ? "Up" : "Down"} ${fmtNum(Math.abs(ch), 0)}% on the ${step(x)} before. `) +
           "Source: " +
-          srcName(x.points[x.points.length - 1].source) +
+          srcName(x.latest.source || x.points[x.points.length - 1].source) +
           ".",
       ),
     );
@@ -941,6 +944,8 @@ function renderTopic(sec) {
           year: when(p),
           value: p.value / u.div,
         })),
+        // The IMF's figures for years to come are forecasts, drawn dashed.
+        forecastFrom: (x.points.find((p) => p.forecast) || {}).year ?? null,
         colorVar: "--series-1",
         emphasis: true,
       },
@@ -1251,13 +1256,13 @@ function renderData(d) {
       ),
     );
   }
-  if (d.fx.ok && d.fx.zwg)
+  if (d.fx.ok)
     tiles.appendChild(
       tile(
         "ZiG per US dollar",
-        "Official rate",
-        fmtNum(d.fx.zwg, 2),
-        "Updated " + new Date(d.fx.updated).toLocaleDateString(),
+        "Reserve Bank official rate",
+        fmtNum(d.fx.perUsd.ZWG, 2),
+        "Rate for " + dayText(d.fx.date) + ".",
       ),
     );
 
@@ -1315,29 +1320,21 @@ function renderData(d) {
   const fx = $id("fxTiles");
   fx.textContent = "";
   if (d.fx.ok) {
-    const when = "Updated " + new Date(d.fx.updated).toLocaleString();
-    if (d.fx.zwg != null)
-      fx.appendChild(
-        tile(
-          "Zimbabwe Gold (ZWG)",
-          "official rate, per US$1",
-          fmtNum(d.fx.zwg, 2),
-          when,
-        ),
-      );
-    if (d.fx.zar != null)
-      fx.appendChild(
-        tile(
-          "South African rand (ZAR)",
-          "regional reference, per US$1",
-          fmtNum(d.fx.zar, 2),
-          when,
-        ),
-      );
-    if (d.fx.cny != null)
-      fx.appendChild(
-        tile("Chinese yuan (CNY)", "per US$1", fmtNum(d.fx.cny, 2), when),
-      );
+    const when = "Reserve Bank rate for " + dayText(d.fx.date) + ".";
+    [
+      ["ZWG", "Zimbabwe Gold (ZWG)", "official rate, per US$1"],
+      ["ZAR", "South African rand (ZAR)", "per US$1"],
+      ["BWP", "Botswana pula (BWP)", "per US$1"],
+      ["ZMW", "Zambian kwacha (ZMW)", "per US$1"],
+      ["MZN", "Mozambican metical (MZN)", "per US$1"],
+      ["CNY", "Chinese yuan (CNY)", "per US$1"],
+      ["EUR", "Euro (EUR)", "per US$1"],
+      ["GBP", "British pound (GBP)", "per US$1"],
+    ].forEach(([code, name, sub]) => {
+      const v = d.fx.perUsd[code];
+      if (v != null)
+        fx.appendChild(tile(name, sub, fmtNum(v, v < 2 ? 4 : 2), when));
+    });
   } else
     fx.appendChild(
       el(
@@ -1442,9 +1439,9 @@ function renderData(d) {
   );
   add(
     d.fx.ok ? "Live" : "Unavailable",
-    "ExchangeRate-API",
-    "https://www.exchangerate-api.com",
-    "Official US dollar rates, updated daily.",
+    "Reserve Bank of Zimbabwe, exchange rates",
+    "https://www.rbz.co.zw/index.php/research/markets/exchange-rates",
+    "The official rate of each working day since the ZiG began in April 2024, read every hour from the Bank's daily rates file. The monthly interest rate and money supply tables come from the Bank too.",
   );
   add(
     "Live",
@@ -1493,18 +1490,6 @@ function renderData(d) {
     "World Bank, neighbours",
     "https://data.worldbank.org/",
     "The same World Development Indicators for South Africa, Zambia, Botswana and Mozambique, read live.",
-  );
-  add(
-    "Not yet",
-    "Daily exchange-rate history",
-    null,
-    "Open sources publish today's official ZiG rate but no reliable daily archive of past ZWL or ZWG rates. The World Bank's yearly averages, shown above, go back to 1960. We're starting our own daily record so a fuller history builds from now.",
-  );
-  add(
-    "Not yet",
-    "Reserve Bank of Zimbabwe",
-    "https://www.rbz.co.zw/",
-    "Publishes the official interbank rate on its website but not in a form this page can read reliably.",
   );
   add(
     "Not yet",
@@ -2058,7 +2043,7 @@ $id("evToggle").addEventListener("change", (e) => {
 if (PARAMS.get("embed")) document.documentElement.classList.add("embed");
 
 /* ── Load ─────────────────────────────────────────────────── */
-fetch("/api/data?v=8")
+fetch("/api/data?v=9")
   .then((r) => {
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();

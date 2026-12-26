@@ -23,7 +23,8 @@ Zimbabwe's economy from several open sources side by side, served from one Cloud
   poverty) on the Nyuchi Maps basemap, with live weather pins and links to each province's guide page.
   Browsers without WebGL get the province table instead.
 - **Weather now:** current conditions in each provincial capital from mukoko weather.
-- **Exchange rates:** official USD to ZWG, ZAR and CNY, and the World Bank's yearly official rate back to 1960.
+- **Exchange rates:** the Reserve Bank's official rate for the ZiG and seven other currencies, the ZiG month by month
+  since April 2024, and the World Bank's yearly official rate back to 1960.
 - **Other perspectives:** ZIMSTAT's monthly CPI and AidData's figures on Chinese development finance.
 - **Sources and methods:** what is live, what is dated, and what was checked but isn't shown yet.
 
@@ -33,7 +34,7 @@ Zimbabwe's economy from several open sources side by side, served from one Cloud
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------ |
 | World Bank Open Data API                                        | live, keyless                                                                                                    | cached 6 h         |
 | IMF DataMapper (WEO)                                            | live, keyless                                                                                                    | cached 6 h         |
-| ExchangeRate-API open endpoint                                  | live, keyless; keep the footer attribution                                                                       | cached 6 h         |
+| Reserve Bank of Zimbabwe daily rates                            | the data API (`DATA` binding), which reads the Bank's daily file every hour                                      | cached 6 h         |
 | mukoko weather (`mukoko-weather-api`)                           | **service binding** `WEATHER`, public `/v1/weather` route                                                        | cached 15 min      |
 | Nyuchi Maps (`nyuchi-maps`)                                     | **service binding** `MAPS`, proxied at `/maps/v1/*`                                                              | cached 1 to 7 days |
 | geoBoundaries ZWE ADM1                                          | fetched and simplified in the Worker                                                                             | cached 7 days      |
@@ -41,17 +42,18 @@ Zimbabwe's economy from several open sources side by side, served from one Cloud
 | AidData GCDF v3.0                                               | entered by hand in `src/datasets.js`                                                                             | 2000 to 2023       |
 
 Checked but not shown: FAOSTAT (service down when built),
-Reserve Bank of Zimbabwe (no machine-readable rate), AfDB / SADC / UNECA (no confirmed open endpoint).
+AfDB / SADC / UNECA (no confirmed open endpoint).
 
 ## Routes
 
-| Path             | Returns                                                                |
-| ---------------- | ---------------------------------------------------------------------- |
-| `/`, `/<topic>`  | The pages, one per entry in `src/pages.js`                             |
-| `/api/data`      | Comparison series, exchange rates and dated datasets (JSON, CORS open) |
-| `/api/weather`   | Weather in the ten provincial capitals (JSON)                          |
-| `/api/provinces` | Province outlines with population and poverty figures (GeoJSON)        |
-| `/maps/v1/...`   | Nyuchi Maps styles, TileJSON, tiles, fonts and sprites                 |
+| Path             | Returns                                                                     |
+| ---------------- | --------------------------------------------------------------------------- |
+| `/`, `/<topic>`  | The pages, one per entry in `src/pages.js`                                  |
+| `/data/<id>.csv` | One series' full history, only where its publisher allows it (`OPEN_FILES`) |
+| `/api/data`      | Comparison series, exchange rates and dated datasets (JSON, CORS open)      |
+| `/api/weather`   | Weather in the ten provincial capitals (JSON)                               |
+| `/api/provinces` | Province outlines with population and poverty figures (GeoJSON)             |
+| `/maps/v1/...`   | Nyuchi Maps styles, TileJSON, tiles, fonts and sprites                      |
 
 Embed one chart with `/?embed=<chart id>&from=<year>` (the Embed button writes the iframe code).
 
@@ -63,17 +65,27 @@ in the background, so a slow source never holds up a page load. The cache key ca
 ## How the pages are built
 
 Astro builds one page per topic from `site/` into `dist/`, and the Worker serves them. Before it answers, the
-Worker writes in what changes: the structured data and the opening line with the cached figures
-(`fillPage` in `src/render.js`).
+Worker writes in what changes (`fillPage` in `src/render.js`), so the page reads whole without JavaScript, for people,
+search engines and AI tools alike:
 
-| Where                         | What                                                                          |
-| ----------------------------- | ----------------------------------------------------------------------------- |
-| `src/pages.js`                | The topics: address, name, icon, sections, description and guide links        |
-| `site/nav.js`                 | The header's sections, the phone menu, the guide links and the footer's links |
-| `site/components/Frame.astro` | The frame around every page                                                   |
-| `site/content.html`           | The sections a page can show                                                  |
-| `site/scripts/page.js`        | Fetches the figures and draws the charts, tables and map                      |
-| `site/styles/page.css`        | Styles for the content only                                                   |
+- the sentences that answer the page's question, which also become its description in search results,
+- a table of its latest figures, each with its date, source and, where the publisher allows it, a CSV file,
+- the `Dataset` descriptions (schema.org).
+
+They come from the data API through the `DATA` binding, a small set per page kept for an hour, and are put into words in
+`src/figures.js`. Two rules hold there: every figure carries the date it covers, and a forecast is never given as a figure
+that has happened. `PUBLISHERS` in the same file records what each publisher's terms allow; only the World Bank's and the
+US Geological Survey's figures are offered as files. `tests/economy-figures.test.js` at the repo root covers all of it.
+
+| Where                         | What                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| `src/figures.js`              | Each page's sentences, table and dataset descriptions, and the publishers' terms |
+| `src/pages.js`                | The topics: address, name, icon, sections, description and guide links           |
+| `site/nav.js`                 | The header's sections, the phone menu, the guide links and the footer's links    |
+| `site/components/Frame.astro` | The frame around every page                                                      |
+| `site/content.html`           | The sections a page can show                                                     |
+| `site/scripts/page.js`        | Fetches the figures and draws the charts, tables and map                         |
+| `site/styles/page.css`        | Styles for the content only                                                      |
 
 ## Design
 

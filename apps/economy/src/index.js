@@ -1,19 +1,22 @@
 // Zimbabwe economy dashboard on a Cloudflare Worker.
 //   GET / and /<topic>      the pages Astro built from site/ (Mzizi app shell, nyuchi brand)
+//   GET /data/<series>.csv  one open series' full history (World Bank, US Geological Survey)
 //   GET /api/data           comparison series (World Bank, IMF, ZIMSTAT) back to 1960, neighbours,
 //                           exchange rates, dated datasets, turning points, ZIMSTAT release check
 //   GET /api/weather        current weather in the ten provincial capitals (mukoko weather, service binding)
 //   GET /api/provinces      province outlines with population and poverty figures (GeoJSON)
 //   GET /maps/v1/...        Nyuchi Maps basemap (styles, tiles, fonts, sprites) through a service binding
 import { getCookie } from "@bundu/server/cookies";
-import { pageFor, fillPage, sitemap, ROBOTS, llms } from "./render.js";
+import { csvPath, loadFigures } from "./figures.js";
 import {
-  loadCharts,
-  loadFx,
-  loadRegion,
-  checkZimstat,
-  SOURCES,
-} from "./sources.js";
+  pageFor,
+  fillPage,
+  sitemap,
+  ROBOTS,
+  llms,
+  SHARE_IMAGE,
+} from "./render.js";
+import { loadCharts, loadRegion, checkZimstat, SOURCES } from "./sources.js";
 import { loadWeather } from "./weather.js";
 import {
   ZIMSTAT_CPI,
@@ -34,7 +37,7 @@ const reason = (err) =>
 const DATA_SECONDS = 6 * 60 * 60;
 const WEATHER_SECONDS = 15 * 60;
 const MAPS_ORIGIN = "https://maps.nyuchi.com";
-const CACHE_VERSION = "8";
+const CACHE_VERSION = "9";
 // AppShell saves the sidebar choice here (its `persist` prop in site/components/Frame.astro).
 const SIDEBAR_COOKIE = "zim_economy_sidebar";
 
@@ -60,7 +63,14 @@ function json(body, maxAge, status = 200) {
 // never holds up a page load.
 const KEEP_SECONDS = 7 * 24 * 60 * 60;
 const PARTIAL_SECONDS = 5 * 60;
-async function cached(request, ctx, path, build, freshSeconds) {
+async function cached(
+  request,
+  ctx,
+  path,
+  build,
+  freshSeconds,
+  keepSeconds = KEEP_SECONDS,
+) {
   const cache = caches.default;
   // Version the cache key so a new deploy never serves an older shape of the answer.
   const key = new Request(
@@ -70,7 +80,7 @@ async function cached(request, ctx, path, build, freshSeconds) {
   // missing part is asked for again soon without every page view rebuilding the whole answer.
   const store = (res, complete) => {
     const copy = new Response(res.clone().body, res);
-    copy.headers.set("cache-control", `public, max-age=${KEEP_SECONDS}`);
+    copy.headers.set("cache-control", `public, max-age=${keepSeconds}`);
     copy.headers.set(
       "x-fresh-until",
       String(Date.now() + (complete ? freshSeconds : PARTIAL_SECONDS) * 1000),
@@ -198,18 +208,81 @@ async function loadTopics(env) {
   return Object.fromEntries(TOPICS.map((t, i) => [t, all[i]]));
 }
 
-// The figures as last cached, without fetching anything: pages use them for a short written
-// summary when they are there, and render without one when they aren't.
-async function peekData(request) {
+// The Reserve Bank's newest official rates per US dollar, from the data API's daily record.
+async function loadFx(env) {
+  if (!env.DATA) return { ok: false, error: "Data API not bound" };
   try {
-    const key = new Request(
-      new URL("/api/data?v=" + CACHE_VERSION, request.url).toString(),
+    const r = await env.DATA.fetch(
+      "https://api.travel-info.co.zw/v1/rates/latest",
     );
-    const hit = await caches.default.match(key);
-    return hit ? await hit.json() : null;
-  } catch {
-    return null;
+    if (!r.ok) throw new Error(`Data API answered ${r.status}`);
+    const rows = (await r.json()).data.filter((x) => x.source === "rbz");
+    const zig = rows.find((x) => x.currency === "ZWG");
+    if (!zig) throw new Error("No ZiG rate held");
+    return {
+      ok: true,
+      date: zig.date,
+      source: "Reserve Bank of Zimbabwe",
+      url: zig.source_url,
+      perUsd: Object.fromEntries(rows.map((x) => [x.currency, x.per_usd])),
+    };
+  } catch (err) {
+    return { ok: false, error: reason(err) };
   }
+}
+
+// The figures a page is written with. They are kept for a day at most: once they are an hour old
+// the next visit still gets them at once and a new copy is read behind it. The first visit in a
+// place with no copy waits for the database, but never longer than FIGURES_WAIT_MS; after that the
+// page goes out without them and the copy is ready for the next one.
+const FIGURES_SECONDS = 60 * 60;
+const FIGURES_KEEP_SECONDS = 24 * 60 * 60;
+const FIGURES_WAIT_MS = 4000;
+async function pageFigures(request, env, ctx, slug) {
+  const got = cached(
+    request,
+    ctx,
+    `/_figures/${slug || "index"}`,
+    async () => {
+      const figures = await loadFigures(env, slug, loadWeather);
+      return {
+        res: json(figures, FIGURES_SECONDS),
+        complete: figures.complete,
+      };
+    },
+    slug === "weather" ? WEATHER_SECONDS : FIGURES_SECONDS,
+    FIGURES_KEEP_SECONDS,
+  )
+    .then((res) => res.json())
+    .catch((err) => {
+      console.error(`Figures for /${slug} couldn't be read`, err);
+      return null;
+    });
+  ctx.waitUntil(got);
+  let timer;
+  const late = new Promise((done) => {
+    timer = setTimeout(() => done(null), FIGURES_WAIT_MS);
+  });
+  return Promise.race([got, late]).finally(() => clearTimeout(timer));
+}
+
+// One open series as a CSV file, straight from the data API. Only the series in OPEN_FILES have
+// one: their publishers let anyone pass them on.
+async function openCsv(id, env, origin) {
+  const path = csvPath(id);
+  if (!path || !env.DATA) return new Response("Not found", { status: 404 });
+  const r = await env.DATA.fetch("https://api.travel-info.co.zw" + path);
+  if (!r.ok)
+    return new Response("This file isn't available just now", { status: 503 });
+  return new Response(r.body, {
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="zimbabwe-${id}.csv"`,
+      "cache-control": "public, max-age=3600",
+      "access-control-allow-origin": "*",
+      link: `<${origin}/sources>; rel="describedby"`,
+    },
+  });
 }
 
 async function apiData(request, env, ctx) {
@@ -221,7 +294,7 @@ async function apiData(request, env, ctx) {
       const [charts, fx, region, zimstatWatch, trade, topics] =
         await Promise.all([
           loadCharts(),
-          loadFx(),
+          loadFx(env),
           loadRegion(),
           checkZimstat({
             cpiKey: ZIMSTAT_CPI.monthKey,
@@ -393,14 +466,25 @@ export default {
     if (url.pathname === "/robots.txt")
       return text(ROBOTS, "text/plain; charset=utf-8", 86400);
     if (url.pathname === "/llms.txt")
-      return text(llms(), "text/plain; charset=utf-8", 86400);
-    if (url.pathname === "/sitemap.xml") {
-      const d = await peekData(request);
       return text(
-        sitemap((d && d.fetchedAt) || new Date().toISOString()),
+        llms(await pageFigures(request, env, ctx, "")),
+        "text/plain; charset=utf-8",
+      );
+    if (url.pathname === "/sitemap.xml") {
+      const f = await pageFigures(request, env, ctx, "");
+      const zig = f && (f.rates || []).find((r) => r.currency === "ZWG");
+      return text(
+        sitemap(zig ? { "": zig.date, "exchange-rates": zig.date } : {}),
         "application/xml; charset=utf-8",
       );
     }
+    const file = /^\/data\/(\w+)\.csv$/.exec(url.pathname);
+    if (file) return openCsv(file[1], env, url.origin);
+    if (url.pathname === SHARE_IMAGE)
+      return withCache(
+        await env.ASSETS.fetch(new URL(SHARE_IMAGE, url.origin).toString()),
+        86400,
+      );
     if (url.pathname !== "/" && url.pathname.endsWith("/"))
       return Response.redirect(
         url.origin + url.pathname.replace(/\/+$/, "") + url.search,
@@ -410,18 +494,18 @@ export default {
       return Response.redirect(url.origin + "/" + url.search, 301);
     const page = pageFor(url.pathname);
     if (page) {
-      const [built, data] = await Promise.all([
+      const [built, figures] = await Promise.all([
         env.ASSETS.fetch(
           new URL(`/${page.slug || "index"}.html`, url.origin).toString(),
         ),
-        peekData(request),
+        pageFigures(request, env, ctx, page.slug),
       ]);
       if (!built.ok) return new Response("Page not built", { status: 500 });
       const collapsed =
         getCookie(request.headers.get("cookie"), SIDEBAR_COOKIE) ===
         "collapsed";
       return new Response(
-        fillPage(await built.text(), page, data, { collapsed }),
+        fillPage(await built.text(), page, figures, { collapsed }),
         {
           headers: {
             "content-type": "text/html; charset=utf-8",

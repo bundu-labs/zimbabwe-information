@@ -1,15 +1,15 @@
 ---
 /**
  * Every page of the site, one per entry in src/pages.js. The page keeps its own sections of
- * content.html, inside the shared frame. The Worker fills the two "live" markers when the page is
- * asked for (fillPage in src/render.js).
+ * content.html, inside the shared frame. The Worker fills the "live" markers when the page is asked
+ * for (fillPage in src/render.js).
  */
 import Icon from "@bundu/ui/Icon.astro";
 import Frame from "../components/Frame.astro";
 import content from "../content.html?raw";
 import { GUIDE_ORIGIN } from "../nav.js";
 import { PAGES } from "../../src/pages.js";
-import { MARK, urlOf } from "../../src/render.js";
+import { MARK, ORIGIN, SHARE_IMAGE, urlOf } from "../../src/render.js";
 import "../styles/site.css";
 
 export function getStaticPaths() {
@@ -50,16 +50,24 @@ if (home && !html.includes(MARK.summary))
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>{page.title}</title>
-    <meta name="description" content={page.description} />
+    <meta name="description" content={MARK.description} />
     <link rel="canonical" href={urlOf(page)} />
     <meta property="og:site_name" content="Zim Economy" />
     <meta property="og:title" content={page.title} />
-    <meta property="og:description" content={page.description} />
+    <meta property="og:description" content={MARK.description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={urlOf(page)} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ORIGIN + SHARE_IMAGE} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Zim Economy: Zimbabwe's economy in open data"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ORIGIN + SHARE_IMAGE} />
     <meta name="twitter:title" content={page.title} />
-    <meta name="twitter:description" content={page.description} />
+    <meta name="twitter:description" content={MARK.description} />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <Fragment set:html={MARK.jsonLd} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -92,6 +100,7 @@ if (home && !html.includes(MARK.summary))
         </div>
       )}
       <Fragment set:html={html} />
+      <Fragment set:html={MARK.figures} />
       {home && (
         <section id="topics" aria-labelledby="h-topics">
           <div class="sec-head">
