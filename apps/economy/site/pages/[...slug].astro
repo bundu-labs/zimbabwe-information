@@ -1,0 +1,143 @@
+---
+/**
+ * Every page of the site, one per entry in src/pages.js. The page keeps its own sections of
+ * content.html, inside the shared frame. The Worker fills the two "live" markers when the page is
+ * asked for (fillPage in src/render.js).
+ */
+import Icon from "@bundu/ui/Icon.astro";
+import Frame from "../components/Frame.astro";
+import content from "../content.html?raw";
+import { GUIDE_ORIGIN } from "../nav.js";
+import { PAGES } from "../../src/pages.js";
+import { MARK, urlOf } from "../../src/render.js";
+import "../styles/site.css";
+
+export function getStaticPaths() {
+  return PAGES.map((page) => ({
+    params: { slug: page.slug || undefined },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const home = page.slug === "";
+
+const all = [
+  ...content.matchAll(/<section\s+id="([\w-]+)"[\s\S]*?<\/section>/g),
+];
+const body = page.sections.map((id: string) => {
+  const found = all.find((m) => m[1] === id);
+  if (!found)
+    throw new Error(`content.html has no section "${id}" for /${page.slug}`);
+  return found[0];
+});
+// The overview's own heading is in its section; the opening line goes under it.
+const FETCHED = '<p class="meta-line" id="fetched"';
+const html = body.join("\n").replace(FETCHED, () => MARK.summary + FETCHED);
+if (home && !html.includes(MARK.summary))
+  throw new Error("The overview has no place for its opening line");
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-page={page.slug || "overview"}
+  class={!home && page.sections.length === 1 ? "solo" : undefined}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={urlOf(page)} />
+    <meta property="og:site_name" content="Zim Economy" />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={urlOf(page)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={page.title} />
+    <meta name="twitter:description" content={page.description} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <Fragment set:html={MARK.jsonLd} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip">
+      Skip to content
+    </a>
+    <Frame current={`/${page.slug}`}>
+      <div id="embedBox"></div>
+      {!home && (
+        <div class="page-head">
+          <span class="eyebrow">{page.group}</span>
+          <h1 id="h-page">{page.nav}</h1>
+          <p class="lede">{page.description}</p>
+          <Fragment set:html={MARK.summary} />
+          <p class="meta-line" id="fetched" aria-live="polite">
+            Loading live data…
+          </p>
+        </div>
+      )}
+      <Fragment set:html={html} />
+      {home && (
+        <section id="topics" aria-labelledby="h-topics">
+          <div class="sec-head">
+            <h2 id="h-topics">Explore by topic</h2>
+            <p>
+              Each topic has its own page, with charts, the figures behind them
+              and their sources.
+            </p>
+          </div>
+          <div class="grid topics">
+            {PAGES.slice(1).map((p) => (
+              <a class="card topic" href={`/${p.slug}`}>
+                <span class="topic-icon">
+                  <Icon name={p.icon} />
+                </span>
+                <span>
+                  <b>{p.nav}</b>
+                  <small>{p.description}</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      {page.guide?.length > 0 && (
+        <section id="guide" aria-labelledby="h-guide">
+          <div class="sec-head">
+            <h2 id="h-guide">In the travel guide</h2>
+            <p>
+              What these figures mean if you're visiting Zimbabwe, from the
+              Zimbabwe Travel Information guide.
+            </p>
+          </div>
+          <div class="grid topics">
+            {page.guide.map(([name, path]) => (
+              <a class="card topic" href={GUIDE_ORIGIN + path}>
+                <span>
+                  <b>{name}</b>
+                  <small>In the Zimbabwe travel guide</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </Frame>
+    <script src="../scripts/page.js"></script>
+  </body>
+</html>

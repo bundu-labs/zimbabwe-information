@@ -1,0 +1,151 @@
+---
+/**
+ * The frame every page of the site sits in: Mzizi's app shell from @bundu/ui, with its header,
+ * sidebar, search panel, footer and phone menu. Nothing here is drawn by hand except the site's
+ * own mark; the menus are data in site/nav.js.
+ */
+import AppShell from "@bundu/ui/app/AppShell.astro";
+import BottomNav from "@bundu/ui/app/BottomNav.astro";
+import CommandPalette from "@bundu/ui/app/CommandPalette.astro";
+import Header from "@bundu/ui/app/Header.astro";
+import QuickSearch from "@bundu/ui/app/QuickSearch.astro";
+import SideNav from "@bundu/ui/app/SideNav.astro";
+import Mark from "./Mark.astro";
+import OwnMark from "./OwnMark.astro";
+import ViewPanel from "./ViewPanel.astro";
+import {
+  footerLinks,
+  guideGroup,
+  GUIDE_ORIGIN,
+  pageGroups,
+  phoneMenu,
+  sections,
+} from "../nav.js";
+
+interface Props {
+  /** The page's own address, such as "/growth". */
+  current: string;
+}
+const { current } = Astro.props;
+const groups = [...pageGroups, guideGroup];
+const link = "underline underline-offset-4 hover:text-foreground";
+---
+
+<AppShell
+  navLabel="Menu"
+  accent="gold"
+  persist="zim_economy_sidebar"
+  footerLinks={footerLinks}
+>
+  <a
+    slot="workspace"
+    href="/"
+    data-slot="workspace-switcher"
+    aria-label="Zim Economy, Zimbabwe Travel Information, home"
+    class="flex min-h-14 w-full min-w-0 items-center gap-2.5 rounded-sm text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  >
+    <Mark size={33} />
+    <span class="flex min-w-0 flex-1 flex-col" data-ws-name>
+      <span class="truncate font-serif text-body font-semibold tracking-tight">
+        Zim Economy
+      </span>
+      <span class="truncate text-caption text-muted-foreground">
+        Zimbabwe Travel Info
+      </span>
+    </span>
+  </a>
+  <QuickSearch slot="search" target="search" label="Search" />
+  <SideNav slot="nav" groups={groups} current={current} label="Topics" />
+
+  <OwnMark slot="header">
+    <Mark slot="mark" />
+    <Header
+      appName="Zim Economy"
+      navLabel="Menu"
+      sections={sections}
+      sectionsLabel="Most opened topics"
+      current={current}
+      icons={{
+        search: { popovertarget: "search", label: "Search topics" },
+        action: {
+          icon: "compass",
+          label: "Zimbabwe travel guide",
+          href: `${GUIDE_ORIGIN}/introduction`,
+        },
+        profile: {
+          popovertarget: "your-view",
+          label: "Your view: years shown",
+        },
+      }}
+    />
+  </OwnMark>
+
+  <div class="page">
+    <slot />
+  </div>
+
+  <div slot="footer" class="grid w-full gap-2 text-center">
+    <p>
+      Data:
+      <a class={link} href="https://data.worldbank.org/country/zimbabwe">
+        World Bank Open Data
+      </a>{" "}
+      (CC BY 4.0),
+      <a
+        class={link}
+        href="https://www.imf.org/external/datamapper/profile/ZWE"
+      >
+        IMF DataMapper
+      </a>
+      ,
+      <a class={link} href="https://www.zimstat.co.zw">
+        ZIMSTAT
+      </a>
+      ,
+      <a class={link} href="https://www.exchangerate-api.com">
+        Rates By Exchange Rate API
+      </a>
+      ,
+      <a class={link} href="https://weather.mukoko.com">
+        Mukoko Weather
+      </a>
+      , models via
+      <a class={link} href="https://open-meteo.com/">
+        Open-Meteo.com
+      </a>{" "}
+      (CC BY 4.0).
+    </p>
+    <p>
+      Maps:
+      <a class={link} href="https://maps.nyuchi.com">
+        Nyuchi Maps
+      </a>
+      ,
+      <a class={link} href="https://www.openstreetmap.org/copyright">
+        © OpenStreetMap contributors
+      </a>
+      ,
+      <a class={link} href="https://www.geoboundaries.org">
+        geoBoundaries
+      </a>{" "}
+      province outlines.
+    </p>
+    <p>
+      Every part of this site works with a keyboard alone, and the arrow keys
+      step through a chart's years. Part of the Bundu ecosystem. Built by
+      <span class="font-serif font-semibold text-foreground">Nyuchi</span> Web
+      Services on the Mzizi design system.
+    </p>
+  </div>
+
+  <Fragment slot="overlay">
+    <CommandPalette
+      id="search"
+      groups={groups}
+      label="Search topics"
+      placeholder="Search topics and guide pages"
+    />
+    <ViewPanel id="your-view" />
+    <BottomNav items={phoneMenu} label="Main menu" current={current} />
+  </Fragment>
+</AppShell>

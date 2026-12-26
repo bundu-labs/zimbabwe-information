@@ -1,0 +1,54 @@
+/* Mzizi's tokens, base and shell from @bundu/ui, in the Nyuchi brand (gold), then this site's own
+   content styles. Tailwind reads classes only from the kit parts the frame uses and from this
+   site's components, so nothing it writes can collide with a class in the page content. */
+@import "tailwindcss" source(none);
+@import "@bundu/ui/styles/theme.css";
+@import "@bundu/ui/styles/globals.css";
+@import "@bundu/ui/styles/color-scheme.css";
+@import "@bundu/ui/styles/brand-nyuchi.css";
+@import "./page.css";
+
+@source "../components";
+@source "../../node_modules/@bundu/ui/src/{app/{AppShell,Header,SideNav,BottomNav,QuickSearch,CommandPalette,BrandMark},Icon,MineralStrip,NativeSelect}.astro";
+@source "../../../../node_modules/@bundu/ui/src/{app/{AppShell,Header,SideNav,BottomNav,QuickSearch,CommandPalette,BrandMark},Icon,MineralStrip,NativeSelect}.astro";
+
+/* The skip link: off the page until a keyboard reaches it. */
+.skip {
+  position: absolute;
+  left: 17px;
+  top: -80px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-floor);
+  padding-inline: var(--space-control-x);
+  border-radius: 9999px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* A long name in SideNav widens its whole column past the sidebar, because its grids have no
+   column of their own. TODO(mzizi): drop this once SideNav.astro sets one. */
+[data-slot="side-nav"],
+[data-slot="side-nav"] :is([data-slot="nav-group"], ul) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* NativeSelect's edge is the colour of a white card, so on this panel it needs one that shows. */
+[data-slot="view-panel"] select {
+  border-color: var(--border-strong);
+}
+
+/* The Intercom button is added to the page by Cloudflare Zaraz and sits in the corner where the
+   phone menu is, so while that menu shows, the button stands above it. */
+@media (max-width: 63.99rem) {
+  .intercom-lightweight-app-launcher,
+  .intercom-launcher-frame,
+  .intercom-launcher {
+    bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

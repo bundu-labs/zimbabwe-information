@@ -1,0 +1,16 @@
+---
+/** The Zimbabwe Travel Information mark, beside a name that already says whose it is. */
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<img
+  src="/favicon.svg"
+  alt=""
+  width={size}
+  height={size}
+  class="block shrink-0"
+  data-slot="site-mark"
+/>

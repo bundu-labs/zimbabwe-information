@@ -5,8 +5,18 @@ workers_dev = true
 
 routes = [{ pattern = "economy.travel-info.co.zw", custom_domain = true }]
 
-# The page is a plain HTML file imported as text.
-rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+# Astro builds the pages from site/ into dist/ before every deploy, dry run and dev session.
+[build]
+command = "npm run build"
+watch_dir = ["site", "src"]
+
+# The Worker answers every address itself and fills in the live parts of a page. Only the built
+# styles and scripts, whose names change with their content, are served straight from the assets.
+[assets]
+directory = "dist"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = ["/*", "!/_astro/*"]
 
 # Nyuchi Maps (basemap styles, tiles, fonts, sprites), reached Worker to Worker.
 [[services]]
