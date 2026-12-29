@@ -156,7 +156,7 @@ export const ExpertDirectory = ({
   const box =
     "not-prose rounded-xl border border-gray-200 dark:border-gray-700 p-6";
   const inputClass =
-    "px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600";
+    "px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-primary";
   const applyLink = (text) => (
     <a
       href={APPLY_URL}
@@ -309,7 +309,7 @@ export const ExpertDirectory = ({
                     {e.name}
                   </h3>
                   <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary dark:bg-primary-light/10 dark:text-primary-light">
                       {labelFor(e.category)}
                     </span>
                     {e.location ? (
@@ -335,7 +335,7 @@ export const ExpertDirectory = ({
                     aria-expanded={open}
                     aria-controls={detailsId}
                     onClick={() => setOpenId(open ? null : e.id)}
-                    className="mt-3 text-sm font-medium underline hover:no-underline text-emerald-800 dark:text-emerald-300"
+                    className="mt-3 text-sm font-medium underline hover:no-underline text-primary dark:text-primary-light"
                   >
                     {open ? "Show less" : "More about " + e.name}
                   </button>

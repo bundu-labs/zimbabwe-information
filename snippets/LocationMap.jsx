@@ -92,7 +92,7 @@ export const LocationMap = ({
           href={fullMapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary-600 hover:text-primary-700 dark:text-primary-400 hover:underline"
+          className="text-primary dark:text-primary-light hover:underline"
         >
           View larger map →
         </a>

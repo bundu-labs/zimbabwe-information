@@ -393,7 +393,7 @@ export const TravelDirectory = ({
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-3 text-sm font-medium text-primary underline hover:no-underline"
+              className="mt-3 text-sm font-medium text-primary dark:text-primary-light underline hover:no-underline"
             >
               Clear filters
             </button>
@@ -413,7 +413,7 @@ export const TravelDirectory = ({
             </p>
             <a
               href={kweliListUrl}
-              className="inline-flex mt-5 px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-medium hover:opacity-90"
+              className="inline-flex mt-5 px-5 py-2.5 rounded-lg bg-primary text-white dark:bg-primary-light dark:text-black/75 text-sm font-medium hover:opacity-90"
             >
               Get listed on Kweli
             </a>
@@ -475,7 +475,7 @@ export const TravelDirectory = ({
                           href={badgeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary no-underline hover:underline"
+                          className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary dark:bg-primary-light/10 dark:text-primary-light no-underline hover:underline"
                         >
                           {badge}
                           <span className="sr-only">
@@ -484,7 +484,7 @@ export const TravelDirectory = ({
                           </span>
                         </a>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary dark:bg-primary-light/10 dark:text-primary-light">
                           {badge}
                         </span>
                       )}
@@ -511,7 +511,7 @@ export const TravelDirectory = ({
                   aria-expanded={isOpen}
                   aria-controls={detailId}
                   onClick={() => setOpenId(isOpen ? null : key)}
-                  className="mt-3 text-sm font-medium text-primary underline hover:no-underline"
+                  className="mt-3 text-sm font-medium text-primary dark:text-primary-light underline hover:no-underline"
                 >
                   {isOpen ? "Hide details" : "Details"}
                   <span className="sr-only"> for {b.name}</span>
@@ -526,7 +526,7 @@ export const TravelDirectory = ({
                         Phone:{" "}
                         <a
                           href={`tel:${b.telephone}`}
-                          className="text-primary underline"
+                          className="text-primary dark:text-primary-light underline"
                         >
                           {b.telephone}
                         </a>
@@ -537,7 +537,7 @@ export const TravelDirectory = ({
                         Email:{" "}
                         <a
                           href={`mailto:${b.email}`}
-                          className="text-primary underline"
+                          className="text-primary dark:text-primary-light underline"
                         >
                           {b.email}
                         </a>
@@ -549,7 +549,7 @@ export const TravelDirectory = ({
                           href={website}
                           target="_blank"
                           rel="noopener noreferrer nofollow"
-                          className="text-primary underline"
+                          className="text-primary dark:text-primary-light underline"
                         >
                           Website
                           <span className="sr-only"> (opens in a new tab)</span>
@@ -575,7 +575,7 @@ export const TravelDirectory = ({
                   Is this your business?{" "}
                   <a
                     href={kweliManageUrl(b)}
-                    className="font-medium text-primary underline hover:no-underline"
+                    className="font-medium text-primary dark:text-primary-light underline hover:no-underline"
                   >
                     Claim or manage it on Kweli
                     <span className="sr-only"> ({b.name})</span>
@@ -609,7 +609,7 @@ export const TravelDirectory = ({
           </p>
           <a
             href={kweliListUrl}
-            className="inline-flex justify-center px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium whitespace-nowrap hover:opacity-90"
+            className="inline-flex justify-center px-4 py-2 rounded-lg bg-primary text-white dark:bg-primary-light dark:text-black/75 text-sm font-medium whitespace-nowrap hover:opacity-90"
           >
             Get listed on Kweli
           </a>

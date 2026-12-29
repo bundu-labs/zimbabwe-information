@@ -66,6 +66,9 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Install (the pages are built with Astro and @bundu/ui)
+        run: npm ci
+        working-directory: .
       - run: npm run check
-      - name: Bundle with wrangler (no deploy)
-        run: npx --yes wrangler@4 deploy --dry-run --outdir dist
+      - name: Build the pages and bundle with wrangler (no deploy)
+        run: npx wrangler deploy --dry-run --outdir /tmp/economy-bundle

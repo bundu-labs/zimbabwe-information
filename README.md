@@ -5,8 +5,8 @@
 
 [![Lint](https://github.com/bundu-labs/zimbabwe-information/actions/workflows/lint.yml/badge.svg)](https://github.com/bundu-labs/zimbabwe-information/actions/workflows/lint.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-![Mintlify](https://img.shields.io/badge/Mintlify-docs-0D9373?style=flat-square)
-![Pages](https://img.shields.io/badge/pages-129_MDX-0D9373?style=flat-square)
+![Mintlify](https://img.shields.io/badge/Mintlify-docs-004D40?style=flat-square)
+![Pages](https://img.shields.io/badge/pages-129_MDX-004D40?style=flat-square)
 
 **Version:** 1.0.0 | **Live:** [travel-info.co.zw](https://travel-info.co.zw) | **Deploys via:** the Mintlify GitHub App on push to `main`
 
@@ -75,6 +75,7 @@ applications through the Nyuchi API.
 | `wildlife/`, `heritage/`, `historic/`, `scenic/`, `geological/`, `rock-art/` | Thematic collections                                    |
 | `directory/`, `experts/`, `resources/`, `get-involved/`, `business/`         | Operators, contributors and commercial pages            |
 | `snippets/`, `images/`, `logo/`, `style.css`, `fonts.json`                   | Shared components and site chrome                       |
+| `mzizi.css`, `mzizi-menu.js`                                                 | Mzizi's look and phone menu, on top of Mintlify's pages |
 | `apps/`                                                                      | Workspace root for the sibling platform apps            |
 
 ## Local development

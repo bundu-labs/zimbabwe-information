@@ -418,19 +418,3 @@ export async function checkZimstat(shown) {
     };
   return out;
 }
-
-export async function loadFx() {
-  try {
-    const d = await getJson("https://open.er-api.com/v6/latest/USD");
-    if (d.result !== "success") throw new Error("Rate source returned no data");
-    return {
-      ok: true,
-      updated: new Date(d.time_last_update_unix * 1000).toISOString(),
-      zwg: d.rates.ZWG ?? null,
-      zar: d.rates.ZAR ?? null,
-      cny: d.rates.CNY ?? null,
-    };
-  } catch (err) {
-    return { ok: false, error: reason(err) };
-  }
-}

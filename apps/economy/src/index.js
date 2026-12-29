@@ -1,19 +1,22 @@
 // Zimbabwe economy dashboard on a Cloudflare Worker.
-//   GET /                   the dashboard page (Mzizi app shell, nyuchi brand)
+//   GET / and /<topic>      the pages Astro built from site/ (Mzizi app shell, nyuchi brand)
+//   GET /data/<series>.csv  one open series' full history (World Bank, US Geological Survey)
 //   GET /api/data           comparison series (World Bank, IMF, ZIMSTAT) back to 1960, neighbours,
 //                           exchange rates, dated datasets, turning points, ZIMSTAT release check
 //   GET /api/weather        current weather in the ten provincial capitals (mukoko weather, service binding)
 //   GET /api/provinces      province outlines with population and poverty figures (GeoJSON)
 //   GET /maps/v1/...        Nyuchi Maps basemap (styles, tiles, fonts, sprites) through a service binding
-import PAGE from "./page.html";
-import { pageFor, renderPage, sitemap, ROBOTS, llms } from "./render.js";
+import { getCookie } from "@bundu/server/cookies";
+import { csvPath, loadFigures } from "./figures.js";
 import {
-  loadCharts,
-  loadFx,
-  loadRegion,
-  checkZimstat,
-  SOURCES,
-} from "./sources.js";
+  pageFor,
+  fillPage,
+  sitemap,
+  ROBOTS,
+  llms,
+  SHARE_IMAGE,
+} from "./render.js";
+import { loadCharts, loadRegion, checkZimstat, SOURCES } from "./sources.js";
 import { loadWeather } from "./weather.js";
 import {
   ZIMSTAT_CPI,
@@ -34,10 +37,15 @@ const reason = (err) =>
 const DATA_SECONDS = 6 * 60 * 60;
 const WEATHER_SECONDS = 15 * 60;
 const MAPS_ORIGIN = "https://maps.nyuchi.com";
-const CACHE_VERSION = "8";
-// The Zimbabwe Travel Information mark (favicon.svg at the repo root), served as the icon.
-const FAVICON =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 375"><path fill="#07c983" d="M 245.238281 209.191406 L 250.949219 201.738281 C 257.246094 193.527344 312.429688 120.515625 312.429688 85.941406 C 312.429688 48.890625 282.289062 18.75 245.238281 18.75 C 208.1875 18.75 178.046875 48.890625 178.046875 85.941406 C 178.046875 120.515625 233.234375 193.527344 239.527344 201.738281 Z M 245.238281 33.148438 C 274.347656 33.148438 298.03125 56.832031 298.03125 85.941406 C 298.03125 108.539062 263.96875 159.742188 245.238281 185.332031 C 226.507812 159.742188 192.445312 108.539062 192.445312 85.941406 C 192.445312 56.832031 216.128906 33.148438 245.238281 33.148438 Z M 245.238281 33.148438 " fill-opacity="1" fill-rule="nonzero"/><path fill="#07c983" d="M 269.582031 85.941406 C 269.582031 72.523438 258.664062 61.605469 245.242188 61.605469 C 231.824219 61.605469 220.898438 72.523438 220.898438 85.941406 C 220.898438 99.359375 231.820312 110.28125 245.238281 110.28125 C 258.65625 110.28125 269.582031 99.359375 269.582031 85.941406 Z M 235.296875 85.941406 C 235.296875 80.460938 239.757812 76.003906 245.238281 76.003906 C 250.71875 76.003906 255.179688 80.460938 255.179688 85.941406 C 255.179688 91.421875 250.71875 95.882812 245.238281 95.882812 C 239.757812 95.882812 235.296875 91.421875 235.296875 85.941406 Z M 235.296875 85.941406 " fill-opacity="1" fill-rule="nonzero"/><path fill="#07c983" d="M 323.011719 119.527344 C 320.71875 116.277344 316.222656 115.5 312.976562 117.800781 C 309.726562 120.09375 308.957031 124.585938 311.25 127.835938 C 327.464844 150.800781 336.035156 177.851562 336.035156 206.0625 C 336.035156 280.9375 275.121094 341.851562 200.242188 341.851562 C 146.292969 341.851562 99.601562 310.222656 77.710938 264.546875 C 77.84375 264.546875 77.972656 264.550781 78.109375 264.550781 C 96.316406 264.550781 117.199219 261.871094 137.503906 257.183594 C 153.800781 253.421875 169.367188 248.4375 183.050781 242.71875 L 174.929688 259.835938 C 173.226562 263.425781 174.757812 267.71875 178.347656 269.421875 C 179.347656 269.898438 180.398438 270.121094 181.429688 270.121094 C 184.121094 270.121094 186.710938 268.601562 187.9375 266.007812 L 205.140625 229.746094 C 206.839844 226.15625 205.3125 221.863281 201.71875 220.15625 C 201.261719 219.941406 200.796875 219.777344 200.320312 219.664062 L 167.589844 194.792969 C 164.421875 192.394531 159.90625 193.003906 157.5 196.171875 C 155.09375 199.335938 155.710938 203.855469 158.878906 206.257812 L 185.015625 226.117188 C 170.496094 232.898438 152.917969 238.839844 134.261719 243.152344 C 109.621094 248.847656 88.128906 250.605469 71.761719 249.957031 C 67.039062 236.179688 64.445312 221.425781 64.445312 206.0625 C 64.445312 145.699219 104.9375 91.992188 162.917969 75.460938 C 166.738281 74.371094 168.957031 70.386719 167.867188 66.5625 C 166.777344 62.738281 162.789062 60.519531 158.96875 61.613281 C 94.839844 79.902344 50.050781 139.304688 50.050781 206.0625 C 50.050781 208.445312 50.121094 210.8125 50.234375 213.164062 C 37.039062 217.917969 30.152344 227.320312 28.183594 230.40625 C 26.082031 233.695312 23.796875 238.550781 24.820312 242.984375 C 27.605469 255.027344 41.828125 261.503906 61.5625 263.683594 C 84.210938 317.980469 137.835938 356.25 200.242188 356.25 C 283.058594 356.25 350.433594 288.875 350.433594 206.0625 C 350.433594 174.855469 340.953125 144.9375 323.011719 119.527344 Z M 39.09375 240.464844 C 39.941406 238.089844 44.042969 232.070312 51.703125 228.21875 C 52.722656 235.109375 54.234375 241.832031 56.164062 248.378906 C 46.589844 246.660156 40.539062 243.808594 39.09375 240.464844 Z M 39.09375 240.464844 " fill-opacity="1" fill-rule="nonzero"/></svg>';
+const CACHE_VERSION = "9";
+// AppShell saves the sidebar choice here (its `persist` prop in site/components/Frame.astro).
+const SIDEBAR_COOKIE = "zim_economy_sidebar";
+
+const withCache = (res, seconds) => {
+  const out = new Response(res.body, res);
+  out.headers.set("cache-control", `public, max-age=${seconds}`);
+  return out;
+};
 
 function json(body, maxAge, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -55,7 +63,14 @@ function json(body, maxAge, status = 200) {
 // never holds up a page load.
 const KEEP_SECONDS = 7 * 24 * 60 * 60;
 const PARTIAL_SECONDS = 5 * 60;
-async function cached(request, ctx, path, build, freshSeconds) {
+async function cached(
+  request,
+  ctx,
+  path,
+  build,
+  freshSeconds,
+  keepSeconds = KEEP_SECONDS,
+) {
   const cache = caches.default;
   // Version the cache key so a new deploy never serves an older shape of the answer.
   const key = new Request(
@@ -65,7 +80,7 @@ async function cached(request, ctx, path, build, freshSeconds) {
   // missing part is asked for again soon without every page view rebuilding the whole answer.
   const store = (res, complete) => {
     const copy = new Response(res.clone().body, res);
-    copy.headers.set("cache-control", `public, max-age=${KEEP_SECONDS}`);
+    copy.headers.set("cache-control", `public, max-age=${keepSeconds}`);
     copy.headers.set(
       "x-fresh-until",
       String(Date.now() + (complete ? freshSeconds : PARTIAL_SECONDS) * 1000),
@@ -193,18 +208,81 @@ async function loadTopics(env) {
   return Object.fromEntries(TOPICS.map((t, i) => [t, all[i]]));
 }
 
-// The figures as last cached, without fetching anything: pages use them for a short written
-// summary when they are there, and render without one when they aren't.
-async function peekData(request) {
+// The Reserve Bank's newest official rates per US dollar, from the data API's daily record.
+async function loadFx(env) {
+  if (!env.DATA) return { ok: false, error: "Data API not bound" };
   try {
-    const key = new Request(
-      new URL("/api/data?v=" + CACHE_VERSION, request.url).toString(),
+    const r = await env.DATA.fetch(
+      "https://api.travel-info.co.zw/v1/rates/latest",
     );
-    const hit = await caches.default.match(key);
-    return hit ? await hit.json() : null;
-  } catch {
-    return null;
+    if (!r.ok) throw new Error(`Data API answered ${r.status}`);
+    const rows = (await r.json()).data.filter((x) => x.source === "rbz");
+    const zig = rows.find((x) => x.currency === "ZWG");
+    if (!zig) throw new Error("No ZiG rate held");
+    return {
+      ok: true,
+      date: zig.date,
+      source: "Reserve Bank of Zimbabwe",
+      url: zig.source_url,
+      perUsd: Object.fromEntries(rows.map((x) => [x.currency, x.per_usd])),
+    };
+  } catch (err) {
+    return { ok: false, error: reason(err) };
   }
+}
+
+// The figures a page is written with. They are kept for a day at most: once they are an hour old
+// the next visit still gets them at once and a new copy is read behind it. The first visit in a
+// place with no copy waits for the database, but never longer than FIGURES_WAIT_MS; after that the
+// page goes out without them and the copy is ready for the next one.
+const FIGURES_SECONDS = 60 * 60;
+const FIGURES_KEEP_SECONDS = 24 * 60 * 60;
+const FIGURES_WAIT_MS = 4000;
+async function pageFigures(request, env, ctx, slug) {
+  const got = cached(
+    request,
+    ctx,
+    `/_figures/${slug || "index"}`,
+    async () => {
+      const figures = await loadFigures(env, slug, loadWeather);
+      return {
+        res: json(figures, FIGURES_SECONDS),
+        complete: figures.complete,
+      };
+    },
+    slug === "weather" ? WEATHER_SECONDS : FIGURES_SECONDS,
+    FIGURES_KEEP_SECONDS,
+  )
+    .then((res) => res.json())
+    .catch((err) => {
+      console.error(`Figures for /${slug} couldn't be read`, err);
+      return null;
+    });
+  ctx.waitUntil(got);
+  let timer;
+  const late = new Promise((done) => {
+    timer = setTimeout(() => done(null), FIGURES_WAIT_MS);
+  });
+  return Promise.race([got, late]).finally(() => clearTimeout(timer));
+}
+
+// One open series as a CSV file, straight from the data API. Only the series in OPEN_FILES have
+// one: their publishers let anyone pass them on.
+async function openCsv(id, env, origin) {
+  const path = csvPath(id);
+  if (!path || !env.DATA) return new Response("Not found", { status: 404 });
+  const r = await env.DATA.fetch("https://api.travel-info.co.zw" + path);
+  if (!r.ok)
+    return new Response("This file isn't available just now", { status: 503 });
+  return new Response(r.body, {
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="zimbabwe-${id}.csv"`,
+      "cache-control": "public, max-age=3600",
+      "access-control-allow-origin": "*",
+      link: `<${origin}/sources>; rel="describedby"`,
+    },
+  });
 }
 
 async function apiData(request, env, ctx) {
@@ -216,7 +294,7 @@ async function apiData(request, env, ctx) {
       const [charts, fx, region, zimstatWatch, trade, topics] =
         await Promise.all([
           loadCharts(),
-          loadFx(),
+          loadFx(env),
           loadRegion(),
           checkZimstat({
             cpiKey: ZIMSTAT_CPI.monthKey,
@@ -374,12 +452,10 @@ export default {
     if (url.pathname === "/api/provinces") return apiProvinces(request, ctx);
     if (url.pathname.startsWith("/maps/")) return maps(request, env, ctx, url);
     if (url.pathname === "/favicon.ico" || url.pathname === "/favicon.svg")
-      return new Response(FAVICON, {
-        headers: {
-          "content-type": "image/svg+xml",
-          "cache-control": "public, max-age=604800",
-        },
-      });
+      return withCache(
+        await env.ASSETS.fetch(new URL("/favicon.svg", url.origin).toString()),
+        604800,
+      );
     const text = (body, type, seconds = 3600) =>
       new Response(body, {
         headers: {
@@ -390,14 +466,25 @@ export default {
     if (url.pathname === "/robots.txt")
       return text(ROBOTS, "text/plain; charset=utf-8", 86400);
     if (url.pathname === "/llms.txt")
-      return text(llms(), "text/plain; charset=utf-8", 86400);
-    if (url.pathname === "/sitemap.xml") {
-      const d = await peekData(request);
       return text(
-        sitemap((d && d.fetchedAt) || new Date().toISOString()),
+        llms(await pageFigures(request, env, ctx, "")),
+        "text/plain; charset=utf-8",
+      );
+    if (url.pathname === "/sitemap.xml") {
+      const f = await pageFigures(request, env, ctx, "");
+      const zig = f && (f.rates || []).find((r) => r.currency === "ZWG");
+      return text(
+        sitemap(zig ? { "": zig.date, "exchange-rates": zig.date } : {}),
         "application/xml; charset=utf-8",
       );
     }
+    const file = /^\/data\/(\w+)\.csv$/.exec(url.pathname);
+    if (file) return openCsv(file[1], env, url.origin);
+    if (url.pathname === SHARE_IMAGE)
+      return withCache(
+        await env.ASSETS.fetch(new URL(SHARE_IMAGE, url.origin).toString()),
+        86400,
+      );
     if (url.pathname !== "/" && url.pathname.endsWith("/"))
       return Response.redirect(
         url.origin + url.pathname.replace(/\/+$/, "") + url.search,
@@ -407,14 +494,28 @@ export default {
       return Response.redirect(url.origin + "/" + url.search, 301);
     const page = pageFor(url.pathname);
     if (page) {
-      return new Response(renderPage(PAGE, page, await peekData(request)), {
-        headers: {
-          "content-type": "text/html; charset=utf-8",
-          "cache-control": "public, max-age=300",
-          "x-content-type-options": "nosniff",
-          "referrer-policy": "strict-origin-when-cross-origin",
+      const [built, figures] = await Promise.all([
+        env.ASSETS.fetch(
+          new URL(`/${page.slug || "index"}.html`, url.origin).toString(),
+        ),
+        pageFigures(request, env, ctx, page.slug),
+      ]);
+      if (!built.ok) return new Response("Page not built", { status: 500 });
+      const collapsed =
+        getCookie(request.headers.get("cookie"), SIDEBAR_COOKIE) ===
+        "collapsed";
+      return new Response(
+        fillPage(await built.text(), page, figures, { collapsed }),
+        {
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=300",
+            vary: "Cookie",
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+          },
         },
-      });
+      );
     }
     return new Response("Not found", { status: 404 });
   },

@@ -13,9 +13,9 @@
   "layout": "topnav",
   "pageWidth": "wide",
   "colors": {
-    "primary": "#0D9373",
-    "light": "#07C983",
-    "dark": "#0D9373"
+    "primary": "#004D40",
+    "light": "#64FFDA",
+    "dark": "#004D40"
   },
   "seo": {
     "metatags": {
@@ -43,8 +43,8 @@
       "ICBM": "-19.015438, 29.154857",
       "apple-mobile-web-app-title": "Zimbabwe Travel",
       "application-name": "Zimbabwe Travel Information",
-      "theme-color": "#0D9373",
-      "msapplication-TileColor": "#0D9373",
+      "theme-color": "#004D40",
+      "msapplication-TileColor": "#004D40",
       "msapplication-TileImage": "https://www.travel-info.co.zw/favicon.svg",
       "article:publisher": "https://www.facebook.com/zimbabwetravelinfo",
       "article:author": "Zimbabwe Travel Information",
@@ -497,9 +497,6 @@
     "ga4": {
       "measurementId": "G-RGN0G4LG3Z"
     },
-    "gtm": {
-      "tagId": "GTM-KKBVH8FV"
-    },
     "amplitude": {
       "apiKey": "6f58b6dab72ea3cc929c1e9d647aed96"
     }
@@ -690,7 +687,10 @@
     "copyright": "© 2026 Zimbabwe Travel Information. Content under CC BY 4.0."
   },
   "background": {
-    "decoration": "grid"
+    "color": {
+      "light": "#F3F3F1",
+      "dark": "#0E0D0C"
+    }
   },
   "appearance": {
     "default": "system"
