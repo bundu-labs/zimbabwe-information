@@ -947,11 +947,11 @@ function internalRequest(request) {
   return new Request(url.toString(), request);
 }
 
-// Who may use the public side. "sites" (the default) answers only pages on travel-info.co.zw and
-// its subdomains, told apart by the browser's Origin or Referer header; everyone else gets a 403.
-// This keeps the API working for Nyuchi's own sites while it is not yet a public product. Set the
-// PUBLIC_ACCESS variable to "open" to open the small public version (open.js) to everyone; nothing
-// else becomes public with it. Other Workers use the Internal binding and are not affected.
+// Who may use the public side. PUBLIC_ACCESS = "open" (set since 1 January 2027) gives everyone the
+// small public version in open.js and nothing else. "sites", the fallback, answers only pages on
+// travel-info.co.zw and its subdomains, told apart by the browser's Origin or Referer header, and
+// everyone else gets a 403; setting it closes the public version again. Other Workers use the
+// Internal binding and are not affected.
 const SITE_DOMAIN = "travel-info.co.zw";
 function siteOrigin(request) {
   const raw = request.headers.get("origin") || request.headers.get("referer");

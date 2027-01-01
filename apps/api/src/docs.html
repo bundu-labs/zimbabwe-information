@@ -134,6 +134,16 @@
       tr:first-child > * {
         border-top: 0;
       }
+      /* On a phone each address takes a full line, with what it does under it. */
+      @media (max-width: 600px) {
+        .stack :is(th, td) {
+          display: block;
+        }
+        .stack td {
+          border-top: 0;
+          padding-top: 0;
+        }
+      }
       footer {
         margin-top: 48px;
         color: var(--muted);
@@ -187,7 +197,7 @@
       </p>
 
       <h2>The four addresses</h2>
-      <div class="wrap">
+      <div class="wrap stack">
         <table>
           <tr>
             <th scope="row"><code>/v1/indicators</code></th>
