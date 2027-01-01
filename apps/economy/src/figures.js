@@ -28,8 +28,9 @@ export const esc = (s) =>
     .replace(/"/g, "&quot;");
 
 /* ── Publishers and what their terms allow ─────────────────── */
-// Read at each publisher's own page on 26 December 2026. open: its figures may be passed on as a
-// file, so the page offers a CSV download. The rest are shown here with credit and a link.
+// Read at each publisher's own page on 1 January 2027 (the World Bank's on 26 December 2026). open:
+// its figures are also offered as CSV files here. api: its figures are in the free data API, with
+// the conditions it sets (apps/api/src/open.js). The rest are shown here with credit and a link.
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 export const PUBLISHERS = {
   wb: {
@@ -52,70 +53,87 @@ export const PUBLISHERS = {
   imf: {
     name: "International Monetary Fund",
     url: "https://www.imf.org/external/datamapper/profile/ZWE",
+    api: true,
     licence: "IMF copyright and usage terms",
     licenceUrl: "https://www.imf.org/en/About/copyright-and-terms",
     terms:
-      "Reuse with credit; ask the IMF first for commercial use, bulk copies or training AI models",
+      "Reuse with credit and a link; ask the IMF first for commercial use or training AI models",
   },
   "imf-imts": {
     name: "International Monetary Fund, trade by partner country",
     url: "https://data.imf.org/en/datasets/IMF.STA:IMTS",
+    api: true,
     licence: "IMF copyright and usage terms",
     licenceUrl: "https://www.imf.org/en/About/copyright-and-terms",
     terms:
-      "Reuse with credit; ask the IMF first for commercial use, bulk copies or training AI models",
+      "Reuse with credit and a link; ask the IMF first for commercial use or training AI models",
   },
   rbz: {
     name: "Reserve Bank of Zimbabwe",
     url: "https://www.rbz.co.zw/index.php/research/markets/exchange-rates",
+    api: true,
     licence: "No licence published",
-    terms: "Quote with credit; ask the Reserve Bank before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask the Reserve Bank before copying its documents",
   },
   "rbz-stats": {
     name: "Reserve Bank of Zimbabwe",
     url: "https://www.rbz.co.zw/index.php/research/markets/interest-rates",
+    api: true,
     licence: "No licence published",
-    terms: "Quote with credit; ask the Reserve Bank before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask the Reserve Bank before copying its documents",
   },
   zimstat: {
     name: "ZIMSTAT",
     url: "https://www.zimstat.co.zw",
+    api: true,
     licence: "ZIMSTAT copyright",
     licenceUrl:
       "https://zimstat.co.zw/copyright-disclaimer-and-privacy-policy/",
-    terms: "Quote with credit; ask ZIMSTAT before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask ZIMSTAT before copying its documents",
   },
   "zimstat-pdl": {
     name: "ZIMSTAT",
     url: "https://www.zimstat.co.zw/poverty-datum-line/",
+    api: true,
     licence: "ZIMSTAT copyright",
     licenceUrl:
       "https://zimstat.co.zw/copyright-disclaimer-and-privacy-policy/",
-    terms: "Quote with credit; ask ZIMSTAT before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask ZIMSTAT before copying its documents",
   },
   zera: {
     name: "Zimbabwe Energy Regulatory Authority (ZERA)",
     url: "https://www.zera.co.zw/",
-    licence: "All rights reserved",
-    terms: "Quote with credit; ask ZERA before copying in bulk",
+    licence: "ZERA's terms of use",
+    licenceUrl: "https://www.zera.co.zw/terms-of-use/",
+    terms: "Ask ZERA before copying its material or passing it on",
   },
   zra: {
     name: "Zambezi River Authority",
     url: "https://www.zambezira.org/hydrology/lake-levels",
+    api: true,
     licence: "All rights reserved",
-    terms: "Quote with credit; ask the Authority before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask the Authority before copying its documents",
   },
   timb: {
     name: "Tobacco Industry and Marketing Board (TIMB)",
     url: "https://www.timb.co.zw/",
+    api: true,
     licence: "All rights reserved",
-    terms: "Quote with credit; ask TIMB before copying in bulk",
+    terms:
+      "Reuse the figures with credit; ask TIMB before copying its documents",
   },
   aiddata: {
     name: "AidData, William & Mary",
     url: "https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0",
-    licence: "Reuse with credit",
-    terms: "AidData asks for its citation",
+    api: true,
+    licence: "Open Data Commons Attribution",
+    licenceUrl: "https://opendatacommons.org/licenses/by/1-0/",
+    terms: "Free to reuse with AidData's citation",
   },
   weather: {
     name: "Mukoko Weather, forecasts via Open-Meteo",
@@ -980,7 +998,7 @@ export function dataUseHtml() {
     .filter((p) => !names.has(p.name) && names.add(p.name))
     .map(
       (p) =>
-        `<tr><th scope="row"><a href="${esc(p.url)}">${esc(p.name)}</a></th><td>${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</td><td>${esc(p.terms)}</td><td>${p.open ? "Yes, as CSV" : "Shown on the page only"}</td></tr>`,
+        `<tr><th scope="row"><a href="${esc(p.url)}">${esc(p.name)}</a></th><td>${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</td><td>${esc(p.terms)}</td><td>${p.open ? "CSV below, or the data API" : p.api ? "From the data API" : "Shown on the page only"}</td></tr>`,
     )
     .join("");
   const files = Object.entries(OPEN_FILES)
@@ -991,8 +1009,8 @@ export function dataUseHtml() {
     .join("");
   return (
     `<section id="figures" aria-labelledby="h-figures"><div class="sec-head"><h2 id="h-figures">Use the data</h2>` +
-    `<p>You can quote any figure on this site: name its source and date, and link to the page it's on. World Bank and US Geological Survey figures can also be downloaded in full, or read by a program from the <a href="https://api.travel-info.co.zw/docs">free data API</a>. For anything else, such as regular data for a newsroom, a class, a company or an app, write to ${mail}.</p></div>` +
-    `<div class="card"><div class="tbl-wrap"><table><caption>What each publisher allows, checked on 26 December 2026</caption><thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">In short</th><th scope="col">Download here</th></tr></thead><tbody>${body}</tbody></table></div></div>` +
+    `<p>You can quote any figure on this site: name its source and date, and link to the page it's on. All of them but fuel prices and the weather are also in the <a href="https://api.travel-info.co.zw/docs">free data API</a>, as CSV for a spreadsheet or JSON for a program, with no key. If you need something else for a newsroom, a class, a company or an app, write to ${mail}.</p></div>` +
+    `<div class="card"><div class="tbl-wrap"><table><caption>What each publisher allows, checked on 1 January 2027</caption><thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">In short</th><th scope="col">Take the figures</th></tr></thead><tbody>${body}</tbody></table></div></div>` +
     `<div class="card"><h3>Downloads</h3><p class="meta-line">Each file holds the full history in CSV, with the source and licence on every row.</p><ul class="file-list">${files}</ul></div></section>`
   );
 }

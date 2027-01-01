@@ -6,7 +6,7 @@
     <title>Zimbabwe economy data, free to use</title>
     <meta
       name="description"
-      content="Free yearly data on Zimbabwe's economy from the World Bank and the US Geological Survey, as CSV or JSON, with the source of every value."
+      content="Free data on Zimbabwe's economy: daily ZiG rates, inflation, growth, interest rates, trade, mining and more, as CSV or JSON, with the source of every value."
     />
     <link rel="canonical" href="https://api.travel-info.co.zw/docs" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -156,9 +156,10 @@
       <span class="badge">Free, no key</span>
       <h1>Zimbabwe's economy as data you can use</h1>
       <p class="lead">
-        Growth, inflation, trade, tourism, money sent home and mineral output,
-        some of it back to 1960. Every value comes with its source, its licence
-        and the day we read it.
+        Daily ZiG rates, growth, inflation, interest rates, public money, trade
+        with each country, mining, farming, tourism and poverty lines, some of
+        it back to 1960. Every value comes with its source, its licence and the
+        day we read it.
       </p>
       <p>
         It's made for people who need the numbers and not only the charts: a
@@ -176,9 +177,11 @@
         Swap <code>inflation</code> for any name in the table below. Add
         <code>&amp;country=ZWE,ZMB,ZAF</code> to compare countries.
       </p>
+      <p>The Reserve Bank's ZiG rate for every working day since April 2024:</p>
+      <pre><code>https://api.travel-info.co.zw/v1/rates?currency=ZWG&amp;format=csv</code></pre>
 
       <h2>Use it from code</h2>
-      <pre><code>curl "https://api.travel-info.co.zw/v1/indicators/gdp_growth?from=2025"</code></pre>
+      <pre><code>curl "https://api.travel-info.co.zw/v1/indicators/gdp_growth?source=wb&amp;from=2025"</code></pre>
       <p>The answer holds the values, and beside them the source to credit:</p>
       <pre><code>{
   "indicator": { "id": "gdp_growth", "title": "GDP growth", "unit": "real, annual %" },
@@ -196,7 +199,7 @@
         OpenAPI, is at <a href="/openapi.json">/openapi.json</a>.
       </p>
 
-      <h2>The four addresses</h2>
+      <h2>The addresses</h2>
       <div class="wrap stack">
         <table>
           <tr>
@@ -208,8 +211,50 @@
             <td>
               The values of one measure. Optional: <code>country</code>,
               <code>source</code>, <code>from</code>, <code>to</code>,
+              <code>forecasts</code> (false leaves out the IMF's forecasts),
               <code>format</code> (json or csv)
             </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/topics/{topic}</code></th>
+            <td>
+              Every Zimbabwe measure in one subject: <code>mining</code>,
+              <code>farming</code>, <code>energy</code>,
+              <code>cost_of_living</code>, <code>money</code>,
+              <code>government</code> or <code>tourism</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/rates</code></th>
+            <td>
+              The Reserve Bank's daily rates per US dollar since 8 April 2024.
+              Optional: <code>currency</code> (ZWG, ZAR, CNY, BWP, ZMW, MZN, EUR
+              or GBP), <code>from</code>, <code>to</code>,
+              <code>format</code>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/rates/latest</code></th>
+            <td>The newest rate for each of those currencies</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/trade?partner=ZAF,CHN</code></th>
+            <td>
+              Exports, imports and the balance with one or more countries, year
+              by year since 2010
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/trade/partners</code></th>
+            <td>The biggest trading partners in a year</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/provinces</code></th>
+            <td>People, area and poverty in each of the ten provinces</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/china-finance</code></th>
+            <td>What China committed to Zimbabwe from 2000 to 2023</td>
           </tr>
           <tr>
             <th scope="row"><code>/v1/events</code></th>
@@ -237,6 +282,8 @@
             <td>
               <code>gdp_growth</code>* <code>gdp_usd</code>
               <code>gdp_per_person</code>* <code>inflation</code>*
+              <code>cpi_zwg_yoy</code> <code>cpi_usd_yoy</code> (monthly)
+              <code>pdl_tcpl</code> <code>pdl_fpl</code> (monthly poverty lines)
             </td>
           </tr>
           <tr>
@@ -249,17 +296,39 @@
             </td>
           </tr>
           <tr>
-            <td>Banks and public money</td>
+            <td>Public money</td>
             <td>
-              <code>lending_rate</code> <code>deposit_rate</code>
-              <code>broad_money</code> <code>interest_payments</code>
-              <code>fx_official</code> (yearly average)
+              <code>government_debt</code> <code>gov_revenue</code>
+              <code>gov_spending</code> <code>gov_balance</code>
+              <code>interest_payments</code>
             </td>
           </tr>
           <tr>
-            <td>Tourism, to 2020</td>
+            <td>Banks, yearly</td>
             <td>
-              <code>tourist_arrivals</code> <code>tourism_receipts</code>
+              <code>lending_rate</code> <code>deposit_rate</code>
+              <code>broad_money</code> <code>fx_official</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Banks, monthly</td>
+            <td>
+              <code>lending_individual_min</code>
+              <code>lending_individual_max</code>
+              <code>lending_corporate_min</code>
+              <code>lending_corporate_max</code>
+              <code>deposit_savings_min</code> <code>deposit_savings_max</code>
+              <code>deposit_3m_min</code> <code>deposit_3m_max</code>
+              <code>money_m3</code> <code>money_m3_yoy</code>
+              <code>money_reserve</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Tourism</td>
+            <td>
+              <code>tourist_arrivals</code> (to 2025)
+              <code>tourism_arrivals</code> (to 2020)
+              <code>tourism_receipts</code>
               <code>tourism_receipts_exports</code>
               <code>tourism_spend_abroad</code>
             </td>
@@ -268,7 +337,9 @@
             <td>Farming and power</td>
             <td>
               <code>cereal_production</code> <code>agriculture_share</code>*
-              <code>electricity_access</code>*
+              <code>electricity_access</code>* <code>tobacco_sold</code>
+              <code>tobacco_price</code> <code>kariba_level</code>
+              <code>kariba_storage</code>
             </td>
           </tr>
           <tr>
@@ -285,34 +356,41 @@
       </div>
       <p>
         A star means South Africa, Zambia, Botswana and Mozambique are there
-        too. Their codes are ZAF, ZMB, BWA and MOZ; Zimbabwe is ZWE. Mining
-        output is from the US Geological Survey and the rest is from the World
-        Bank.
+        too. Their codes are ZAF, ZMB, BWA and MOZ; Zimbabwe is ZWE. Some
+        measures have two sources, such as the World Bank and the IMF, and they
+        can disagree: choose one with <code>source</code>. IMF figures for this
+        year and later are forecasts, marked <code>"forecast": true</code>.
       </p>
 
       <h2>What isn't, and where to get it</h2>
       <p>
-        Daily ZiG rates, monthly inflation, fuel prices, lake levels, tobacco
-        sales, trade by partner country and forecasts are on
-        <a href="https://economy.travel-info.co.zw">Zim Economy</a> to read and
-        quote. Their publishers haven't given everyone leave to copy them in
-        bulk, so they aren't here.
-        <a href="https://economy.travel-info.co.zw/sources#figures"
-          >See what each publisher allows</a
-        >.
+        Fuel prices. The energy regulator, ZERA, asks for its permission before
+        anyone passes its material on, so see them at
+        <a href="https://www.zera.co.zw/">zera.co.zw</a>. We'll add them if ZERA
+        agrees.
       </p>
 
       <h2>Say where it came from</h2>
       <ul>
         <li>
-          World Bank figures: "The World Bank: World Development Indicators, CC
-          BY 4.0". Say so if you changed them.
+          Use the <code>attribution</code> line that comes with each source in
+          the answer, and on every CSV row. For the World Bank it's "The World
+          Bank: World Development Indicators".
         </li>
-        <li>Mining output: "U.S. Geological Survey, Minerals Yearbook".</li>
+        <li>
+          IMF figures: give the link too, and pass the IMF's conditions on. Ask
+          the IMF (copyright@imf.org) before you use them in something you sell
+          or to train a language model.
+        </li>
+        <li>
+          The Reserve Bank, ZIMSTAT, TIMB and the Zambezi River Authority
+          publish no open licence. Their figures are here as facts. Credit the
+          office, and ask it before you copy its documents or tables.
+        </li>
         <li>Turning points: "Zimbabwe Travel Information, CC BY 4.0".</li>
       </ul>
       <p>
-        The figures are read again every day, but most are yearly and publishers
+        The figures are read again every day, but many are yearly and publishers
         revise them. Please give the year of each figure you quote.
       </p>
 

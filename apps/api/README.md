@@ -15,28 +15,32 @@ licence and when it was retrieved.
 
 ## Who can use it
 
-The small public version is open. With `PUBLIC_ACCESS = "sites"` in `wrangler.toml`, the public side answers only browser requests from pages on `travel-info.co.zw` and its subdomains, judged by the `Origin` or `Referer` header. Everything else, `/docs` and `/openapi.json` included, gets a 403 and `robots.txt` disallows crawling. This keeps casual use out; it is not a security boundary, since a script can send any `Origin`. Other Workers that bind to the `Internal` entrypoint are not affected.
+The public version is open. With `PUBLIC_ACCESS = "sites"` in `wrangler.toml`, the public side answers only browser requests from pages on `travel-info.co.zw` and its subdomains, judged by the `Origin` or `Referer` header. Everything else, `/docs` and `/openapi.json` included, gets a 403 and `robots.txt` disallows crawling. This keeps casual use out; it is not a security boundary, since a script can send any `Origin`. Other Workers that bind to the `Internal` entrypoint are not affected.
 
-With `PUBLIC_ACCESS = "open"`, everyone gets the small public version in `src/open.js` and nothing more: the World Bank and US Geological Survey series, the turning points and the list of sources. Those publishers let anyone pass their figures on, commercial use included. The Reserve Bank, ZIMSTAT, ZERA, Zambezi River Authority, TIMB, IMF and ExchangeRate-API figures stay on the private side then, because their terms don't give everyone that permission.
+With `PUBLIC_ACCESS = "open"`, everyone gets the public version in `src/open.js`: every source whose own terms, or the law, let us pass its figures on, with the credit and conditions it asks for. Two sources stay private. ZERA's terms of use bar reproducing or distributing its material (fuel prices), and ExchangeRate-API's bar redistribution (the Reserve Bank's daily sheet covers the same currencies). `src/open.js` holds what each publisher says and the day it was read. The paths about the service itself (`/v1/releases`, `/v1/status`, `/v1/stats`) and `/v1/mining`, which repeats `/v1/topics/mining`, aren't in it.
 
 ## Endpoints
 
-| Side    | Path                            | What                                                        |
-| ------- | ------------------------------- | ----------------------------------------------------------- |
-| Public  | `/v1/indicators`                | Indicators, with coverage per source, country and years     |
-| Public  | `/v1/indicators/{id}`           | One indicator's values; `format=csv` for a spreadsheet      |
-| Public  | `/v1/rates`, `/v1/rates/latest` | Reserve Bank of Zimbabwe official rates since April 2024    |
-| Public  | `/v1/events`                    | Turning points, each with a source for its date             |
-| Public  | `/v1/sources`                   | Sources, licences and the credit each asks for              |
-| Public  | `/v1/releases`                  | Whether ZIMSTAT has published newer releases than held here |
-| Public  | `/v1/status`                    | When each scheduled job last ran and whether it worked      |
-| Public  | `/v1/stats`                     | Call totals per endpoint and referring site                 |
-| Private | `/v1/rates`, `/v1/rates/latest` | Both rate sources (`source=rbz` or `er-api`)                |
-| Private | `/v1/training`                  | The training switch as it stands                            |
-| Private | `/v1/exports`                   | The nightly manifest                                        |
-| Private | `/v1/exports/{file}`            | One bulk file, every row with its `allow_training` flag     |
-| Private | `/v1/exports/training/{file}`   | Only rows whose flag was on at export time                  |
-| Private | `/v1/raw/{table}`               | Page through a table; `training=true` for flagged rows only |
+| Side    | Path                              | What                                                        |
+| ------- | --------------------------------- | ----------------------------------------------------------- |
+| Public  | `/v1/indicators`                  | Indicators, with coverage per source, country and years     |
+| Public  | `/v1/indicators/{id}`             | One indicator's values; `format=csv` for a spreadsheet      |
+| Public  | `/v1/rates`, `/v1/rates/latest`   | Reserve Bank of Zimbabwe official rates since April 2024    |
+| Public  | `/v1/topics/{topic}`              | Every Zimbabwe series in one subject                        |
+| Public  | `/v1/trade`, `/v1/trade/partners` | Trade with each partner country since 2010                  |
+| Public  | `/v1/provinces`                   | People, area and poverty in each province                   |
+| Public  | `/v1/china-finance`               | China's commitments to Zimbabwe, 2000 to 2023               |
+| Public  | `/v1/events`                      | Turning points, each with a source for its date             |
+| Public  | `/v1/sources`                     | Sources, licences and the credit each asks for              |
+| Public  | `/v1/releases`                    | Whether ZIMSTAT has published newer releases than held here |
+| Public  | `/v1/status`                      | When each scheduled job last ran and whether it worked      |
+| Public  | `/v1/stats`                       | Call totals per endpoint and referring site                 |
+| Private | `/v1/rates`, `/v1/rates/latest`   | Both rate sources (`source=rbz` or `er-api`)                |
+| Private | `/v1/training`                    | The training switch as it stands                            |
+| Private | `/v1/exports`                     | The nightly manifest                                        |
+| Private | `/v1/exports/{file}`              | One bulk file, every row with its `allow_training` flag     |
+| Private | `/v1/exports/training/{file}`     | Only rows whose flag was on at export time                  |
+| Private | `/v1/raw/{table}`                 | Page through a table; `training=true` for flagged rows only |
 
 ## Reaching the private side
 

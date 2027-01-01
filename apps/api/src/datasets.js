@@ -55,6 +55,86 @@ export const DATASETS = {
   ],
 };
 
+// Each province, as on the dashboard's Provinces page (apps/economy/src/datasets.js; a test keeps
+// the two the same): people in 2012 and in 2022, area in km2, and the share of people below the
+// total consumption poverty line and below the food poverty line.
+const PROVINCES = [
+  ["Bulawayo", 653337, 665952, 547, 14.9, 2.6],
+  ["Harare", 2123132, 2427231, 943, 20.0, 10.4],
+  ["Manicaland", 1752698, 2037703, 35952, 64.5, 37.5],
+  ["Mashonaland Central", 1152520, 1384891, 28288, 57.4, 32.6],
+  ["Mashonaland East", 1344955, 1731173, 32275, 65.5, 41.8],
+  ["Mashonaland West", 1501656, 1893584, 57871, 62.2, 41.0],
+  ["Masvingo", 1485090, 1638528, 56612, 56.9, 29.7],
+  ["Matabeleland North", 749017, 827645, 75690, 74.8, 51.6],
+  ["Matabeleland South", 683893, 760345, 54273, 55.9, 28.0],
+  ["Midlands", 1614941, 1811905, 49511, 55.3, 29.6],
+];
+const CENSUS_2022 =
+  "https://www.zimstat.co.zw/wp-content/uploads/publications/Population/population/phc2022/2022_PHC_Report_27012023_Final.pdf";
+const POVERTY_ATLAS =
+  "https://www.zimstat.co.zw/wp-content/uploads/Macro/Poverty_Statistics/2021_Zimbabwe_Poverty_Atlas_12_2021_31012022.pdf";
+// One row for each province and measure, so that every value has its own period and source.
+const PROVINCE_MEASURES = [
+  ["population", "people", "2012", "zimstat", CENSUS_2022],
+  ["population", "people", "2022", "zimstat", CENSUS_2022],
+  [
+    "area",
+    "square kilometres",
+    "2022",
+    "geoboundaries",
+    "https://www.geoboundaries.org",
+  ],
+  [
+    "poor",
+    "% of people below the total consumption poverty line",
+    "2017",
+    "zimstat",
+    POVERTY_ATLAS,
+  ],
+  [
+    "extremely_poor",
+    "% of people below the food poverty line",
+    "2017",
+    "zimstat",
+    POVERTY_ATLAS,
+  ],
+];
+export const PROVINCE_ROWS = PROVINCES.flatMap(([province, ...values]) =>
+  PROVINCE_MEASURES.map(([measure, unit, period, source, source_url], i) => ({
+    province,
+    measure,
+    unit,
+    period,
+    value: values[i],
+    source,
+    source_url,
+  })),
+);
+
+// AidData's own profile of Zimbabwe, from its Global Chinese Development Finance Dataset 3.0:
+// what China committed from 2000 to 2023, in constant 2023 US dollars.
+const AIDDATA_PROFILE =
+  "https://docs.aiddata.org/ad4/pdfs/chinese-development-finance-profiles/2026/Zimbabwe_2000_2023_China_Development_Finance_Profile.pdf";
+const USD = "constant 2023 US dollars";
+export const CHINA_FINANCE_ROWS = [
+  ["total", "Everything committed", USD, 5.3e9],
+  ["projects", "Projects", "number of projects", 229],
+  ["loans", "Committed as loans", USD, 4.7e9],
+  ["grants", "Committed as grants", USD, 560e6],
+  ["lender_china_eximbank", "China Eximbank", USD, 3.1e9],
+  ["lender_china_development_bank", "China Development Bank", USD, 945e6],
+  ["lender_mofcom", "Ministry of Commerce (MOFCOM)", USD, 369e6],
+].map(([measure, title, unit, value]) => ({
+  measure,
+  title,
+  unit,
+  period: "2000-2023",
+  value,
+  source: "aiddata",
+  source_url: AIDDATA_PROFILE,
+}));
+
 // The newest ZIMSTAT releases held here; /v1/releases says when ZIMSTAT has published newer ones.
 export const RELEASES_SHOWN = {
   cpi: { label: "November 2026", key: 202611 },
