@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vite-plus/test";
 import {
   OPEN_INDICATORS,
@@ -44,5 +45,16 @@ describe("the public version of the data API", () => {
     expect(ids).toEqual(OPEN_INDICATORS.map((i) => i.id));
     expect(ids).toContain("gdp_growth");
     expect(ids).not.toContain("cpi_zwg_yoy");
+  });
+
+  it("names every measure on its guide page, and nothing it can't answer", () => {
+    const guide = readFileSync(
+      new URL("../apps/api/src/docs.html", import.meta.url),
+      "utf8",
+    );
+    const ids = OPEN_INDICATORS.map((i) => i.id);
+    for (const id of ids) expect(guide).toContain(`<code>${id}</code>`);
+    expect(ids).not.toContain("government_debt");
+    expect(new Set(ids).size).toBe(33);
   });
 });

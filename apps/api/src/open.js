@@ -10,8 +10,13 @@ import { SPEC } from "./openapi.js";
 
 export const OPEN_SOURCES = ["wb", "usgs"];
 
-export const OPEN_INDICATORS = INDICATORS.filter((i) =>
-  i.series.some((s) => OPEN_SOURCES.includes(s.source)),
+// The World Bank has no debt figures for Zimbabwe, and tourism_arrivals repeats tourist_arrivals.
+const LEFT_OUT = ["government_debt", "tourism_arrivals"];
+
+export const OPEN_INDICATORS = INDICATORS.filter(
+  (i) =>
+    !LEFT_OUT.includes(i.id) &&
+    i.series.some((s) => OPEN_SOURCES.includes(s.source)),
 );
 
 const { apiKey: _key, ...securitySchemes } = SPEC.components.securitySchemes;
@@ -45,6 +50,7 @@ export const OPEN_SPEC = {
       "the main measures. Every value names its source, licence and the day it was read. Free, with no key, up to 120 " +
       "requests a minute from one address. Part of Zimbabwe Travel Information (travel-info.co.zw), built by Nyuchi " +
       "Web Services.",
+    termsOfService: "https://api.travel-info.co.zw/terms",
     license: {
       name: "Each value carries its publisher's licence: CC BY 4.0 (World Bank) or US public domain (USGS)",
       url: "https://api.travel-info.co.zw/v1/sources",
