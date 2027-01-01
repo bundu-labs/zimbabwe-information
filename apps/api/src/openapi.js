@@ -146,7 +146,7 @@ export const SPEC = {
           "Official daily exchange rates from the Reserve Bank of Zimbabwe, per US dollar",
         description:
           "One row per working day since 8 April 2024: the interbank bid, ask and mid rate. per_usd is the mid rate. " +
-          "The history fills in from the Reserve Bank's archive during the first days after launch; /v1/status says how far it reaches.",
+          "The other currencies are the Bank's own quotes from the same daily sheet.",
         parameters: [
           {
             name: "currency",
@@ -279,6 +279,43 @@ export const SPEC = {
           },
         ],
         responses: std(ok({ type: "object" }, "The trade figures", true)),
+      },
+    },
+    "/v1/provinces": {
+      get: {
+        tags: ["Data"],
+        operationId: "listProvinces",
+        summary:
+          "Zimbabwe's ten provinces: people in 2012 and 2022, area, and the share of people who are poor",
+        description:
+          "One row for each province and measure. People and poverty are ZIMSTAT's, from the 2022 census and the 2021 " +
+          "Poverty Atlas (which uses a 2017 survey); areas are worked out from the geoBoundaries outlines.",
+        parameters: [
+          {
+            name: "format",
+            in: "query",
+            schema: { type: "string", enum: ["json", "csv"], default: "json" },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The provinces", true)),
+      },
+    },
+    "/v1/china-finance": {
+      get: {
+        tags: ["Data"],
+        operationId: "getChinaFinance",
+        summary:
+          "What China committed to Zimbabwe from 2000 to 2023: the total, loans, grants and the biggest lenders",
+        description:
+          "From AidData's Global Chinese Development Finance Dataset 3.0, in constant 2023 US dollars.",
+        parameters: [
+          {
+            name: "format",
+            in: "query",
+            schema: { type: "string", enum: ["json", "csv"], default: "json" },
+          },
+        ],
+        responses: std(ok({ type: "object" }, "The commitments", true)),
       },
     },
     "/v1/events": {

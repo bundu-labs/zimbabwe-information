@@ -14,8 +14,17 @@ export const NEIGHBOURS = ["ZWE", "ZAF", "ZMB", "BWA", "MOZ"];
 // allow_training is only the starting value, written when a source is first added. After that the
 // database holds the switch (see the README), and a deploy never changes it back.
 // public: false keeps a source's rows off the public /v1 endpoints.
-// Terms were read on 13 December 2026 (last_reviewed).
-const REVIEWED = "2026-12-13";
+// Terms were first read on 13 December 2026 and again on 1 January 2027 (last_reviewed), when all
+// but ZERA's fuel prices and ExchangeRate-API went into the public version. See open.js for what
+// each publisher says.
+const REVIEWED = "2027-01-01";
+const READ_BEFORE = { wb: "2026-12-26", "mukoko-weather": "2026-12-13" };
+// For the offices that publish no open licence. Their figures are facts, which Zimbabwe's Copyright
+// and Neighbouring Rights Act [Chapter 26:05], section 10(5)(a), leaves outside copyright.
+const AS_FACTS = (publisher) =>
+  `No open licence. The figures are shared as facts, with credit; ${publisher} keeps the rights in its documents`;
+const IMF_LICENCE =
+  "IMF terms: reuse with credit and a link. Ask copyright@imf.org first for commercial reuse or to train a large language model";
 export const SOURCES = [
   {
     id: "wb",
@@ -37,9 +46,10 @@ export const SOURCES = [
     name: "World Economic Outlook (DataMapper)",
     publisher: "International Monetary Fund",
     url: "https://www.imf.org/external/datamapper",
-    licence: "IMF copyright and usage terms",
+    licence: IMF_LICENCE,
     licence_url: "https://www.imf.org/en/About/copyright-and-terms",
-    attribution: "International Monetary Fund, World Economic Outlook",
+    attribution:
+      "Source: International Monetary Fund, World Economic Outlook, https://www.imf.org/external/datamapper",
     public: true,
     allow_training: false,
     training_note:
@@ -51,8 +61,9 @@ export const SOURCES = [
     name: "Zimbabwe National Statistics Agency releases",
     publisher: "ZIMSTAT",
     url: "https://www.zimstat.co.zw",
-    licence: "Not stated by the publisher",
-    licence_url: null,
+    licence: AS_FACTS("ZIMSTAT"),
+    licence_url:
+      "https://zimstat.co.zw/copyright-disclaimer-and-privacy-policy/",
     attribution: "ZIMSTAT",
     public: true,
     allow_training: false,
@@ -65,8 +76,8 @@ export const SOURCES = [
     name: "Daily interbank exchange rates",
     publisher: "Reserve Bank of Zimbabwe",
     url: "https://www.rbz.co.zw/index.php/research/markets/exchange-rates",
-    licence: "Not stated by the publisher",
-    licence_url: null,
+    licence: AS_FACTS("the Reserve Bank"),
+    licence_url: "https://www.rbz.co.zw/index.php/about-us/about-us/disclaimer",
     attribution: "Reserve Bank of Zimbabwe",
     public: true,
     allow_training: false,
@@ -94,10 +105,10 @@ export const SOURCES = [
     name: "International Trade in Goods (by partner country)",
     publisher: "International Monetary Fund",
     url: "https://data.imf.org/en/datasets/IMF.STA:IMTS",
-    licence: "IMF copyright and usage terms",
+    licence: IMF_LICENCE,
     licence_url: "https://www.imf.org/en/About/copyright-and-terms",
     attribution:
-      "International Monetary Fund, International Trade in Goods (by partner country)",
+      "Source: International Monetary Fund, International Trade in Goods (by partner country), https://data.imf.org/en/datasets/IMF.STA:IMTS",
     public: true,
     allow_training: false,
     training_note:
@@ -125,22 +136,21 @@ export const SOURCES = [
     publisher: "Zimbabwe Energy Regulatory Authority",
     url: "https://www.zera.co.zw/",
     licence:
-      "All rights reserved by the publisher; figures shown as cited facts",
-    licence_url: "https://www.zera.co.zw/",
+      "ZERA's terms of use: no copying or republishing without its permission",
+    licence_url: "https://www.zera.co.zw/terms-of-use/",
     attribution: "Zimbabwe Energy Regulatory Authority (ZERA)",
     public: true,
     allow_training: false,
     training_note:
       "No licence published. Off for training until Nyuchi has asked ZERA.",
-    note: "Read from ZERA's home page several times a day; each price is kept from the date ZERA set it.",
+    note: "Kept off the public version: ZERA's terms say its material may not be reproduced or distributed for any public or commercial purpose. Read from ZERA's home page several times a day; each price is kept from the date ZERA set it.",
   },
   {
     id: "zra",
     name: "Lake Kariba levels",
     publisher: "Zambezi River Authority",
     url: "https://www.zambezira.org/hydrology/lake-levels",
-    licence:
-      "All rights reserved by the publisher; figures shown as cited facts",
+    licence: AS_FACTS("the Authority"),
     licence_url: "https://www.zambezira.org/",
     attribution: "Zambezi River Authority",
     public: true,
@@ -154,8 +164,7 @@ export const SOURCES = [
     name: "Tobacco sales",
     publisher: "Tobacco Industry and Marketing Board",
     url: "https://www.timb.co.zw/",
-    licence:
-      "All rights reserved by the publisher; figures shown as cited facts",
+    licence: AS_FACTS("TIMB"),
     licence_url: "https://www.timb.co.zw/",
     attribution: "Tobacco Industry and Marketing Board (TIMB)",
     public: true,
@@ -169,8 +178,9 @@ export const SOURCES = [
     name: "Poverty datum lines",
     publisher: "ZIMSTAT",
     url: "https://www.zimstat.co.zw/poverty-datum-line/",
-    licence: "ZIMSTAT copyright",
-    licence_url: "https://www.zimstat.co.zw/",
+    licence: AS_FACTS("ZIMSTAT"),
+    licence_url:
+      "https://zimstat.co.zw/copyright-disclaimer-and-privacy-policy/",
     attribution: "Zimbabwe National Statistics Agency (ZIMSTAT)",
     public: true,
     allow_training: false,
@@ -183,8 +193,8 @@ export const SOURCES = [
     name: "Monthly interest rate and money supply tables",
     publisher: "Reserve Bank of Zimbabwe",
     url: "https://www.rbz.co.zw/index.php/research/markets/interest-rates",
-    licence: "Not stated by the publisher",
-    licence_url: null,
+    licence: AS_FACTS("the Reserve Bank"),
+    licence_url: "https://www.rbz.co.zw/index.php/about-us/about-us/disclaimer",
     attribution: "Reserve Bank of Zimbabwe",
     public: true,
     allow_training: false,
@@ -197,9 +207,8 @@ export const SOURCES = [
     name: "Global Chinese Development Finance Dataset v3.0",
     publisher: "AidData, William & Mary",
     url: "https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0",
-    licence: "Reuse allowed, including commercial, with attribution",
-    licence_url:
-      "https://www.aiddata.org/data/aiddatas-global-chinese-development-finance-dataset-version-3-0",
+    licence: "Open Data Commons Attribution License (ODC-By)",
+    licence_url: "https://opendatacommons.org/licenses/by/1-0/",
     attribution:
       "AidData, Global Chinese Development Finance Dataset, Version 3.0",
     public: true,
@@ -207,6 +216,20 @@ export const SOURCES = [
     training_note:
       "Reuse allowed with attribution. AI training isn't mentioned.",
     note: null,
+  },
+  {
+    id: "geoboundaries",
+    name: "geoBoundaries, ADM1 outlines",
+    publisher: "geoBoundaries, William & Mary geoLab",
+    url: "https://www.geoboundaries.org",
+    licence: "Open licence (CC BY 4.0 or ODbL), with credit",
+    licence_url: "https://www.geoboundaries.org/",
+    attribution: "Areas worked out from geoBoundaries (www.geoboundaries.org)",
+    public: true,
+    allow_training: false,
+    training_note:
+      "Open licence with attribution. Not yet reviewed for training.",
+    note: "Each province's area, computed from its outline, so it can differ a little from the surveyed area.",
   },
   {
     id: "mukoko-weather",
@@ -222,7 +245,7 @@ export const SOURCES = [
       "Underlying model data is CC BY 4.0 (one Met Office feed is CC BY-SA). Open-Meteo's free API is for non-commercial use.",
     note: "The day's forecast for each provincial capital, kept once a day.",
   },
-].map((s) => ({ ...s, last_reviewed: REVIEWED }));
+].map((s) => ({ ...s, last_reviewed: READ_BEFORE[s.id] || REVIEWED }));
 
 // fmt hints how the dashboard formats a value; scale converts the upstream unit.
 export const INDICATORS = [
@@ -787,7 +810,7 @@ export const INDICATORS = [
 
 // Bump when INDICATORS changes, so the first request after a deploy loads the new series
 // instead of waiting for the night.
-export const CATALOG_VERSION = "2026-12-14d";
+export const CATALOG_VERSION = "2027-01-01a";
 
 // Topics the dashboard has a page for; each indicator with a group belongs to one.
 export const TOPICS = [

@@ -17,7 +17,13 @@
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { SPEC } from "./openapi.js";
 import { PRIVATE_SPEC } from "./openapi-private.js";
-import { OPEN_INDICATORS, OPEN_SOURCES, OPEN_SPEC } from "./open.js";
+import {
+  OPEN_INDICATORS,
+  OPEN_SOURCES,
+  OPEN_SOURCE_LIST,
+  OPEN_SPEC,
+} from "./open.js";
+import { CHINA_FINANCE_ROWS, PROVINCE_ROWS } from "./datasets.js";
 import {
   INDICATORS,
   TOPICS,
@@ -50,7 +56,7 @@ const LIMIT_PER_MINUTE = 120;
 const MAX_URL_LENGTH = 2048;
 // Part of every cache key: bump it when an answer changes shape or meaning, so a new deploy never
 // serves an older one.
-const ANSWER_VERSION = "2";
+const ANSWER_VERSION = "3";
 const TIME_LIMIT_MS = 10_000;
 
 // How long each answer may be cached: browsers (max-age) and Cloudflare's edge (s-maxage).
@@ -70,6 +76,8 @@ const CACHE = {
   getMining: [3600, 21600],
   getTopic: [3600, 21600],
   getTrade: [3600, 21600],
+  listProvinces: [86400, 86400],
+  getChinaFinance: [86400, 86400],
   getTraining: [60, 60],
   getTrainingExport: [3600, 21600],
   listExports: [900, 3600],
@@ -205,13 +213,11 @@ const TOPIC_NOTES = {
 const PUBLIC_SOURCE_COLS =
   "id, name, publisher, url, licence, licence_url, attribution, note";
 async function sourcesById(env, side) {
+  if (side === "open")
+    return Object.fromEntries(OPEN_SOURCE_LIST.map((s) => [s.id, s]));
   const cols = side === "private" ? "*" : PUBLIC_SOURCE_COLS;
   const { results } = await env.DB.prepare(`SELECT ${cols} FROM sources`).all();
-  return Object.fromEntries(
-    results
-      .filter((s) => side !== "open" || OPEN_SOURCES.includes(s.id))
-      .map((s) => [s.id, s]),
-  );
+  return Object.fromEntries(results.map((s) => [s.id, s]));
 }
 const pick = (all, ids) =>
   Object.fromEntries(
@@ -263,6 +269,16 @@ async function latestRates(env, side, sourcesAllowed) {
       results.map((r) => r.source),
     ),
   };
+}
+
+// Figures entered by hand from a publisher's release, which don't need the database.
+async function held(env, side, p, rows, name) {
+  const used = pick(
+    await sourcesById(env, side),
+    rows.map((r) => r.source),
+  );
+  if (p.format === "csv") return { csv: toCsv(rows, used), name };
+  return { data: rows, sources: used, meta: { count: rows.length } };
 }
 
 const H = {
@@ -417,11 +433,13 @@ const H = {
   // each with its history, latest value and sources. /v1/mining is the same as /v1/topics/mining.
   getMining: (env, p, side) => H.getTopic(env, { ...p, topic: "mining" }, side),
   async getTopic(env, p, side) {
-    const inds = INDICATORS.filter((i) => i.group === p.topic);
+    const inds = (side === "open" ? OPEN_INDICATORS : INDICATORS).filter(
+      (i) => i.group === p.topic,
+    );
     const ids = inds.map((i) => i.id);
     if (!ids.length) return { status: 404, error: "No such topic" };
     const { results } = await env.DB.prepare(
-      `SELECT indicator, source, period, year, value, forecast, source_code, source_url, retrieved_at FROM observations WHERE country = 'ZWE' AND indicator IN (${ids.map(() => "?").join(",")})${side === "public" ? " AND source IN (SELECT id FROM sources WHERE public = 1)" : ""} ORDER BY indicator, period`,
+      `SELECT indicator, source, period, year, value, forecast, source_code, source_url, retrieved_at FROM observations WHERE country = 'ZWE' AND indicator IN (${ids.map(() => "?").join(",")})${SOURCES_FOR[side] ? ` AND ${SOURCES_FOR[side]}` : ""} ORDER BY indicator, period`,
     )
       .bind(...ids)
       .all();
@@ -473,7 +491,22 @@ const H = {
     };
   },
 
-  listTradePartners: (env, p) => tradePartners(env, p),
+  async listTradePartners(env, p, side) {
+    const out = await tradePartners(env, p);
+    if (out.error) return out;
+    return {
+      ...out,
+      sources: pick(await sourcesById(env, side), ["imf-imts"]),
+      meta: { unit: "US dollars" },
+    };
+  },
+
+  async listProvinces(env, p, side) {
+    return held(env, side, p, PROVINCE_ROWS, "zimbabwe-provinces.csv");
+  },
+  async getChinaFinance(env, p, side) {
+    return held(env, side, p, CHINA_FINANCE_ROWS, "zimbabwe-china-finance.csv");
+  },
 
   async getTrade(env, p, side) {
     if (!p.partner)
@@ -529,8 +562,8 @@ const H = {
   },
 
   // Official rates: the public side serves only the Reserve Bank's.
-  getRates: (env, p) => rates(env, p, "public", PUBLIC_RATE_SOURCES),
-  getLatestRates: (env) => latestRates(env, "public", PUBLIC_RATE_SOURCES),
+  getRates: (env, p, side) => rates(env, p, side, PUBLIC_RATE_SOURCES),
+  getLatestRates: (env, p, side) => latestRates(env, side, PUBLIC_RATE_SOURCES),
 
   // Private
   getRatesPrivate: (env, p) =>
@@ -948,7 +981,7 @@ function internalRequest(request) {
 }
 
 // Who may use the public side. PUBLIC_ACCESS = "open" (set since 1 January 2027) gives everyone the
-// small public version in open.js and nothing else. "sites", the fallback, answers only pages on
+// public version in open.js and nothing else. "sites", the fallback, answers only pages on
 // travel-info.co.zw and its subdomains, told apart by the browser's Origin or Referer header, and
 // everyone else gets a 403; setting it closes the public version again. Other Workers use the
 // Internal binding and are not affected.

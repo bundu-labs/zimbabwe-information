@@ -171,7 +171,12 @@ export async function tradePartners(env, p) {
     }))
     .sort((a, b) => b.total_usd - a.total_usd)
     .slice(0, p.limit || 10)
-    .map((r, i) => ({ rank: i + 1, ...r }));
+    .map((r, i) => ({
+      rank: i + 1,
+      ...r,
+      source: "imf-imts",
+      source_url: "https://data.imf.org/en/datasets/IMF.STA:IMTS",
+    }));
   return { year, data };
 }
 
