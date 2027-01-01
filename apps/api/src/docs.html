@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Zimbabwe data API</title>
+    <title>Zimbabwe economy data, free to use</title>
     <meta
       name="description"
-      content="Open economic data on Zimbabwe and its neighbours, with the source and licence of every value."
+      content="Free yearly data on Zimbabwe's economy from the World Bank and the US Geological Survey, as CSV or JSON, with the source of every value."
     />
+    <link rel="canonical" href="https://api.travel-info.co.zw/docs" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600&family=JetBrains+Mono&display=swap"
     />
     <style>
-      /* Built from /openapi.json at load time, so the page always matches the spec. */
       :root {
-        --bg: #f7f5f0;
+        --bg: #f3f3f1;
         --card: #fff;
-        --text: #1c1a17;
-        --muted: #5c574f;
-        --border: #e4ded3;
-        --gold: #8a6a00;
-        --gold-bg: #fff6d6;
-        --code: #f1ede4;
+        --text: #141413;
+        --muted: #52524e;
+        --border: #dcdcd6;
+        --brand: #004d40;
+        --brand-bg: #e0f2f1;
+        --code: #ececea;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #1b1916;
-          --card: #12110f;
-          --text: #f2efe8;
-          --muted: #b5aea3;
-          --border: #34302a;
-          --gold: #f2c94c;
-          --gold-bg: #2d2610;
-          --code: #26231e;
+          --bg: #141413;
+          --card: #1e1e1c;
+          --text: #f5f5f4;
+          --muted: #b5b5ae;
+          --border: #363632;
+          --brand: #64ffda;
+          --brand-bg: #003a2e;
+          --code: #2a2a27;
         }
       }
       * {
@@ -45,12 +45,12 @@
         background: var(--bg);
         color: var(--text);
         font:
-          16px/1.55 "Noto Sans",
+          16px/1.6 "Noto Sans",
           system-ui,
           sans-serif;
       }
       main {
-        max-width: 880px;
+        max-width: 760px;
         margin: 0 auto;
         padding: 32px 16px 64px;
       }
@@ -61,27 +61,34 @@
       }
       h1 {
         font-size: 2rem;
-        margin: 8px 0 12px;
+        margin: 12px 0;
       }
       h2 {
         font-size: 1.35rem;
         margin: 40px 0 12px;
       }
+      p,
+      ul {
+        margin: 0 0 14px;
+      }
+      ul {
+        padding-left: 22px;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
       .badge {
         display: inline-block;
-        background: var(--gold-bg);
-        color: var(--gold);
+        background: var(--brand-bg);
+        color: var(--brand);
         border-radius: 9999px;
         padding: 2px 12px;
         font-size: 0.8rem;
         font-weight: 600;
       }
-      p {
-        color: var(--muted);
-        margin: 0 0 12px;
-      }
       a {
-        color: var(--gold);
+        color: var(--brand);
       }
       code,
       pre {
@@ -92,177 +99,231 @@
         background: var(--code);
         padding: 1px 6px;
         border-radius: 7px;
+        overflow-wrap: anywhere;
       }
       pre {
         background: var(--code);
-        padding: 12px 14px;
+        padding: 14px;
         border-radius: 12px;
         overflow-x: auto;
-        margin: 8px 0 0;
       }
-      .op {
+      pre code {
+        background: none;
+        padding: 0;
+        overflow-wrap: normal;
+      }
+      .wrap {
+        overflow-x: auto;
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 14px;
-        padding: 16px;
-        margin: 12px 0;
-      }
-      .op h3 {
-        margin: 0 0 6px;
-        font-size: 1rem;
-        font-weight: 600;
-        display: flex;
-        gap: 8px;
-        align-items: baseline;
-        flex-wrap: wrap;
-      }
-      .op h3 code {
-        background: none;
-        padding: 0;
-        font-size: 0.95rem;
-      }
-      .get {
-        color: #1f7a3f;
-        font-weight: 600;
-        font-size: 0.8rem;
+        margin: 0 0 14px;
       }
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 8px;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
       }
       th,
       td {
         text-align: left;
-        padding: 6px 8px;
+        padding: 10px 14px;
         border-top: 1px solid var(--border);
         vertical-align: top;
       }
-      th {
+      tr:first-child > * {
+        border-top: 0;
+      }
+      footer {
+        margin-top: 48px;
         color: var(--muted);
-        font-weight: 600;
-      }
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 12px;
-        margin: 20px 0;
-      }
-      .fact {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px 14px;
-      }
-      .fact b {
-        display: block;
-        font-size: 1.1rem;
-      }
-      .fact span {
-        color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.9rem;
       }
     </style>
   </head>
   <body>
     <main>
-      <span class="badge">Open data · v1</span>
-      <h1>Zimbabwe data API</h1>
-      <p id="summary">
-        Open economic data on Zimbabwe and its neighbours, with the source of
-        every value.
+      <span class="badge">Free, no key</span>
+      <h1>Zimbabwe's economy as data you can use</h1>
+      <p class="lead">
+        Growth, inflation, trade, tourism, money sent home and mineral output,
+        some of it back to 1960. Every value comes with its source, its licence
+        and the day we read it.
       </p>
-      <div class="facts">
-        <div class="fact">
-          <b>No key needed</b><span>Free and open for now</span>
-        </div>
-        <div class="fact">
-          <b>120 a minute</b
-          ><span>Per address. Over that you get 429 and Retry-After.</span>
-        </div>
-        <div class="fact">
-          <b>Every value sourced</b
-          ><span>Source, page, licence and retrieval date on each row</span>
-        </div>
-        <div class="fact">
-          <b>OpenAPI 3.1</b
-          ><span><a href="/openapi.json">/openapi.json</a></span>
-        </div>
-      </div>
-      <h2>Try it</h2>
-      <pre>
-curl https://api.travel-info.co.zw/v1/indicators/inflation?from=2000
-curl "https://api.travel-info.co.zw/v1/rates?currency=ZWG&amp;from=2026-01-01&amp;format=csv"</pre>
-      <p style="margin-top: 12px">
-        Answers are cached at the edge and carry an <code>ETag</code>; send it
-        back in <code>If-None-Match</code> to get a 304 when nothing changed.
-        Unknown parameters get a 400, so typos don't pass silently.
-      </p>
-      <div id="ops"><p>Loading the endpoints…</p></div>
-      <h2>Reuse</h2>
       <p>
-        Each value keeps its publisher's licence. Check
-        <a href="/v1/sources">/v1/sources</a> for the licence and the credit
-        each source asks for before you republish anything. Built by Nyuchi Web
-        Services for
-        <a href="https://www.travel-info.co.zw">Zimbabwe Travel Information</a>.
+        It's made for people who need the numbers and not only the charts: a
+        teacher building a lesson, a reporter checking a claim, a student with a
+        dissertation, a developer with an app.
       </p>
+
+      <h2>Open it in a spreadsheet</h2>
+      <p>
+        Paste an address like this one into your browser, or into the "from web"
+        import in Excel or Google Sheets:
+      </p>
+      <pre><code>https://api.travel-info.co.zw/v1/indicators/inflation?format=csv</code></pre>
+      <p>
+        Swap <code>inflation</code> for any name in the table below. Add
+        <code>&amp;country=ZWE,ZMB,ZAF</code> to compare countries.
+      </p>
+
+      <h2>Use it from code</h2>
+      <pre><code>curl "https://api.travel-info.co.zw/v1/indicators/gdp_growth?from=2025"</code></pre>
+      <p>The answer holds the values, and beside them the source to credit:</p>
+      <pre><code>{
+  "indicator": { "id": "gdp_growth", "title": "GDP growth", "unit": "real, annual %" },
+  "data": [{
+    "country": "ZWE", "year": 2025, "value": 8.28703005313353,
+    "source": "wb", "source_code": "NY.GDP.MKTP.KD.ZG",
+    "source_url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+    "retrieved_at": "2026-12-26T01:30:22.177Z"
+  }],
+  "sources": { "wb": { "licence": "CC BY 4.0",
+    "attribution": "The World Bank: World Development Indicators" } }
+}</code></pre>
+      <p>
+        That example is shortened. The full contract, for tools that read
+        OpenAPI, is at <a href="/openapi.json">/openapi.json</a>.
+      </p>
+
+      <h2>The four addresses</h2>
+      <div class="wrap">
+        <table>
+          <tr>
+            <th scope="row"><code>/v1/indicators</code></th>
+            <td>Every measure, with its countries and years</td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/indicators/{name}</code></th>
+            <td>
+              The values of one measure. Optional: <code>country</code>,
+              <code>source</code>, <code>from</code>, <code>to</code>,
+              <code>format</code> (json or csv)
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/events</code></th>
+            <td>
+              Turning points in Zimbabwe's economy, each with a source for its
+              date
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><code>/v1/sources</code></th>
+            <td>Each publisher, its licence and the credit it asks for</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>What's in it</h2>
+      <div class="wrap">
+        <table>
+          <tr>
+            <th>Subject</th>
+            <th>Names to use</th>
+          </tr>
+          <tr>
+            <td>Growth and prices</td>
+            <td>
+              <code>gdp_growth</code>* <code>gdp_usd</code>
+              <code>gdp_per_person</code>* <code>inflation</code>*
+            </td>
+          </tr>
+          <tr>
+            <td>Trade and money flows</td>
+            <td>
+              <code>exports</code> <code>mining_export_share</code>*
+              <code>current_account</code> <code>remittances</code>
+              <code>remittances_gdp</code>* <code>fdi</code>
+              <code>fdi_gdp</code>*
+            </td>
+          </tr>
+          <tr>
+            <td>Banks and public money</td>
+            <td>
+              <code>lending_rate</code> <code>deposit_rate</code>
+              <code>broad_money</code> <code>interest_payments</code>
+              <code>fx_official</code> (yearly average)
+            </td>
+          </tr>
+          <tr>
+            <td>Tourism, to 2020</td>
+            <td>
+              <code>tourist_arrivals</code> <code>tourism_receipts</code>
+              <code>tourism_receipts_exports</code>
+              <code>tourism_spend_abroad</code>
+            </td>
+          </tr>
+          <tr>
+            <td>Farming and power</td>
+            <td>
+              <code>cereal_production</code> <code>agriculture_share</code>*
+              <code>electricity_access</code>*
+            </td>
+          </tr>
+          <tr>
+            <td>Mining, 2018 to 2022</td>
+            <td>
+              <code>mining_gold</code> <code>mining_pgm</code>
+              <code>mining_platinum</code> <code>mining_palladium</code>
+              <code>mining_chromite</code> <code>mining_ferrochrome</code>
+              <code>mining_nickel</code> <code>mining_diamonds</code>
+              <code>mining_lithium</code> <code>mining_coal</code>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        A star means South Africa, Zambia, Botswana and Mozambique are there
+        too. Their codes are ZAF, ZMB, BWA and MOZ; Zimbabwe is ZWE. Mining
+        output is from the US Geological Survey and the rest is from the World
+        Bank.
+      </p>
+
+      <h2>What isn't, and where to get it</h2>
+      <p>
+        Daily ZiG rates, monthly inflation, fuel prices, lake levels, tobacco
+        sales, trade by partner country and forecasts are on
+        <a href="https://economy.travel-info.co.zw">Zim Economy</a> to read and
+        quote. Their publishers haven't given everyone leave to copy them in
+        bulk, so they aren't here.
+        <a href="https://economy.travel-info.co.zw/sources#figures"
+          >See what each publisher allows</a
+        >.
+      </p>
+
+      <h2>Say where it came from</h2>
+      <ul>
+        <li>
+          World Bank figures: "The World Bank: World Development Indicators, CC
+          BY 4.0". Say so if you changed them.
+        </li>
+        <li>Mining output: "U.S. Geological Survey, Minerals Yearbook".</li>
+        <li>Turning points: "Zimbabwe Travel Information, CC BY 4.0".</li>
+      </ul>
+      <p>
+        The figures are read again every day, but most are yearly and publishers
+        revise them. Please give the year of each figure you quote.
+      </p>
+
+      <h2>Limits and help</h2>
+      <p>
+        You can make up to 120 requests a minute from one address. Past that the
+        answer is 429, and you can try again a minute later. Using the data
+        means accepting the short <a href="/terms">terms of use</a>.
+      </p>
+      <p>
+        If a figure looks wrong, something is missing, or you made something
+        with it, write to
+        <a href="mailto:hi@travel-info.co.zw?subject=Zimbabwe%20economy%20data"
+          >hi@travel-info.co.zw</a
+        >.
+      </p>
+      <footer>
+        Part of
+        <a href="https://www.travel-info.co.zw">Zimbabwe Travel Information</a>.
+        Built by Nyuchi Web Services.
+      </footer>
     </main>
-    <script>
-      (async () => {
-        const box = document.getElementById("ops");
-        const esc = (s) =>
-          String(s ?? "").replace(
-            /[&<>"]/g,
-            (c) =>
-              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
-          );
-        const type = (s = {}) =>
-          s.enum
-            ? s.enum.join(" | ")
-            : s.pattern
-              ? `${s.type}, pattern`
-              : [
-                  s.type,
-                  s.minimum != null && s.maximum != null
-                    ? `${s.minimum} to ${s.maximum}`
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(", ");
-        try {
-          const spec = await (await fetch("/openapi.json")).json();
-          document.getElementById("summary").textContent =
-            spec.info.description;
-          const groups = {};
-          for (const [path, item] of Object.entries(spec.paths)) {
-            const op = item.get;
-            const tag = (op.tags || ["Other"])[0];
-            (groups[tag] = groups[tag] || []).push([path, op]);
-          }
-          box.innerHTML = Object.entries(groups)
-            .map(
-              ([tag, ops]) =>
-                `<h2>${esc(tag)}</h2>` +
-                ops
-                  .map(([path, op]) => {
-                    const params = (op.parameters || [])
-                      .map(
-                        (p) =>
-                          `<tr><td><code>${esc(p.name)}</code></td><td>${esc(p.in)}</td><td>${esc(type(p.schema))}${p.schema && p.schema.default !== undefined ? `, default <code>${esc(p.schema.default)}</code>` : ""}</td><td>${esc(p.description || "")}</td></tr>`,
-                      )
-                      .join("");
-                    return `<div class="op"><h3><span class="get">GET</span><code>${esc(path)}</code></h3><p>${esc(op.summary)}</p>${op.description ? `<p>${esc(op.description)}</p>` : ""}${params ? `<table><tr><th>Name</th><th>In</th><th>Type</th><th>About</th></tr>${params}</table>` : ""}</div>`;
-                  })
-                  .join(""),
-            )
-            .join("");
-        } catch {
-          box.innerHTML =
-            '<p>The endpoint list couldn\'t load. The spec is at <a href="/openapi.json">/openapi.json</a>.</p>';
-        }
-      })();
-    </script>
   </body>
 </html>

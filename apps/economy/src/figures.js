@@ -991,7 +991,7 @@ export function dataUseHtml() {
     .join("");
   return (
     `<section id="figures" aria-labelledby="h-figures"><div class="sec-head"><h2 id="h-figures">Use the data</h2>` +
-    `<p>You can quote any figure on this site: name its source and date, and link to the page it's on. World Bank and US Geological Survey figures can also be downloaded in full. For anything else, such as regular data for a newsroom, a class, a company or an app, write to ${mail}.</p></div>` +
+    `<p>You can quote any figure on this site: name its source and date, and link to the page it's on. World Bank and US Geological Survey figures can also be downloaded in full, or read by a program from the <a href="https://api.travel-info.co.zw/docs">free data API</a>. For anything else, such as regular data for a newsroom, a class, a company or an app, write to ${mail}.</p></div>` +
     `<div class="card"><div class="tbl-wrap"><table><caption>What each publisher allows, checked on 26 December 2026</caption><thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">In short</th><th scope="col">Download here</th></tr></thead><tbody>${body}</tbody></table></div></div>` +
     `<div class="card"><h3>Downloads</h3><p class="meta-line">Each file holds the full history in CSV, with the source and licence on every row.</p><ul class="file-list">${files}</ul></div></section>`
   );

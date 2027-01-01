@@ -44,6 +44,7 @@ import {
 } from "./load.js";
 import { tradePartners, tradeSeries, PARTNER_NAMES } from "./trade.js";
 import DOCS from "./docs.html";
+import TERMS from "./terms.html";
 
 const LIMIT_PER_MINUTE = 120;
 const MAX_URL_LENGTH = 2048;
@@ -1062,12 +1063,11 @@ const worker = {
   },
 
   async open(request, env, ctx, url) {
-    if (
-      url.pathname === "/" ||
-      url.pathname === "/docs" ||
-      url.pathname === "/docs/"
-    ) {
-      return new Response(DOCS, {
+    const page = { "/": DOCS, "/docs": DOCS, "/terms": TERMS }[
+      url.pathname.replace(/(.)\/$/, "$1")
+    ];
+    if (page) {
+      return new Response(page, {
         headers: {
           "content-type": "text/html; charset=utf-8",
           "cache-control": "public, max-age=3600",
